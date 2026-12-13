@@ -1,11 +1,23 @@
 /* Portal-specific styles */
 .portal-contact { background: #eaf0ee; }
+.portal-contact__content { text-align: center; }
+.portal-contact__lead { max-width: 560px; margin: 0 auto 24px; }
+.portal-contact__cta { margin-top: 12px; }
+.check-list--spacious { margin-bottom: 36px; }
+.btn--block { width: 100%; }
+.portal-profile__link { margin-top: 8px; }
+.profile__note { margin-top: 28px; }
+.partner-card__terms { margin-bottom: 20px; color: #becbd0; font-size: 13px; }
+.actions--flush { margin-top: 0; }
+.note--light { margin-top: 20px; color: #a9bac2; }
 .portal-profile-section { background: #fbfaf6; }
+.pathway--dark .eyebrow { color: var(--gold-light); }
 .portal-hero {
   position: relative;
-  min-height: 420px;
+  min-height: 440px;
+  padding-block: 0;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   color: var(--white);
   overflow: hidden;
 }
@@ -27,7 +39,7 @@
 .portal-hero .wrap {
   position: relative;
   z-index: 2;
-  padding-block: var(--hero-space);
+  padding-block: 36px;
 }
 .portal-hero h1 {
   color: var(--white);
@@ -283,5 +295,5 @@
 @media (max-width: 580px) {
   .ecosystems__grid { grid-template-columns: 1fr; }
   .check-list { grid-template-columns: 1fr; }
-  .portal-hero { min-height: 0; }
+  .portal-hero { min-height: 360px; }
 }

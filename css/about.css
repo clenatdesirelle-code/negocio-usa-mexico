@@ -1,6 +1,7 @@
-.about-page { --navy: #0f1c2e; --gold: #c4a35a; --serif: "Cormorant Garamond", Georgia, serif; background: #f8f5f0; }
+.about-page { background: #f8f5f0; }
 .about-page .eyebrow { color: #947035; }
-.about-hero { padding-block: var(--hero-space); background: linear-gradient(135deg, #f8f5f0, #eee8dd); }
+.about-hero { display: flex; min-height: 440px; align-items: center; padding-block: 0; background: linear-gradient(135deg, #f8f5f0, #eee8dd); }
+.about-hero .wrap { padding-block: 36px; }
 .about-hero h1 { max-width: 930px; margin: 18px 0 22px; color: var(--navy); }
 .about-hero .lead { max-width: 760px; }
 .about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -55,6 +56,7 @@
   .cap-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
+  .about-hero { min-height: 360px; }
   .cap-grid, .compare { grid-template-columns: 1fr; }
   .about-actions .btn { width: 100%; }
   .network-quote { font-size: 25px; }

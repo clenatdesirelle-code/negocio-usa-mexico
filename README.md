@@ -26,9 +26,11 @@ in sync when editing.
 
 The static frontend is organized into `css/main.css` (shared design tokens,
 layout and components), `css/home.css`, `css/portals.css`, `css/about.css`,
-`css/demo.css`, and `js/` (navigation and the interactive demo). Page templates
-remain in `en/`, `es/`, and the Spanish root homepage. Approved portraits live
-in `images/jorge-bw.jpg` and `images/clenat-bw.png`.
+`css/demo.css`, and `js/`. `js/components.js` renders the shared header and
+footer; `js/main.js` handles navigation and language switching, and `js/demo.js`
+drives the interactive demo. Page-specific native-language content remains in
+`en/`, `es/`, and the Spanish root homepage. Approved portraits live in
+`images/jorge-bw.jpg` and `images/clenat-bw.png`.
 
 No NestJS server is included: the current site has no server-side enquiry
 processing and deploys as static files on Vercel. Introduce a separate API
