@@ -12,6 +12,7 @@ By CAAFRAL LLC
 - `/es/middle-east` — Portal Middle East (Mouj)
 - `/es/usa-to-mexico` — Portal USA → Mexico (Jorge)
 - Matching `/en/...` routes
+- `/es/nosotros` and `/en/about-us` — bilingual About Us portal
 
 ## Deploy
 
@@ -19,6 +20,11 @@ This is a static site. Deploy the entire folder to Vercel (same project as befor
 
 The legacy `cross_border_business_caafral_v1.html` address redirects to the
 Spanish homepage.
+
+The About Us pages share bilingual content in both route files. Keep those
+files in sync when editing; the document language, title and description are
+specific to each route. Replace the clearly labeled portrait placeholders when
+approved photographs are available.
 
 ## Stripe links (do not change)
 

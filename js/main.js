@@ -32,7 +32,9 @@
       const path = window.location.pathname.replace(/\/$/, '') || '/';
 
       let newPath;
-      if (target === 'es') {
+      if (path === '/es/nosotros' || path === '/es/nosotros/index.html' || path === '/en/about-us' || path === '/en/about-us/index.html') {
+        newPath = target === 'es' ? '/es/nosotros' : '/en/about-us';
+      } else if (target === 'es') {
         if (path === '/en' || path === '/en/index.html') {
           newPath = '/';
         } else if (path.startsWith('/en/')) {
