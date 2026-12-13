@@ -93,26 +93,27 @@
 
   const navEl = document.getElementById('demo-nav');
   const panelEl = document.getElementById('demo-panel');
+  const shellEl = document.querySelector('.demo-shell');
 
-  if (!navEl || !panelEl) return;
+  if (!navEl || !panelEl || !shellEl) return;
 
-  function renderNav() {
-    navEl.innerHTML = `<p class="demo-nav__label">${isEs ? 'Pasos del demo' : 'Demo steps'}</p>`;
+  function renderNav(nav, active, interactive) {
+    nav.innerHTML = `<p class="demo-nav__label">${isEs ? 'Pasos del demo' : 'Demo steps'}</p>`;
     steps.forEach((s, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'demo-step' + (i === current ? ' is-active' : '') + (i < current ? ' is-done' : '');
-      if (i === current) btn.setAttribute('aria-current', 'step');
+      btn.className = 'demo-step' + (i === active ? ' is-active' : '') + (i < active ? ' is-done' : '');
+      if (i === active) btn.setAttribute('aria-current', 'step');
       btn.innerHTML = `
         <span><span class="demo-step__num">0${s.id}</span> ${isEs ? s.titleEs : s.titleEn}</span>
-        <span class="demo-step__try">${i === current ? (isEs ? 'Activo' : 'Active') : (isEs ? 'Ver →' : 'Try →')}</span>
+        <span class="demo-step__try">${i === active ? (isEs ? 'Activo' : 'Active') : (isEs ? 'Ver →' : 'Try →')}</span>
       `;
-      btn.addEventListener('click', () => {
+      if (interactive) btn.addEventListener('click', () => {
         current = i;
         render();
         navEl.querySelectorAll('button')[i].focus();
       });
-      navEl.appendChild(btn);
+      nav.appendChild(btn);
     });
   }
 
@@ -130,13 +131,11 @@
     }).join('');
   }
 
-  function render() {
-    const s = steps[current];
-    renderNav();
-
-    panelEl.innerHTML = `
+  function renderPanel(panel, active) {
+    const s = steps[active];
+    panel.innerHTML = `
       <div class="demo-panel__badge">${isEs ? 'DEMO INTERACTIVA — EJEMPLO ILUSTRATIVO' : 'INTERACTIVE DEMO — ILLUSTRATIVE EXAMPLE'}</div>
-      <div class="demo-progress" id="demo-progress-inner" aria-hidden="true"></div>
+      <div class="demo-progress" aria-hidden="true"></div>
       <h3>${isEs ? s.titleEs : s.titleEn}</h3>
       <p class="demo-panel__desc">${isEs ? s.descEs : s.descEn}</p>
       <div class="demo-compare">
@@ -167,18 +166,58 @@
       </div>
     `;
 
-    // re-bind progress inside panel
-    const innerProg = document.getElementById('demo-progress-inner');
+    const innerProg = panel.querySelector('.demo-progress');
     if (innerProg) {
       innerProg.innerHTML = steps.map((_, i) => {
         let cls = '';
-        if (i < current) cls = 'is-done';
-        if (i === current) cls = 'is-active';
+        if (i < active) cls = 'is-done';
+        if (i === active) cls = 'is-active';
         return `<span class="${cls}"></span>`;
       }).join('');
     }
   }
 
+  function render() {
+    renderNav(navEl, current, true);
+    renderPanel(panelEl, current);
+  }
+
+  function reserveHeight() {
+    const width = shellEl.getBoundingClientRect().width;
+    if (!width) return;
+    // Measure every step offscreen so switching steps does not move the page.
+    const measure = shellEl.cloneNode(false);
+    measure.style.cssText = `position:fixed;left:0;top:0;width:${width}px;min-height:0;visibility:hidden;pointer-events:none;z-index:-1`;
+    measure.setAttribute('aria-hidden', 'true');
+    const nav = navEl.cloneNode(false);
+    const panel = panelEl.cloneNode(false);
+    nav.removeAttribute('id');
+    panel.removeAttribute('id');
+    measure.append(nav, panel);
+    shellEl.parentElement.appendChild(measure);
+    let height = 0;
+    steps.forEach((_, i) => {
+      renderNav(nav, i, false);
+      renderPanel(panel, i);
+      height = Math.max(height, measure.getBoundingClientRect().height);
+    });
+    measure.remove();
+    shellEl.style.minHeight = `${Math.ceil(height)}px`;
+  }
+
   render();
+  reserveHeight();
+  let measuredWidth = shellEl.getBoundingClientRect().width;
+  const observer = new ResizeObserver(() => {
+    const width = shellEl.getBoundingClientRect().width;
+    if (width !== measuredWidth) {
+      measuredWidth = width;
+      reserveHeight();
+    }
+  });
+  observer.observe(shellEl);
+  if (document.fonts.status === 'loading') {
+    document.fonts.ready.then(reserveHeight);
+  }
 
 })();
