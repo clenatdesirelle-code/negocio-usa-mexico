@@ -17,6 +17,12 @@ By CAAFRAL LLC
 ## Deploy
 
 This is a static site. Deploy the entire folder to Vercel (same project as before).
+There is no frontend compile step; Vercel serves the native-language HTML, CSS,
+JavaScript and assets directly.
+
+Run the local integrity tests with `python3 -m unittest discover -s tests -v`.
+For a local browser preview, run `python3 -m http.server 8000` from the project
+root and open `http://localhost:8000`.
 
 The legacy `cross_border_business_caafral_v1.html` address redirects to the
 Spanish homepage.
@@ -26,9 +32,11 @@ in sync when editing.
 
 The static frontend is organized into `css/main.css` (shared design tokens,
 layout and components), `css/home.css`, `css/portals.css`, `css/about.css`,
-`css/demo.css`, and `js/` (navigation and the interactive demo). Page templates
-remain in `en/`, `es/`, and the Spanish root homepage. Approved portraits live
-in `images/jorge-bw.jpg` and `images/clenat-bw.png`.
+`css/demo.css`, and `js/`. `js/components.js` renders the shared header and
+footer; `js/main.js` handles navigation and language switching, and `js/demo.js`
+drives the interactive demo. Page-specific native-language content remains in
+`en/`, `es/`, and the Spanish root homepage. Approved portraits live in
+`images/jorge-bw.jpg` and `images/clenat-bw.png`.
 
 No NestJS server is included: the current site has no server-side enquiry
 processing and deploys as static files on Vercel. Introduce a separate API

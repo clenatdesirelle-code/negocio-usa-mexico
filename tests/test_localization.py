@@ -1,6 +1,7 @@
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,13 +14,12 @@ class PageParser(HTMLParser):
         super().__init__()
         self.html = {}
         self.google = []
-        self.brands = []
-        self.navigation = []
-        self.headers = 0
-        self.in_navigation = False
-        self.current_link = None
-        self.links = []
+        self.shared_components = []
+        self.scripts = []
         self.images = []
+        self.links = []
+        self.resources = []
+        self.ids = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -30,29 +30,28 @@ class PageParser(HTMLParser):
             self.google.append(attrs.get("content"))
         if tag == "img" and "portrait-image" in classes:
             self.images.append(attrs)
-        if tag == "header" and "site-header" in classes:
-            self.headers += 1
-        if "brand" in classes:
-            self.brands.append(attrs)
-        if "navlinks" in classes:
-            self.navigation.append(attrs)
-            self.in_navigation = True
-        if self.in_navigation and tag == "a":
-            self.current_link = {"attrs": attrs, "text": ""}
-            self.links.append(self.current_link)
-
-    def handle_data(self, data):
-        if self.current_link is not None:
-            self.current_link["text"] += data
-
-    def handle_endtag(self, tag):
-        if tag == "a":
-            self.current_link = None
-        elif tag == "nav":
-            self.in_navigation = False
+        if attrs.get("id"):
+            self.ids.append(attrs["id"])
+        if tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
+        for attribute in ("src", "href"):
+            value = attrs.get(attribute)
+            if not value or value.startswith(
+                ("#", "mailto:", "tel:", "data:", "javascript:", "https://", "http://", "//")
+            ):
+                continue
+            if attribute == "src" or tag == "link":
+                self.resources.append(value)
+        if tag in ("site-header", "site-footer"):
+            self.shared_components.append(tag)
+        if tag == "script" and attrs.get("src"):
+            self.scripts.append(attrs["src"])
 
 
 class LocalizationTests(unittest.TestCase):
+    def test_all_twelve_localized_pages_exist(self):
+        self.assertEqual(len(PAGES), 12)
+
     def test_native_pages_protect_one_header_and_interface(self):
         for path in PAGES:
             with self.subTest(page=path.relative_to(ROOT)):
@@ -63,12 +62,47 @@ class LocalizationTests(unittest.TestCase):
                 self.assertEqual(page.html.get("translate"), "no")
                 self.assertIn("notranslate", page.html.get("class", "").split())
                 self.assertEqual(page.google, ["notranslate"])
-                self.assertEqual(page.headers, 1)
-                self.assertEqual(len(page.brands), 1)
-                self.assertEqual(len(page.navigation), 1)
-                for element in (page.brands[0], page.navigation[0]):
-                    self.assertEqual(element.get("translate"), "no")
-                    self.assertIn("notranslate", element.get("class", "").split())
+                self.assertEqual(page.shared_components, ["site-header", "site-footer"])
+                self.assertIn("/js/components.js", page.scripts)
+
+    def test_local_routes_fragments_and_assets_resolve(self):
+        def resolve_route(path):
+            candidate = ROOT / path.lstrip("/")
+            for option in (candidate, candidate.with_suffix(".html"), candidate / "index.html"):
+                if option.is_file():
+                    return option
+            return None
+
+        for path in PAGES:
+            with self.subTest(page=path.relative_to(ROOT)):
+                page = PageParser()
+                page.feed(path.read_text())
+                self.assertEqual(len(page.ids), len(set(page.ids)), "duplicate IDs")
+
+                for resource in page.resources:
+                    resource_path = urlsplit(resource).path
+                    target = (ROOT / resource_path.lstrip("/") if resource.startswith("/")
+                              else (path.parent / resource_path).resolve())
+                    self.assertTrue(target.is_file(), f"missing local asset: {resource}")
+
+                for href in page.links:
+                    link = urlsplit(href)
+                    if link.scheme or link.netloc:
+                        continue
+                    if not link.path:
+                        target = path
+                    elif link.path.startswith("/"):
+                        target = resolve_route(link.path)
+                    else:
+                        relative = (path.parent / link.path).resolve().relative_to(ROOT)
+                        target = resolve_route("/" + str(relative))
+                    self.assertIsNotNone(target, f"broken local link: {href}")
+
+                    if link.fragment:
+                        destination = PageParser()
+                        destination.feed(target.read_text())
+                        self.assertIn(link.fragment, destination.ids,
+                                      f"missing fragment target: {href}")
 
     def test_about_pages_contain_only_their_own_language(self):
         spanish = (ROOT / "es/nosotros/index.html").read_text()
@@ -80,30 +114,41 @@ class LocalizationTests(unittest.TestCase):
         self.assertNotIn('class="es"', english)
         self.assertNotIn('class="en"', spanish)
 
-    def test_corridor_navigation_is_localized_and_marks_current_page(self):
-        labels = {
-            "es": ["MÉXICO↓EE.UU.", "REINO UNIDO↓VENTURE",
-                   "MEDIO↓ORIENTE", "EE.UU.↓MÉXICO"],
-            "en": ["MEXICO↓USA", "UK↓VENTURE", "MIDDLE↓EAST", "USA↓MEXICO"],
-        }
-        slugs = ["mexico-to-usa", "uk-venture", "middle-east", "usa-to-mexico"]
+    def test_shared_navigation_supports_all_localized_corridors(self):
+        components = (ROOT / "js/components.js").read_text()
         for path in PAGES:
             with self.subTest(page=path.relative_to(ROOT)):
                 page = PageParser()
                 page.feed(path.read_text())
                 language = page.html["lang"]
-                corridors = [link for link in page.links
-                             if "nav-corridor" in link["attrs"].get("class", "").split()]
-                self.assertEqual([link["text"].strip() for link in corridors], labels[language])
-                self.assertEqual([link["attrs"]["href"] for link in corridors],
-                                 [f"/{language}/{slug}" for slug in slugs])
-                active = [link for link in page.links
-                          if link["attrs"].get("aria-current") == "page"]
-                self.assertEqual(len(active), 1)
-                expected = ("/" if path == ROOT / "index.html" else
-                            "/en/" if path == ROOT / "en/index.html" else
-                            "/" + str(path.relative_to(ROOT).parent))
-                self.assertEqual(active[0]["attrs"]["href"], expected)
+                self.assertEqual(page.shared_components.count("site-header"), 1)
+                for slug in ("mexico-to-usa", "uk-venture", "middle-east", "usa-to-mexico"):
+                    self.assertIn(slug, components)
+                expected_label = "MÉXICO" if language == "es" else "MEXICO"
+                self.assertIn(expected_label, components)
+
+    def test_commercial_and_partner_links_are_preserved(self):
+        readme = (ROOT / "README.md").read_text()
+        pages = "\n".join(path.read_text() for path in PAGES)
+        components = (ROOT / "js/components.js").read_text()
+        for url in (
+            "https://buy.stripe.com/8x29AMgWU5x275f6ajg7e05",
+            "https://buy.stripe.com/bJe00c6ig9Ni0GRbuDg7e07",
+            "https://buy.stripe.com/3cIfZa220e3y2OZfKTg7e02",
+            "https://buy.stripe.com/8x27sE220bVqexH42bg7e03",
+            "https://buy.stripe.com/14A6oAeOM6B6ahr1U3g7e04",
+            "https://buy.stripe.com/9B6dR2dKIaRm3T3fKTg7e08",
+        ):
+            self.assertIn(url, readme)
+        for url in (
+            "https://wa.me/525531384528",
+            "https://www.moujsolutions.com/",
+            "https://www.caafral.com/",
+            "https://www.linkedin.com/in/clenat-desirelle",
+            "https://www.instagram.com/clenatcaafral/",
+            "https://venture.community/",
+        ):
+            self.assertIn(url, pages + components)
 
     def test_leadership_portraits_match_in_both_languages(self):
         expected = [
