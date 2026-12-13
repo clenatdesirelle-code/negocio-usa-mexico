@@ -3,9 +3,25 @@
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('navlinks');
   if (toggle && nav) {
+    const isEnglish = document.documentElement.lang === 'en';
+    const setMenu = (open) => {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', isEnglish
+        ? (open ? 'Close menu' : 'Open menu')
+        : (open ? 'Cerrar menú' : 'Abrir menú'));
+    };
     toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setMenu(!nav.classList.contains('is-open'));
+    });
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus();
+      }
     });
   }
 

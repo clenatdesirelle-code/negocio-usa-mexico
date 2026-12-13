@@ -38,7 +38,7 @@
         { icon: '🔗', textEs: 'Identificar socios y ecosistemas relevantes', textEn: 'Identify relevant partners & ecosystems', highlight: true },
         { icon: '✅', textEs: 'Calificar oportunidades', textEn: 'Qualify opportunities', highlight: true }
       ],
-      resultChaosEs: 'Retrasos, handoffs y pérdida de contexto.',
+      resultChaosEs: 'Retrasos, traspasos y pérdida de contexto.',
       resultChaosEn: 'Delays, handoffs and loss of context.',
       resultCorridorEs: 'Una ruta coordinada y priorizada.',
       resultCorridorEn: 'One coordinated, prioritised pathway.'
@@ -69,8 +69,8 @@
       id: 4,
       titleEs: 'El resultado',
       titleEn: 'The outcome',
-      descEs: 'Un solo socio de desarrollo internacional reduce fricción y acelera el avance.',
-      descEn: 'One international business development partner reduces friction and accelerates progress.',
+      descEs: 'Una ruta coordinada puede reducir la fricción y facilitar el avance.',
+      descEn: 'A coordinated pathway can reduce friction and help move work forward.',
       chaos: [
         { icon: '🔀', textEs: 'Proceso disperso y lento', textEn: 'Scattered and slow process' },
         { icon: '💸', textEs: 'Costos ocultos de coordinación', textEn: 'Hidden coordination costs' },
@@ -147,8 +147,8 @@
             ${renderNodes(s.chaos)}
           </div>
           <div class="demo-savings">
-            <p><strong>${isEs ? 'Tiempo:' : 'Time:'}</strong> ${isEs ? 'reuniones y explicaciones repetidas.' : 'repeated meetings and briefings.'}</p>
-            <p><strong>${isEs ? 'Costos:' : 'Costs:'}</strong> ${isEs ? 'varias facturas y coordinación interna.' : 'multiple invoices and internal coordination.'}</p>
+            <p><strong>${isEs ? 'Tiempo:' : 'Time:'}</strong> ${isEs ? 'reuniones y explicaciones repetidas antes de una presentación.' : 'repeated meetings and briefings before an introduction.'}</p>
+            <p><strong>${isEs ? 'Costos:' : 'Costs:'}</strong> ${isEs ? 'varias facturas más el costo interno de coordinación.' : 'multiple invoices plus the internal cost of coordination.'}</p>
           </div>
           <div class="demo-result">${isEs ? s.resultChaosEs : s.resultChaosEn}</div>
         </div>
@@ -159,8 +159,8 @@
             ${renderNodes(s.corridor)}
           </div>
           <div class="demo-savings">
-            <p><strong>${isEs ? 'Tiempo:' : 'Time:'}</strong> ${isEs ? 'un objetivo compartido y siguientes pasos coordinados.' : 'one shared objective and coordinated next steps.'}</p>
-            <p><strong>${isEs ? 'Costos:' : 'Costs:'}</strong> ${isEs ? 'menos coordinación interna; alcance acordado por adelantado.' : 'less internal coordination; scope agreed in advance.'}</p>
+            <p><strong>${isEs ? 'Tiempo:' : 'Time:'}</strong> ${isEs ? 'un objetivo compartido y menos explicaciones repetidas.' : 'one shared objective and fewer repeated briefings.'}</p>
+            <p><strong>${isEs ? 'Costos:' : 'Costs:'}</strong> ${isEs ? 'posible ahorro de coordinación interna; alcance acordado por adelantado.' : 'potential savings on internal coordination; scope agreed in advance.'}</p>
           </div>
           <div class="demo-result">${isEs ? s.resultCorridorEs : s.resultCorridorEn}</div>
         </div>

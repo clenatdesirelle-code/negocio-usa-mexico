@@ -17,9 +17,8 @@ By CAAFRAL LLC
 
 This is a static site. Deploy the entire folder to Vercel (same project as before).
 
-```bash
-# From repo root, replace content or copy these files into the existing repo
-```
+The legacy `cross_border_business_caafral_v1.html` address redirects to the
+Spanish homepage.
 
 ## Stripe links (do not change)
 
@@ -34,6 +33,8 @@ This is a static site. Deploy the entire folder to Vercel (same project as befor
 
 https://wa.me/525531384528
 
+Email: business@caafral.com
+
 ## Portal images
 
 Replace the four files in `/images/`, or update the portal-specific
@@ -43,4 +44,5 @@ photograph; no partner logo is represented.
 
 ## Interactive demo
 
-Located on homepage (`#demo`). Animated comparison: fragmented providers vs The Corridor Builder.
+Located on both homepages (`#demo`). The step-by-step comparison illustrates
+potential time and coordination-cost savings, not guaranteed results.
