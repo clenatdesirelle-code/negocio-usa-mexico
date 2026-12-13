@@ -1,0 +1,64 @@
+.about-page { --navy: #0f1c2e; --gold: #c4a35a; --serif: "Cormorant Garamond", Georgia, serif; background: #f8f5f0; }
+.about-page .eyebrow { color: #947035; }
+.about-hero { padding-block: var(--hero-space); background: linear-gradient(135deg, #f8f5f0, #eee8dd); }
+.about-hero h1 { max-width: 930px; margin: 18px 0 22px; color: var(--navy); }
+.about-hero .lead { max-width: 760px; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.about-page .btn--navy { background: var(--navy); color: white; }
+.about-page .btn--navy:hover { background: #273a50; color: white; }
+.about-page .btn--whatsapp { background: #167c43; color: white; }
+.about-page .btn--whatsapp:hover { background: #106334; color: white; }
+.about-section { padding-block: var(--section-space); }
+.jorge-card, .daisy-card { overflow: hidden; display: grid; background: white; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+.jorge-card, .daisy-card { grid-template-columns: minmax(260px, .8fr) 1.2fr; }
+.portrait { position: relative; min-height: 360px; overflow: hidden; background: #e6e5e1; }
+.portrait .portrait-image { position: absolute; inset: 0; }
+.profile-copy { padding: clamp(24px, 3vw, 36px); }
+.profile-copy p { color: #536572; }
+.profile-copy .descriptor { color: #276d6e; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.capabilities { margin-top: 48px; }
+.cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cap-card { padding: 25px; border: 1px solid #e6e1d8; border-radius: 12px; background: #fff; }
+.cap-card .number { color: #947035; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.cap-card h3 { margin: 12px 0; font-size: 16px; }
+.cap-card p { margin: 0; color: #536572; font-size: 14px; }
+.network-quote { max-width: 850px; margin: 42px 0 0; border-left: 3px solid var(--gold); padding-left: 25px; color: var(--navy); font: italic 30px/1.3 var(--serif); }
+.feature { margin-top: 48px; padding: clamp(24px, 3vw, 36px); border-radius: 20px; }
+.feature--dark { background: var(--navy); color: #e4e9e9; }
+.feature--dark h2, .feature--dark h3 { color: white; }
+.feature--dark .eyebrow { color: #e7d5b4; }
+.feature--dark p { max-width: 760px; }
+.locations { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.locations span { padding: 10px 15px; border: 1px solid #667783; border-radius: 8px; }
+.feature--light { background: #f0ebe3; }
+.feature--light p { max-width: 760px; color: #536572; }
+.disclaimer { font-size: 13px; }
+.visit { text-align: center; }
+.visit p { margin-inline: auto; }
+.visit .about-actions { justify-content: center; }
+.daisy-card { margin-top: 48px; }
+.award { display: inline-block; padding: 10px 15px; border: 1px solid #d5c59f; border-radius: 8px; background: #faf6ed; font-size: 14px; }
+.complement { padding-block: var(--section-space); background: white; }
+.complement-head { text-align: center; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 35px; }
+.compare article { padding: 30px; border: 1px solid #e6e1d8; border-radius: 14px; background: #f8f5f0; }
+.compare h3 { font: 30px var(--serif); }
+.compare li { margin-bottom: 8px; color: #536572; }
+.compare-summary { max-width: 800px; margin: 32px auto 0; text-align: center; color: #536572; }
+.final-about { padding-block: var(--section-space); text-align: center; }
+.final-about .lead { margin: 0 auto; }
+.final-about .about-actions { justify-content: center; }
+.pricing-float { display: none; }
+@media (max-width: 800px) {
+  .jorge-card, .daisy-card { grid-template-columns: 1fr; }
+  .portrait { min-height: 0; aspect-ratio: 4 / 3; }
+  .cap-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .cap-grid, .compare { grid-template-columns: 1fr; }
+  .about-actions .btn { width: 100%; }
+  .network-quote { font-size: 25px; }
+  .pricing-float { display: block; position: fixed; bottom: 16px; left: 16px; z-index: 45; padding: 11px 18px; border-radius: 30px; background: var(--navy); color: white; box-shadow: 0 5px 25px #0f1c2e40; font-size: 13px; font-weight: 700; }
+  .pricing-float:hover { color: white; }
+  .about-page footer { padding-bottom: 80px; }
+}
