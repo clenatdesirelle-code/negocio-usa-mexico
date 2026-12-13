@@ -30,6 +30,14 @@ layout and components), `css/home.css`, `css/portals.css`, `css/about.css`,
 remain in `en/`, `es/`, and the Spanish root homepage. Approved portraits live
 in `images/jorge-bw.jpg` and `images/clenat-bw.png`.
 
+The shared navigation is generated from `src/frontend/components/header.js`
+and `src/frontend/i18n/navigation.js`. After editing either file, run
+`node scripts/generate-headers.js` and commit the resulting HTML. Run
+`node scripts/generate-headers.js --check` to detect stale generated headers.
+The output remains static, so Vercel does not require a build step or a
+JavaScript-enabled browser to render navigation. The rest of the page content
+is still maintained in the existing localized HTML files.
+
 No NestJS server is included: the current site has no server-side enquiry
 processing and deploys as static files on Vercel. Introduce a separate API
 only when there is a real backend requirement, without changing these routes.

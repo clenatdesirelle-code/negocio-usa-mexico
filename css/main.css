@@ -153,6 +153,7 @@ p { margin-bottom: 16px; }
 }
 .nav-corridor__arrow { color: var(--gold-dark); font-size: 12px; line-height: 1; }
 .navtools { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; }
+.navtools .navtools__contact { min-height: 38px; padding: 8px 14px; font-size: 12px; }
 .btn { max-width: 100%; overflow-wrap: anywhere; }
 
 .language {
