@@ -1,599 +1,221 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Connect with the people you need to move your business forward. International market access across Mexico, the United States, Europe and the Middle East.">
+  <meta name="description" content="Conéctate con las personas adecuadas para impulsar tu negocio. Acceso a mercados internacionales: México, Estados Unidos, Reino Unido, Europa y Medio Oriente.">
   <meta name="theme-color" content="#10243a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2310243a'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia' font-size='42' fill='%23c5a36a'%3EN%3C/text%3E%3C/svg%3E">
-  <title>Negocio USA-Mexico | International Business Development</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --navy: #10243a;
-      --navy-2: #19394b;
-      --teal: #167c80;
-      --teal-dark: #11696c;
-      --gold: #c5a36a;
-      --gold-light: #e7d5b4;
-      --gold-dark: #8d6b3f;
-      --ink: #172b3b;
-      --muted: #62717c;
-      --paper: #f6f6f3;
-      --white: #fff;
-      --line: #e1e6e5;
-      --shadow: 0 22px 60px rgb(16 36 58 / 9%);
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: Inter, "Segoe UI", Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font: 16px/1.65 var(--sans);
-    }
-    a { color: inherit; text-decoration: none; }
-    a:hover { color: var(--teal-dark); }
-    button { font: inherit; }
-    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
-    .eyebrow {
-      margin: 0;
-      color: var(--gold-dark);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .19em;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-    .eyebrow-light { color: var(--gold-light); }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2, .serif { font-family: var(--serif); font-weight: 500; }
-    h1 { margin-bottom: 20px; font-size: clamp(44px, 6vw, 74px); line-height: 1.04; letter-spacing: -.035em; }
-    h2 { margin-bottom: 16px; color: var(--navy); font-size: clamp(34px, 4vw, 50px); line-height: 1.12; letter-spacing: -.025em; }
-    h3 { margin-bottom: 10px; color: var(--navy); font-size: 20px; line-height: 1.28; }
-    p { margin-bottom: 16px; }
-    .muted { color: var(--muted); }
-    .topline { background: var(--navy); color: #dce5e9; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
-    .topline .wrap { display: flex; justify-content: space-between; gap: 20px; padding-block: 8px; }
-    .topline__accent { color: var(--gold-light); }
-
-    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 96%); backdrop-filter: blur(14px); }
-    .nav { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 22px; }
-    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 11px; color: var(--navy); }
-    .brand__mark { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold-dark); font: 19px var(--serif); }
-    .brand__name { display: block; font-size: 12px; font-weight: 850; letter-spacing: .12em; line-height: 1.4; }
-    .brand__sub { display: block; color: var(--muted); font-size: 9px; letter-spacing: .14em; }
-    .navlinks { display: flex; align-items: center; gap: clamp(10px, 1.5vw, 21px); font-size: 12px; font-weight: 650; }
-    .navlinks a { white-space: nowrap; }
-    .navlinks a:hover { color: var(--teal); }
-    .navtools { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
-    .language { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 30px; background: var(--paper); }
-    .language button { border: 0; border-radius: 24px; padding: 6px 9px; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 800; }
-    .language button[aria-pressed="true"] { background: var(--navy); color: var(--white); }
-    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--navy); cursor: pointer; font-size: 20px; }
-
-    .btn {
-      display: inline-flex;
-      min-height: 46px;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      border: 1px solid transparent;
-      border-radius: 30px;
-      padding: 11px 20px;
-      background: var(--teal);
-      color: var(--white);
-      font-size: 13px;
-      font-weight: 750;
-      line-height: 1.35;
-      text-align: center;
-      transition: background .2s ease, transform .2s ease, border-color .2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); background: var(--teal-dark); color: var(--white); }
-    .btn--gold { background: var(--gold); color: var(--navy); }
-    .btn--gold:hover { background: #d5b781; color: var(--navy); }
-    .btn--outline { border-color: rgb(255 255 255 / 45%); background: transparent; color: var(--white); }
-    .btn--outline:hover { border-color: var(--gold-light); background: rgb(255 255 255 / 9%); }
-    .btn--dark-outline { border-color: #bfc9c9; background: transparent; color: var(--navy); }
-    .btn--dark-outline:hover { border-color: var(--teal); background: #eff6f4; color: var(--navy); }
-    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 25px; }
-
-    .hero { overflow: hidden; position: relative; background: radial-gradient(ellipse at 82% 26%, #2c5361 0, transparent 34%), linear-gradient(116deg, #10243a 8%, #17384b 70%, #16484d 100%); color: var(--white); }
-    .hero::after { position: absolute; right: -120px; bottom: -270px; width: 600px; height: 600px; border: 1px solid rgb(197 163 106 / 26%); border-radius: 50%; content: ""; pointer-events: none; }
-    .hero__grid { position: relative; z-index: 1; display: grid; min-height: 580px; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 64px; padding-block: 74px; }
-    .hero h1 { max-width: 760px; margin-top: 17px; color: var(--white); }
-    .hero__copy { max-width: 650px; color: #d5e0e4; font-size: 17px; }
-    .hero__statement { max-width: 650px; margin: 0; border-left: 2px solid var(--gold); padding-left: 16px; color: var(--gold-light); font: italic 19px/1.5 var(--serif); }
-    .hero__aside { position: relative; padding: 28px; border: 1px solid rgb(231 213 180 / 38%); border-radius: 20px; background: linear-gradient(145deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3%)); box-shadow: 0 25px 70px rgb(0 0 0 / 14%); }
-    .hero__aside::before { position: absolute; top: 0; left: 28px; width: 62px; height: 3px; background: var(--gold); content: ""; }
-    .hero__aside h2 { margin: 12px 0 21px; color: var(--white); font-size: 30px; }
-    .hero__route { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgb(255 255 255 / 16%); padding-block: 13px; font-size: 14px; }
-    .hero__route span:last-child { color: var(--gold-light); font-size: 12px; }
-    .hero__fine { margin: 16px 0 0; color: #c4d2d7; font-size: 12px; }
-
-    .path-selector { position: relative; z-index: 2; margin-top: -32px; }
-    .path-selector__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .path-link { display: flex; min-height: 118px; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); border-radius: 13px; padding: 18px; background: var(--white); box-shadow: 0 12px 35px rgb(16 36 58 / 7%); transition: transform .2s ease, border-color .2s ease; }
-    .path-link:hover { transform: translateY(-4px); border-color: var(--gold); color: var(--navy); }
-    .path-link__number { color: var(--gold-dark); font: 18px var(--serif); }
-    .path-link__title { color: var(--navy); font-size: 13px; font-weight: 800; line-height: 1.35; }
-    .path-link__arrow { align-self: flex-end; color: var(--teal); font-size: 18px; line-height: 1; }
-
-    section { padding-block: 90px; }
-    .section-head { max-width: 780px; margin-bottom: 36px; }
-    .section-head h2 { margin-top: 11px; }
-    .section-head p { max-width: 720px; margin-bottom: 0; color: var(--muted); }
-    .section-head--light h2 { color: var(--white); }
-    .section-head--light p { color: #cbd7dc; }
-    .pathway { overflow: hidden; position: relative; }
-    .pathway__top { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
-    .pathway__index { color: var(--gold-dark); font: 18px var(--serif); letter-spacing: .08em; }
-    .pathway__title { max-width: 850px; }
-    .pathway__intro { max-width: 830px; color: var(--muted); font-size: 17px; }
-    .pathway__grid { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 28px; }
-    .visual {
-      display: flex;
-      min-height: 320px;
-      flex-direction: column;
-      justify-content: flex-end;
-      border: 1px solid rgb(197 163 106 / 50%);
-      border-radius: 18px;
-      padding: 25px;
-      background: linear-gradient(155deg, rgb(16 36 58 / 12%), rgb(16 36 58 / 82%)), radial-gradient(ellipse at 78% 25%, #b8a274 0, transparent 25%), linear-gradient(130deg, #b8c2bd, #57747b 45%, #19384a);
-      color: var(--white);
-    }
-    .visual__caption { max-width: 390px; border-left: 2px solid var(--gold); padding-left: 14px; color: var(--white); font: 22px/1.3 var(--serif); }
-    .visual__note { margin: 8px 0 0; color: #e0e8e8; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-    .visual--europe { background: linear-gradient(155deg, rgb(16 36 58 / 8%), rgb(16 36 58 / 82%)), radial-gradient(ellipse at 70% 22%, #d9c7a6 0, transparent 24%), linear-gradient(125deg, #a3b4b6, #647c84 48%, #253a4a); }
-    .visual--middle-east { background: linear-gradient(155deg, rgb(16 36 58 / 8%), rgb(16 36 58 / 80%)), radial-gradient(ellipse at 74% 20%, #edc57b 0, transparent 24%), linear-gradient(130deg, #d5c6a9, #74868a 52%, #183b4a); }
-    .visual--mexico { background: linear-gradient(155deg, rgb(16 36 58 / 8%), rgb(16 36 58 / 83%)), radial-gradient(ellipse at 80% 24%, #d1ad6b 0, transparent 24%), linear-gradient(130deg, #98aaa0, #637b73 48%, #1b3c4b); }
-    .pathway__content { display: flex; flex-direction: column; justify-content: center; }
-    .pathway__content > p { color: var(--muted); }
-    .check-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 20px; margin: 12px 0 22px; padding: 0; list-style: none; }
-    .check-list li { position: relative; padding-left: 19px; color: var(--ink); font-size: 13px; line-height: 1.45; }
-    .check-list li::before { position: absolute; top: .58em; left: 0; width: 7px; height: 7px; border: 1px solid var(--gold-dark); border-radius: 50%; content: ""; }
-    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-top: 29px; }
-    .service-card { display: flex; min-height: 204px; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--white); }
-    .service-card h3 { margin: 8px 0; font-size: 17px; }
-    .service-card p { margin-bottom: 14px; color: var(--muted); font-size: 12px; line-height: 1.55; }
-    .service-card__price { margin-top: auto; color: var(--navy); font-size: 18px; font-weight: 800; }
-    .service-card__price small { color: var(--muted); font-size: 11px; font-weight: 500; }
-    .note { margin: 20px 0 0; color: var(--muted); font-size: 12px; }
-    .ecosystems { margin-top: 38px; border-radius: 18px; padding: 29px; background: var(--navy); color: var(--white); }
-    .ecosystems h3 { margin: 8px 0; color: var(--white); font: 27px var(--serif); }
-    .ecosystems__intro { max-width: 790px; margin-bottom: 22px; color: #cbd7dc; font-size: 13px; }
-    .ecosystems__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .ecosystem-link { min-height: 82px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 10px; padding: 13px; }
-    .ecosystem-link strong { display: block; margin-bottom: 4px; color: var(--gold-light); font-size: 13px; }
-    .ecosystem-link span { display: block; color: #cbd7dc; font-size: 11px; line-height: 1.4; }
-    .ecosystem-link:hover { border-color: var(--gold); }
-
-    .pathway--mexico-us { background: linear-gradient(180deg, #fff 0%, #fbfaf6 100%); }
-    .pathway--europe { background: #f0f3f2; }
-    .pathway--middle-east { background: linear-gradient(135deg, #10243a 0%, #173746 56%, #4a4234 100%); color: var(--white); }
-    .pathway--middle-east .pathway__index { color: var(--gold-light); }
-    .pathway--middle-east h2, .pathway--middle-east h3 { color: var(--white); }
-    .pathway--middle-east .pathway__intro, .pathway--middle-east .pathway__content > p { color: #d1dce0; }
-    .partner-card { display: grid; grid-template-columns: .75fr 1.25fr; gap: 30px; border: 1px solid rgb(231 213 180 / 38%); border-radius: 20px; padding: 30px; background: rgb(255 255 255 / 6%); }
-    .partner-mark { display: grid; min-height: 190px; place-items: center; border: 1px dashed rgb(231 213 180 / 65%); border-radius: 15px; background: linear-gradient(145deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 2%)); text-align: center; }
-    .partner-mark__word { color: var(--gold-light); font: 46px var(--serif); letter-spacing: .09em; }
-    .partner-mark__caption { display: block; color: #cbd7dc; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-    .partner-card h3 { margin: 6px 0 9px; font: 32px var(--serif); }
-    .partner-card__tagline { color: var(--gold-light) !important; font: italic 19px var(--serif); }
-    .partner-card p { color: #d1dce0; font-size: 13px; }
-    .partner-card .check-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .partner-card .check-list li { color: #f0f3f2; }
-    .partner-card .check-list li::before { border-color: var(--gold-light); }
-    .region-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 20px; }
-    .region-tags span { border: 1px solid rgb(231 213 180 / 42%); border-radius: 30px; padding: 5px 10px; color: var(--gold-light); font-size: 11px; }
-    .partner-note { margin: 18px 0 0; color: #becbd0; font-size: 11px; }
-    .pathway--us-mexico { background: linear-gradient(180deg, #fbfaf6 0%, #fff 90%); }
-    .profile { display: grid; grid-template-columns: .75fr 1.25fr; align-items: stretch; gap: 25px; margin-top: 36px; }
-    .profile__identity { display: flex; min-height: 260px; flex-direction: column; justify-content: space-between; border-radius: 17px; padding: 25px; background: var(--navy); color: var(--white); }
-    .profile__monogram { display: grid; width: 65px; height: 65px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold-light); font: 28px var(--serif); }
-    .profile__identity h3 { margin: 20px 0 3px; color: var(--white); font: 25px var(--serif); }
-    .profile__identity p { margin: 0; color: var(--gold-light); font-size: 12px; }
-    .profile__bio { border: 1px solid var(--line); border-radius: 17px; padding: 25px; background: var(--white); }
-    .profile__bio p { color: var(--muted); font-size: 13px; }
-    .text-link { color: var(--teal-dark); font-size: 12px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
-    .sector-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
-    .sector-chip { border: 1px solid #d6dddb; border-radius: 30px; padding: 7px 12px; color: var(--navy); font-size: 11px; }
-    .callout { margin-top: 31px; border-left: 3px solid var(--gold); padding: 3px 0 3px 18px; color: var(--muted); font-size: 12px; }
-
-    .about-section { background: var(--white); }
-    .about-intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 35px; align-items: start; }
-    .about-intro__copy { max-width: 720px; color: var(--muted); }
-    .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-    .team-card { border: 1px solid var(--line); border-radius: 15px; padding: 23px; background: var(--paper); }
-    .team-card .eyebrow { margin-bottom: 12px; }
-    .team-card h3 { font: 25px var(--serif); }
-    .team-card p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
-    .principles { background: var(--navy); color: var(--white); }
-    .principles h2 { color: var(--white); }
-    .principles__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .principle { border-top: 1px solid var(--gold); padding: 17px 5px 0; }
-    .principle strong { display: block; margin-bottom: 7px; color: var(--gold-light); font: 22px var(--serif); }
-    .principle p { margin: 0; color: #cbd7dc; font-size: 12px; }
-
-    .contact { background: #eaf0ee; }
-    .contact__grid { display: grid; grid-template-columns: 1fr .85fr; gap: 45px; align-items: center; }
-    .contact__copy p { max-width: 590px; color: var(--muted); }
-    .contact-box { border: 1px solid var(--line); border-radius: 17px; padding: 25px; background: var(--white); }
-    .contact-box__row { padding-block: 13px; border-bottom: 1px solid var(--line); }
-    .contact-box__row:last-child { border-bottom: 0; }
-    .contact-box small { display: block; margin-bottom: 3px; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
-    .contact-box a { font-weight: 750; overflow-wrap: anywhere; }
-    footer { padding-block: 26px; background: #0b1b2b; color: #bfccd2; font-size: 12px; }
-    .footer__main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    footer a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
-    .footer__legal { margin: 12px 0 0; color: #a9bac2; font-size: 10px; }
-
-    @media (max-width: 1050px) {
-      .navlinks { gap: 11px; font-size: 11px; }
-      .navlinks a:nth-child(2) { white-space: normal; }
-      .brand__sub { display: none; }
-      .hero__grid { gap: 34px; }
-    }
-    @media (max-width: 850px) {
-      .nav { min-height: 70px; }
-      .menu-toggle { display: grid; place-items: center; }
-      .navlinks { position: absolute; top: 70px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); padding: 10px 24px 18px; background: var(--white); box-shadow: 0 18px 30px rgb(16 36 58 / 8%); font-size: 14px; }
-      .navlinks.is-open { display: flex; flex-direction: column; }
-      .navlinks a { padding: 11px 0; border-bottom: 1px solid var(--line); }
-      .hero__grid { min-height: 0; grid-template-columns: 1fr; padding-block: 72px 80px; }
-      .hero__aside { max-width: 600px; }
-      .path-selector__grid { grid-template-columns: repeat(2, 1fr); }
-      .pathway__grid { grid-template-columns: 1fr; }
-      .visual { min-height: 270px; }
-      .service-grid { grid-template-columns: repeat(2, 1fr); }
-      .profile, .partner-card { grid-template-columns: 1fr; }
-      .profile__identity { min-height: 210px; }
-      .partner-mark { min-height: 155px; }
-      .about-intro { grid-template-columns: 1fr; gap: 8px; }
-    }
-    @media (max-width: 580px) {
-      .wrap { width: min(100% - 32px, 1180px); }
-      .topline { font-size: 9px; }
-      .topline .wrap { gap: 8px; }
-      .brand__name { font-size: 10px; }
-      .brand__mark { width: 34px; height: 34px; }
-      .nav { gap: 9px; }
-      .navtools { gap: 5px; }
-      .language button { padding: 6px 7px; font-size: 10px; }
-      .hero__grid { padding-block: 56px 66px; }
-      h1 { font-size: clamp(42px, 13vw, 58px); }
-      .hero__copy { font-size: 15px; }
-      .hero__statement { font-size: 17px; }
-      .hero__aside { padding: 22px; }
-      .path-selector { margin-top: -25px; }
-      .path-selector__grid { gap: 8px; }
-      .path-link { min-height: 112px; padding: 13px; }
-      .path-link__title { font-size: 12px; }
-      section { padding-block: 65px; }
-      .pathway__top { align-items: flex-start; }
-      .pathway__intro { font-size: 15px; }
-      .visual { min-height: 235px; padding: 20px; }
-      .check-list { grid-template-columns: 1fr; }
-      .service-grid { grid-template-columns: 1fr; }
-      .ecosystems { padding: 21px; }
-      .ecosystems__grid { grid-template-columns: repeat(2, 1fr); }
-      .partner-card { gap: 20px; padding: 20px; }
-      .partner-card .check-list { grid-template-columns: 1fr; }
-      .team-grid, .principles__grid, .contact__grid { grid-template-columns: 1fr; }
-      .contact__grid { gap: 25px; }
-      .actions { align-items: stretch; }
-      .actions .btn { flex: 1 1 100%; }
-      .footer__main { align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-    }
-  </style>
+  <title>THE CORRIDOR BUILDER | Desarrollo de Negocios Internacionales</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2310243a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-size='28' fill='%23c5a36a'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/demo.css">
 </head>
 <body>
   <div class="topline">
     <div class="wrap">
-      <span data-en="International business development" data-es="Desarrollo de negocios internacionales">International business development</span>
-      <span class="topline__accent">Mexico · USA · UK · Europe · Middle East</span>
+      <span>Desarrollo de negocios internacionales</span>
+      <span class="topline__accent">México · USA · UK · Europa · Medio Oriente</span>
     </div>
   </div>
+
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="Negocio USA-Mexico home" data-aria-en="Negocio USA-Mexico home" data-aria-es="Inicio de Negocio USA-Mexico">
-        <span class="brand__mark" aria-hidden="true">N</span>
-        <span><span class="brand__name">NEGOCIO USA-MEXICO</span><small class="brand__sub" data-en="INTERNATIONAL BUSINESS BY CAAFRAL" data-es="NEGOCIOS INTERNACIONALES POR CAAFRAL">INTERNATIONAL BUSINESS BY CAAFRAL</small></span>
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">C</span>
+        <span>
+          <span class="brand__name">THE CORRIDOR BUILDER</span>
+          <small class="brand__sub">BY CAAFRAL LLC</small>
+        </span>
       </a>
-      <nav class="navlinks" id="navlinks" aria-label="Main navigation" data-aria-en="Main navigation" data-aria-es="Navegación principal">
-        <a href="#home" data-en="Home" data-es="Inicio">Home</a>
-        <a href="#mexico-usa" data-en="Mexico → USA" data-es="México → EE. UU.">Mexico → USA</a>
-        <a href="#uk-europe" data-en="UK & Venture" data-es="Reino Unido y Venture">UK & Venture</a>
-        <a href="#middle-east" data-en="Middle East" data-es="Medio Oriente">Middle East</a>
-        <a href="#usa-mexico" data-en="USA → Mexico" data-es="EE. UU. → México">USA → Mexico</a>
-        <a href="#about" data-en="About" data-es="Nosotros">About</a>
-        <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+      <nav class="navlinks" id="navlinks" aria-label="Navegación principal">
+        <a href="/">Inicio</a>
+        <a href="/es/mexico-to-usa">México → EE.UU.</a>
+        <a href="/es/uk-venture">UK & Venture</a>
+        <a href="/es/middle-east">Medio Oriente</a>
+        <a href="/es/usa-to-mexico">EE.UU. → México</a>
+        <a href="/#about">Nosotros</a>
+        <a href="#demo">Demo</a>
+        <a href="#contact">Contacto</a>
       </nav>
       <div class="navtools">
-        <div class="language" role="group" aria-label="Choose language" data-aria-en="Choose language" data-aria-es="Elegir idioma">
-          <button type="button" class="language__button" data-language="en" aria-pressed="true">🇺🇸 EN</button>
-          <button type="button" class="language__button" data-language="es" aria-pressed="false">🇲🇽 ES</button>
+        <div class="language" role="group" aria-label="Elegir idioma">
+          <button type="button" data-language="es" aria-pressed="true">🇲🇽 ES</button>
+          <button type="button" data-language="en" aria-pressed="false">🇺🇸 EN</button>
         </div>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" data-aria-en="Open navigation menu" data-aria-es="Abrir menú de navegación" aria-controls="navlinks" aria-expanded="false">☰</button>
+        <a class="btn btn--whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener" style="min-height:38px;padding:8px 14px;font-size:12px;">Contacta a Jorge</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="navlinks" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="home">
       <div class="wrap hero__grid">
         <div>
-          <p class="eyebrow eyebrow-light" data-en="An international business development platform" data-es="Una plataforma internacional de desarrollo de negocios">An international business development platform</p>
-          <h1 data-en="Connect with the people you need to move your business forward." data-es="Conéctate con las personas necesarias para impulsar tu negocio.">Connect with the people you need to move your business forward.</h1>
-          <p class="hero__copy" data-en="We help companies access new markets, identify strategic partners and connect with relevant international business ecosystems — across Mexico, the United States, the UK, Europe and the Middle East." data-es="Te ayudamos a abrir nuevos mercados, encontrar socios estratégicos y acceder a redes empresariales internacionales: desde México hacia Estados Unidos y desde Estados Unidos hacia México, hasta Reino Unido, Europa y Medio Oriente.">We help companies access new markets, identify strategic partners and connect with relevant international business ecosystems — across Mexico, the United States, the UK, Europe and the Middle East.</p>
-          <p class="hero__statement" data-en="Connect with the right people. Unlock the right markets. Move your business forward." data-es="Conéctate con las personas adecuadas para impulsar tu negocio, abrir nuevos mercados y crear oportunidades internacionales.">Connect with the right people. Unlock the right markets. Move your business forward.</p>
+          <p class="eyebrow eyebrow-light">Plataforma de desarrollo de negocios internacionales</p>
+          <h1>Conéctate con las personas adecuadas para impulsar tu negocio.</h1>
+          <p class="hero__copy">Te conectamos con mercados, socios estratégicos y ecosistemas empresariales para abrir nuevas oportunidades internacionales.</p>
+          <p class="hero__statement">Accede a nuevos mercados, encuentra socios estratégicos y construye relaciones comerciales internacionales.</p>
           <div class="actions">
-            <a class="btn btn--gold" href="#contact" data-en="Find Your International Opportunity" data-es="Encuentra tu oportunidad internacional">Find Your International Opportunity</a>
-            <a class="btn btn--outline" href="#pathways" data-en="Explore Our Markets" data-es="Explora nuestros mercados">Explore Our Markets</a>
+            <a class="btn btn--gold" href="#pathways">Explorar mercados</a>
+            <a class="btn btn--outline" href="https://wa.me/525531384528" target="_blank" rel="noopener">Hablar con Jorge</a>
           </div>
         </div>
-        <aside class="hero__aside" aria-label="International expansion pathways" data-aria-en="International expansion pathways" data-aria-es="Rutas de expansión internacional">
-          <p class="eyebrow eyebrow-light" data-en="Four pathways. One connected platform." data-es="Cuatro rutas. Una plataforma conectada.">Four pathways. One connected platform.</p>
-          <h2 class="serif" data-en="Take your business beyond borders." data-es="Impulsa tu negocio al mercado internacional.">Take your business beyond borders.</h2>
-          <div class="hero__route"><strong data-en="Mexico → United States" data-es="México → Estados Unidos">Mexico → United States</strong><span data-en="Market access" data-es="Acceso al mercado">Market access</span></div>
-          <div class="hero__route"><strong data-en="UK & Europe" data-es="Reino Unido y Europa">UK & Europe</strong><span data-en="Venture ecosystem" data-es="Ecosistema venture">Venture ecosystem</span></div>
-          <div class="hero__route"><strong data-en="Middle East" data-es="Medio Oriente">Middle East</strong><span data-en="Partner-led growth" data-es="Crecimiento con socio">Partner-led growth</span></div>
-          <div class="hero__route"><strong data-en="United States → Mexico" data-es="Estados Unidos → México">United States → Mexico</strong><span data-en="Local connections" data-es="Conexiones locales">Local connections</span></div>
-          <p class="hero__fine" data-en="Relevant relationships, thoughtful research and practical commercial coordination." data-es="Relaciones relevantes, investigación estratégica y coordinación comercial práctica.">Relevant relationships, thoughtful research and practical commercial coordination.</p>
+        <aside style="padding:28px;border:1px solid rgb(231 213 180 / 35%);border-radius:20px;background:linear-gradient(145deg,rgb(255 255 255 / 9%),rgb(255 255 255 / 3%));">
+          <p class="eyebrow eyebrow-light">Cuatro corredores. Una plataforma.</p>
+          <h2 class="serif" style="color:#fff;font-size:28px;margin:12px 0 20px;">Impulsa tu negocio más allá de las fronteras.</h2>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid rgb(255 255 255 / 15%);padding:12px 0;font-size:14px;">
+            <strong>México → Estados Unidos</strong><span style="color:var(--gold-light);font-size:12px;">Acceso al mercado</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid rgb(255 255 255 / 15%);padding:12px 0;font-size:14px;">
+            <strong>UK & Europa</strong><span style="color:var(--gold-light);font-size:12px;">Ecosistema venture</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid rgb(255 255 255 / 15%);padding:12px 0;font-size:14px;">
+            <strong>Medio Oriente</strong><span style="color:var(--gold-light);font-size:12px;">Socio estratégico</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid rgb(255 255 255 / 15%);padding:12px 0;font-size:14px;">
+            <strong>EE.UU. → México</strong><span style="color:var(--gold-light);font-size:12px;">Puerta de entrada</span>
+          </div>
         </aside>
       </div>
     </section>
 
-    <div class="path-selector" id="pathways">
+    <!-- PATH SELECTOR -->
+    <section class="path-selector" id="pathways">
       <div class="wrap path-selector__grid">
-        <a class="path-link" href="#mexico-usa"><span class="path-link__number">01</span><span class="path-link__title" data-en="Mexico → United States" data-es="México → Estados Unidos">Mexico → United States</span><span class="path-link__arrow" aria-hidden="true">↗</span></a>
-        <a class="path-link" href="#uk-europe"><span class="path-link__number">02</span><span class="path-link__title" data-en="UK & Europe → Venture" data-es="Reino Unido y Europa → Venture">UK & Europe → Venture</span><span class="path-link__arrow" aria-hidden="true">↗</span></a>
-        <a class="path-link" href="#middle-east"><span class="path-link__number">03</span><span class="path-link__title" data-en="Middle East → Mouj Solutions" data-es="Medio Oriente → Mouj Solutions">Middle East → Mouj Solutions</span><span class="path-link__arrow" aria-hidden="true">↗</span></a>
-        <a class="path-link" href="#usa-mexico"><span class="path-link__number">04</span><span class="path-link__title" data-en="United States → Mexico" data-es="Estados Unidos → México">United States → Mexico</span><span class="path-link__arrow" aria-hidden="true">↗</span></a>
+        <a class="path-link" href="/es/mexico-to-usa">
+          <span class="path-link__number">01</span>
+          <span class="path-link__title">México → Estados Unidos</span>
+          <span class="path-link__arrow">→</span>
+        </a>
+        <a class="path-link" href="/es/uk-venture">
+          <span class="path-link__number">02</span>
+          <span class="path-link__title">UK & Europa · Venture</span>
+          <span class="path-link__arrow">→</span>
+        </a>
+        <a class="path-link" href="/es/middle-east">
+          <span class="path-link__number">03</span>
+          <span class="path-link__title">Medio Oriente · Mouj</span>
+          <span class="path-link__arrow">→</span>
+        </a>
+        <a class="path-link" href="/es/usa-to-mexico">
+          <span class="path-link__number">04</span>
+          <span class="path-link__title">EE.UU. → México</span>
+          <span class="path-link__arrow">→</span>
+        </a>
       </div>
-    </div>
+    </section>
 
-    <section class="pathway pathway--mexico-us" id="mexico-usa">
+    <!-- INTERACTIVE DEMO -->
+    <section class="demo-section" id="demo">
       <div class="wrap">
-        <div class="pathway__top"><p class="eyebrow" data-en="MEXICO → UNITED STATES" data-es="MÉXICO → ESTADOS UNIDOS">MEXICO → UNITED STATES</p><span class="pathway__index" data-en="PATHWAY 01" data-es="RUTA 01">PATHWAY 01</span></div>
-        <div class="pathway__grid">
-          <div class="visual" role="img" aria-label="Visual placeholder: Mexican business expanding into the United States" data-aria-en="Visual placeholder: Mexican business expanding into the United States" data-aria-es="Espacio para imagen: empresa mexicana expandiéndose a Estados Unidos">
-            <span class="visual__caption" data-en="Mexico to the United States" data-es="De México a Estados Unidos">Mexico to the United States</span>
-            <span class="visual__note" data-en="Visual placeholder · Trade · Industry · Expansion" data-es="Espacio para imagen · Comercio · Industria · Expansión">Visual placeholder · Trade · Industry · Expansion</span>
-          </div>
-          <div class="pathway__content">
-            <h2 class="pathway__title" data-en="Take your Mexican business into the United States." data-es="Expande tu negocio mexicano al mercado estadounidense.">Take your Mexican business into the United States.</h2>
-            <p class="pathway__intro" data-en="For Mexican manufacturers, exporters and ambitious companies ready to explore US customers, distributors and commercial partners." data-es="Para fabricantes, exportadores y empresas mexicanas que buscan explorar clientes, distribuidores y socios comerciales en Estados Unidos.">For Mexican manufacturers, exporters and ambitious companies ready to explore US customers, distributors and commercial partners.</p>
-            <ul class="check-list">
-              <li data-en="US market opportunity research" data-es="Investigación de oportunidades en EE. UU.">US market opportunity research</li>
-              <li data-en="Partner and distributor discovery" data-es="Búsqueda de socios y distribuidores">Partner and distributor discovery</li>
-              <li data-en="Buyer and industry introductions" data-es="Presentaciones con compradores y contactos industriales">Buyer and industry introductions</li>
-              <li data-en="Import and export business development" data-es="Desarrollo de negocios de importación y exportación">Import and export business development</li>
-              <li data-en="Commercial representation and coordination" data-es="Representación y coordinación comercial">Commercial representation and coordination</li>
-              <li data-en="Technology, manufacturing and trade relationships" data-es="Relaciones en tecnología, manufactura y comercio">Technology, manufacturing and trade relationships</li>
-            </ul>
-            <div class="actions">
-              <a class="btn" href="mailto:desienmexico@gmail.com?subject=US%20Market%20Opportunities" data-en="Explore US Market Opportunities" data-es="Conecta con oportunidades en Estados Unidos">Explore US Market Opportunities</a>
-              <a class="btn btn--dark-outline" href="#contact" data-en="Connect with Our US Network" data-es="Conecta con nuestra red en EE. UU.">Connect with Our US Network</a>
-            </div>
-          </div>
+        <div class="section-head">
+          <p class="eyebrow eyebrow-light">Ahorro de tiempo y complejidad</p>
+          <h2>Menos tiempo coordinando. Más tiempo creciendo.</h2>
+          <p>Comparación ilustrativa entre gestionar múltiples proveedores de forma independiente y trabajar con un solo socio de desarrollo internacional coordinado.</p>
         </div>
-        <div class="service-grid" aria-label="Mexico to US services" data-aria-en="Mexico to US services" data-aria-es="Servicios de México a Estados Unidos">
-          <article class="service-card"><p class="eyebrow" data-en="PARTNER SEARCH" data-es="BÚSQUEDA DE SOCIOS">PARTNER SEARCH</p><h3 data-en="Partner Discovery" data-es="Búsqueda de socios">Partner Discovery</h3><p data-en="Define target profiles, research relevant US companies and receive a focused findings report." data-es="Definimos el perfil objetivo, investigamos empresas relevantes en EE. UU. y preparamos un informe de hallazgos.">Define target profiles, research relevant US companies and receive a focused findings report.</p><div class="service-card__price" data-en="From $1,250" data-es="Desde $1,250">From $1,250</div></article>
-          <article class="service-card"><p class="eyebrow" data-en="MARKET ACCESS" data-es="ACCESO AL MERCADO">MARKET ACCESS</p><h3 data-en="Market Opportunity Assessment" data-es="Evaluación de oportunidades">Market Opportunity Assessment</h3><p data-en="Assess market context, relevant actors, entry considerations and practical next steps." data-es="Evaluamos el mercado, los actores relevantes, aspectos de entrada y próximos pasos prácticos.">Assess market context, relevant actors, entry considerations and practical next steps.</p><div class="service-card__price" data-en="From $1,500" data-es="Desde $1,500">From $1,500</div></article>
-          <article class="service-card"><p class="eyebrow" data-en="ONGOING SUPPORT" data-es="APOYO CONTINUO">ONGOING SUPPORT</p><h3 data-en="Commercial Representation" data-es="Representación comercial">Commercial Representation</h3><p data-en="Ongoing business development and partner coordination under a defined mandate." data-es="Desarrollo de negocios y coordinación de socios bajo un mandato definido.">Ongoing business development and partner coordination under a defined mandate.</p><div class="service-card__price" data-en="From $1,500 / month" data-es="Desde $1,500 / mes">From $1,500 / month</div></article>
+
+        <p class="demo-disclaimer">Comparación ilustrativa: los tiempos, costos y resultados dependen del proyecto y no están garantizados.</p>
+        <div class="demo-shell">
+          <aside class="demo-nav" id="demo-nav"></aside>
+          <div class="demo-panel" id="demo-panel"></div>
         </div>
-        <p class="note" data-en="Indicative starting prices are in USD. Project scope, deliverables and payment terms are confirmed in writing before payment; custom and partner-delivered projects are quoted separately. US professional ecosystem relationships can inform opportunity research and potential contact identification. Any introduction depends on relevance, availability and mutual consent; no access or commercial outcome is guaranteed." data-es="Los precios iniciales son orientativos y están en USD. El alcance, los entregables y las condiciones de pago se confirman por escrito antes del pago; los proyectos personalizados y prestados por socios se cotizan por separado. Las relaciones con ecosistemas profesionales de EE. UU. pueden orientar la investigación de oportunidades y la identificación de contactos. Cada presentación depende de su pertinencia, disponibilidad y consentimiento mutuo; no se garantiza acceso ni resultado comercial.">Indicative starting prices are in USD. Project scope, deliverables and payment terms are confirmed in writing before payment; custom and partner-delivered projects are quoted separately. US professional ecosystem relationships can inform opportunity research and potential contact identification. Any introduction depends on relevance, availability and mutual consent; no access or commercial outcome is guaranteed.</p>
-        <div class="ecosystems">
-          <p class="eyebrow eyebrow-light" data-en="NETWORK EXPERIENCE" data-es="EXPERIENCIA EN ECOSISTEMAS">NETWORK EXPERIENCE</p>
-          <h3 data-en="Access to US Business & Venture Ecosystems" data-es="Acceso a ecosistemas empresariales y de venture en EE. UU.">Access to US Business & Venture Ecosystems</h3>
-          <p class="ecosystems__intro" data-en="Experience across technology and innovation networks, founder communities, startup development, venture capital education and leadership communities can help us understand where relevant opportunities may exist. These independent ecosystems are not presented as commercial partners or endorsers." data-es="La experiencia en redes de tecnología e innovación, comunidades de fundadores, desarrollo de startups, formación en venture capital y liderazgo ayuda a identificar dónde pueden surgir oportunidades relevantes. Estos ecosistemas independientes no se presentan como socios comerciales ni patrocinadores.">Experience across technology and innovation networks, founder communities, startup development, venture capital education and leadership communities can help us understand where relevant opportunities may exist. These independent ecosystems are not presented as commercial partners or endorsers.</p>
-          <div class="ecosystems__grid">
-            <a class="ecosystem-link" href="https://actonline.org/" target="_blank" rel="noopener noreferrer"><strong>ACT — The App Association ↗</strong><span data-en="Technology, innovation and small business advocacy" data-es="Tecnología, innovación y representación de pequeñas empresas">Technology, innovation and small business advocacy</span></a>
-            <a class="ecosystem-link" href="https://fi.co/" target="_blank" rel="noopener noreferrer"><strong>Founder Institute ↗</strong><span data-en="Founder community and startup development" data-es="Comunidad de fundadores y desarrollo de startups">Founder community and startup development</span></a>
-            <a class="ecosystem-link" href="https://decilegroup.com/" target="_blank" rel="noopener noreferrer"><strong>Decile Group / VC Lab ↗</strong><span data-en="Venture capital education and fund formation" data-es="Formación en venture capital y creación de fondos">Venture capital education and fund formation</span></a>
-            <a class="ecosystem-link" href="https://www.joinopenroom.com/" target="_blank" rel="noopener noreferrer"><strong>Open Room ↗</strong><span data-en="Founder and operator community" data-es="Comunidad de fundadores y operadores">Founder and operator community</span></a>
-            <a class="ecosystem-link" href="https://lvlup.vc/" target="_blank" rel="noopener noreferrer"><strong>LvlUp Ventures ↗</strong><span data-en="Startup development and go-to-market ecosystem" data-es="Desarrollo de startups y ecosistema go-to-market">Startup development and go-to-market ecosystem</span></a>
-            <a class="ecosystem-link" href="https://aspireleaders.org/" target="_blank" rel="noopener noreferrer"><strong>Aspire ↗</strong><span data-en="Entrepreneurial and leadership community" data-es="Comunidad de emprendimiento y liderazgo">Entrepreneurial and leadership community</span></a>
-          </div>
+
+        <div class="demo-message" style="margin-top:32px;">
+          <p>«Menos tiempo coordinando múltiples proveedores. Más tiempo desarrollando tu negocio.»</p>
+          <a class="btn btn--gold" href="https://wa.me/525531384528" target="_blank" rel="noopener">Hablar con Jorge</a>
         </div>
       </div>
     </section>
 
-    <section class="pathway pathway--europe" id="uk-europe">
+    <!-- SERVICES OVERVIEW -->
+    <section id="servicios">
       <div class="wrap">
-        <div class="pathway__top"><p class="eyebrow" data-en="UK & EUROPE → VENTURE PARTNERSHIPS" data-es="REINO UNIDO Y EUROPA → ALIANZAS DE VENTURE">UK & EUROPE → VENTURE PARTNERSHIPS</p><span class="pathway__index" data-en="PATHWAY 02" data-es="RUTA 02">PATHWAY 02</span></div>
-        <div class="pathway__grid">
-          <div class="visual visual--europe" role="img" aria-label="Visual placeholder: London and European venture ecosystem" data-aria-en="Visual placeholder: London and European venture ecosystem" data-aria-es="Espacio para imagen: ecosistema venture de Londres y Europa">
-            <span class="visual__caption" data-en="The UK and European venture ecosystem" data-es="El ecosistema venture del Reino Unido y Europa">The UK and European venture ecosystem</span>
-            <span class="visual__note" data-en="Visual placeholder · Founders · Investors · Partnerships" data-es="Espacio para imagen · Fundadores · Inversores · Alianzas">Visual placeholder · Founders · Investors · Partnerships</span>
-          </div>
-          <div class="pathway__content">
-            <h2 data-en="Connect with the UK and European venture ecosystem." data-es="Conecta con el ecosistema de venture capital del Reino Unido y Europa.">Connect with the UK and European venture ecosystem.</h2>
-            <p class="pathway__intro" data-en="For founders, startups and fund managers exploring investors, strategic partnerships or expansion into the UK and Europe." data-es="Para fundadores, startups y gestores de fondos que exploran inversionistas, alianzas estratégicas o expansión al Reino Unido y Europa.">For founders, startups and fund managers exploring investors, strategic partnerships or expansion into the UK and Europe.</p>
-            <ul class="check-list">
-              <li data-en="Venture ecosystem mapping" data-es="Mapeo del ecosistema venture">Venture ecosystem mapping</li>
-              <li data-en="Investor, fund and angel ecosystem research" data-es="Investigación de inversionistas, fondos y redes de ángeles">Investor, fund and angel ecosystem research</li>
-              <li data-en="UK market access and expansion context" data-es="Contexto de acceso y expansión al mercado británico">UK market access and expansion context</li>
-              <li data-en="Preparation for investor conversations" data-es="Preparación para conversaciones con inversionistas">Preparation for investor conversations</li>
-              <li data-en="Venture and strategic partnership opportunities" data-es="Oportunidades de alianzas venture y estratégicas">Venture and strategic partnership opportunities</li>
-              <li data-en="Facilitated connections where appropriate" data-es="Conexiones facilitadas cuando corresponda">Facilitated connections where appropriate</li>
-            </ul>
-            <div class="actions">
-              <a class="btn" href="mailto:desienmexico@gmail.com?subject=Venture%20Partnerships" data-en="Explore Venture Partnerships" data-es="Explora oportunidades de venture capital en Reino Unido y Europa">Explore Venture Partnerships</a>
-              <a class="btn btn--dark-outline" href="#contact" data-en="Access the UK & European Ecosystem" data-es="Accede al ecosistema del Reino Unido y Europa">Access the UK & European Ecosystem</a>
-            </div>
-          </div>
+        <div class="section-head">
+          <p class="eyebrow">Servicios</p>
+          <h2>Servicios de desarrollo comercial internacional</h2>
+          <p>Precios indicativos en USD. El alcance y los entregables se confirman por escrito antes del pago.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card"><p class="eyebrow" data-en="ECOSYSTEM RESEARCH" data-es="INVESTIGACIÓN DEL ECOSISTEMA">ECOSYSTEM RESEARCH</p><h3 data-en="Venture Ecosystem Mapping" data-es="Mapeo del ecosistema venture">Venture Ecosystem Mapping</h3><p data-en="A focused map of relevant funds, investors, networks and ecosystem entry points." data-es="Un mapa enfocado de fondos, inversionistas, redes y puntos de entrada al ecosistema.">A focused map of relevant funds, investors, networks and ecosystem entry points.</p><div class="service-card__price" data-en="From $1,250" data-es="Desde $1,250">From $1,250</div></article>
-          <article class="service-card"><p class="eyebrow" data-en="FOUNDER PREPARATION" data-es="PREPARACIÓN PARA FUNDADORES">FOUNDER PREPARATION</p><h3 data-en="Venture Ecosystem Briefing" data-es="Sesión informativa del ecosistema venture">Venture Ecosystem Briefing</h3><p data-en="A focused session to understand the ecosystem and prepare for relevant conversations." data-es="Una sesión enfocada para comprender el ecosistema y preparar conversaciones relevantes.">A focused session to understand the ecosystem and prepare for relevant conversations.</p><div class="service-card__price">$250 <small data-en="· 45 minutes" data-es="· 45 minutos">· 45 minutes</small></div></article>
-          <article class="service-card"><p class="eyebrow" data-en="STRATEGIC SUPPORT" data-es="APOYO ESTRATÉGICO">STRATEGIC SUPPORT</p><h3 data-en="Investor Opportunity Assessment" data-es="Evaluación de oportunidades con inversionistas">Investor Opportunity Assessment</h3><p data-en="Review of positioning, ecosystem fit and potential next steps; investment is never guaranteed." data-es="Revisión de posicionamiento, compatibilidad con el ecosistema y próximos pasos; no se garantiza inversión.">Review of positioning, ecosystem fit and potential next steps; investment is never guaranteed.</p><div class="service-card__price" data-en="From $1,500" data-es="Desde $1,500">From $1,500</div></article>
-        </div>
-        <div class="ecosystems" style="margin-top:22px">
-          <p class="eyebrow eyebrow-light" data-en="EUROPEAN VENTURE ECOSYSTEM" data-es="ECOSISTEMA VENTURE EUROPEO">EUROPEAN VENTURE ECOSYSTEM</p>
-          <h3>Venture.Community</h3>
-          <p class="ecosystems__intro" data-en="A European venture ecosystem and professional network connecting founders, specialists and investors. We help clients understand relevant opportunities and can facilitate appropriate connections, subject to availability and consent." data-es="Un ecosistema venture europeo y una red profesional que conecta a fundadores, especialistas e inversionistas. Ayudamos a comprender oportunidades relevantes y podemos facilitar conexiones apropiadas, sujetas a disponibilidad y consentimiento.">A European venture ecosystem and professional network connecting founders, specialists and investors. We help clients understand relevant opportunities and can facilitate appropriate connections, subject to availability and consent.</p>
-          <a class="btn btn--gold" href="https://venture.community/" target="_blank" rel="noopener noreferrer" data-en="Explore Venture.Community ↗" data-es="Explora Venture.Community ↗">Explore Venture.Community ↗</a>
-        </div>
-        <p class="note" data-en="We support ecosystem research and appropriate introductions; we do not guarantee investment, investor access or funding outcomes." data-es="Apoyamos la investigación del ecosistema y las presentaciones apropiadas; no garantizamos inversión, acceso a inversionistas ni resultados de financiamiento.">We support ecosystem research and appropriate introductions; we do not guarantee investment, investor access or funding outcomes.</p>
-      </div>
-    </section>
-
-    <section class="pathway pathway--middle-east" id="middle-east">
-      <div class="wrap">
-        <div class="pathway__top"><p class="eyebrow eyebrow-light" data-en="MIDDLE EAST → STRATEGIC PARTNER" data-es="MEDIO ORIENTE → SOCIO ESTRATÉGICO">MIDDLE EAST → STRATEGIC PARTNER</p><span class="pathway__index" data-en="PATHWAY 03" data-es="RUTA 03">PATHWAY 03</span></div>
-        <div class="section-head section-head--light">
-          <h2 data-en="Discover our Middle East partner." data-es="Descubre nuestro socio estratégico en Medio Oriente.">Discover our Middle East partner.</h2>
-          <p data-en="Through our contractual partnership with Mouj Solutions, companies can explore market strategy and digital growth expertise for the Middle East." data-es="A través de nuestra alianza contractual con Mouj Solutions, las empresas pueden explorar estrategias de mercado y experiencia en crecimiento digital para Medio Oriente.">Through our contractual partnership with Mouj Solutions, companies can explore market strategy and digital growth expertise for the Middle East.</p>
-        </div>
-        <article class="partner-card">
-          <div class="partner-mark" role="img" aria-label="Mouj Solutions logo placeholder" data-aria-en="Mouj Solutions logo placeholder" data-aria-es="Espacio reservado para el logotipo de Mouj Solutions">
-            <div><span class="partner-mark__word">MOUJ</span><span class="partner-mark__caption" data-en="Official logo to be added" data-es="Se agregará el logotipo oficial">Official logo to be added</span></div>
-          </div>
-          <div>
-            <p class="eyebrow eyebrow-light" data-en="CONTRACTUAL PARTNER" data-es="SOCIO CONTRACTUAL">CONTRACTUAL PARTNER</p>
-            <h3>Mouj Solutions</h3>
-            <p class="partner-card__tagline" data-en="Your gateway to business growth in the Middle East." data-es="Tu aliado para impulsar tu negocio en Medio Oriente.">Your gateway to business growth in the Middle East.</p>
-            <p data-en="Mouj Solutions brings partner-delivered market and digital growth capabilities. Companies considering entry or expansion can explore this expertise through our partnership, with service scope agreed directly for each project." data-es="Mouj Solutions aporta capacidades de mercado y crecimiento digital prestadas por nuestro socio. Las empresas que consideran entrar o expandirse pueden explorar esta experiencia mediante nuestra alianza; el alcance se acuerda para cada proyecto.">Mouj Solutions brings partner-delivered market and digital growth capabilities. Companies considering entry or expansion can explore this expertise through our partnership, with service scope agreed directly for each project.</p>
-            <ul class="check-list">
-              <li data-en="Go-to-market and market entry strategy" data-es="Estrategia go-to-market y entrada al mercado">Go-to-market and market entry strategy</li>
-              <li data-en="Market, buyer and lead research" data-es="Investigación de mercado, compradores y prospectos">Market, buyer and lead research</li>
-              <li data-en="AI visibility / GEO and SEO" data-es="Visibilidad en IA / GEO y SEO">AI visibility / GEO and SEO</li>
-              <li data-en="Google and Meta advertising" data-es="Publicidad en Google y Meta">Google and Meta advertising</li>
-              <li data-en="Lead generation and digital growth strategy" data-es="Generación de prospectos y estrategia de crecimiento digital">Lead generation and digital growth strategy</li>
-              <li data-en="Commercial development" data-es="Desarrollo comercial">Commercial development</li>
-            </ul>
-            <div class="region-tags" aria-label="Geographic focus" data-aria-en="Geographic focus" data-aria-es="Enfoque geográfico">
-              <span>United Arab Emirates</span><span>Dubai</span><span>Abu Dhabi</span><span data-en="Saudi Arabia" data-es="Arabia Saudita">Saudi Arabia</span><span data-en="Wider Middle East" data-es="Medio Oriente ampliado">Wider Middle East</span>
-            </div>
-            <div class="actions">
-              <a class="btn btn--gold" href="https://www.moujsolutions.com/" target="_blank" rel="noopener noreferrer" data-en="Discover Mouj Solutions ↗" data-es="Descubre Mouj Solutions ↗">Discover Mouj Solutions ↗</a>
-              <a class="btn btn--outline" href="mailto:desienmexico@gmail.com?subject=Middle%20East%20Project" data-en="Discuss a Middle East Project" data-es="Habla con nosotros sobre un proyecto en Medio Oriente">Discuss a Middle East Project</a>
-            </div>
-          </div>
-        </article>
-        <p class="partner-note" data-en="Mouj Solutions delivers its own services. CAAFRAL supports business development and coordination through the partnership; service scope, delivery and commercial terms are confirmed with the relevant provider before work begins." data-es="Mouj Solutions presta sus propios servicios. CAAFRAL apoya el desarrollo de negocios y la coordinación mediante esta alianza; el alcance, la prestación y las condiciones comerciales se confirman con el proveedor correspondiente antes de iniciar.">Mouj Solutions delivers its own services. CAAFRAL supports business development and coordination through the partnership; service scope, delivery and commercial terms are confirmed with the relevant provider before work begins.</p>
-      </div>
-    </section>
-
-    <section class="pathway pathway--us-mexico" id="usa-mexico">
-      <div class="wrap">
-        <div class="pathway__top"><p class="eyebrow" data-en="UNITED STATES → MEXICO" data-es="ESTADOS UNIDOS → MÉXICO">UNITED STATES → MEXICO</p><span class="pathway__index" data-en="PATHWAY 04" data-es="RUTA 04">PATHWAY 04</span></div>
-        <div class="pathway__grid">
-          <div class="visual visual--mexico" role="img" aria-label="Visual placeholder: Mexico manufacturing, business and media industries" data-aria-en="Visual placeholder: Mexico manufacturing, business and media industries" data-aria-es="Espacio para imagen: manufactura, negocios e industrias de medios en México">
-            <span class="visual__caption" data-en="Your gateway to the Mexican market" data-es="Tu puerta de entrada al mercado mexicano">Your gateway to the Mexican market</span>
-            <span class="visual__note" data-en="Visual placeholder · Manufacturing · Media · Business" data-es="Espacio para imagen · Manufactura · Medios · Negocios">Visual placeholder · Manufacturing · Media · Business</span>
-          </div>
-          <div class="pathway__content">
-            <h2 data-en="Your gateway to the Mexican market." data-es="Tu puerta de entrada al mercado mexicano.">Your gateway to the Mexican market.</h2>
-            <p class="pathway__intro" data-en="Mexico offers significant industrial, manufacturing, media and commercial opportunities. The right local relationships can make it easier for US companies to understand the market and navigate a considered entry." data-es="México ofrece importantes oportunidades industriales, manufactureras, de medios y comerciales. Las relaciones locales adecuadas pueden facilitar que las empresas estadounidenses comprendan el mercado y planifiquen su entrada.">Mexico offers significant industrial, manufacturing, media and commercial opportunities. The right local relationships can make it easier for US companies to understand the market and navigate a considered entry.</p>
-            <ul class="check-list">
-              <li data-en="Mexican manufacturers and industrial contacts" data-es="Fabricantes y contactos industriales mexicanos">Mexican manufacturers and industrial contacts</li>
-              <li data-en="Suppliers, distributors and commercial partners" data-es="Proveedores, distribuidores y socios comerciales">Suppliers, distributors and commercial partners</li>
-              <li data-en="Import/export opportunities and local market insight" data-es="Oportunidades de importación/exportación e inteligencia local">Import/export opportunities and local market insight</li>
-              <li data-en="Technology and business partnerships" data-es="Alianzas de tecnología y negocios">Technology and business partnerships</li>
-              <li data-en="Media, television, entertainment and production relationships" data-es="Relaciones en medios, televisión, entretenimiento y producción">Media, television, entertainment and production relationships</li>
-              <li data-en="Advertising agencies and brand collaboration opportunities" data-es="Agencias de publicidad y oportunidades de colaboración con marcas">Advertising agencies and brand collaboration opportunities</li>
-            </ul>
-            <div class="actions">
-              <a class="btn" href="mailto:desienmexico@gmail.com?subject=Mexican%20Market%20Access" data-en="Access the Mexican Market" data-es="Accede al mercado mexicano">Access the Mexican Market</a>
-              <a class="btn btn--dark-outline" href="#jorge" data-en="Find Mexican Business Partners" data-es="Encuentra socios comerciales en México">Find Mexican Business Partners</a>
-              <a class="btn btn--gold" href="mailto:desienmexico@gmail.com?subject=Mexico%20Expansion" data-en="Discuss Your Mexico Expansion" data-es="Impulsa tu expansión en México">Discuss Your Mexico Expansion</a>
-            </div>
-          </div>
-        </div>
-        <div class="profile" id="jorge">
-          <div class="profile__identity">
-            <span class="profile__monogram" aria-hidden="true">J</span>
-            <div><h3>Jorge</h3><p data-en="Mexico Business & Industry Network" data-es="Red empresarial e industrial de México">Mexico Business & Industry Network</p></div>
-          </div>
-          <div class="profile__bio">
-            <p class="eyebrow" data-en="MEXICO-SIDE BUSINESS LEAD" data-es="LÍDER DE RELACIONES COMERCIALES EN MÉXICO">MEXICO-SIDE BUSINESS LEAD</p>
-            <h3 data-en="A practical connection to Mexico's business ecosystem." data-es="Una conexión práctica con el ecosistema empresarial de México.">A practical connection to Mexico's business ecosystem.</h3>
-            <p data-en="Jorge brings practical experience in international trade, import and export operations, and business development across Mexico, the United States and China. Through his professional experience, including his work with Honey Whale, he has developed knowledge of international sourcing, product imports and exports, electric mobility and commercial operations. His professional relationships across the Mexican business ecosystem help us identify relevant contacts and opportunities for companies looking to establish or expand their presence in Mexico." data-es="Jorge aporta experiencia práctica en comercio internacional, operaciones de importación y exportación y desarrollo de negocios entre México, Estados Unidos y China. A través de su trayectoria profesional, incluido su trabajo con Honey Whale, ha desarrollado conocimientos en abastecimiento internacional, importación y exportación de productos, movilidad eléctrica y operaciones comerciales. Sus relaciones profesionales en el ecosistema empresarial mexicano nos ayudan a identificar contactos y oportunidades relevantes para empresas que buscan establecerse o expandirse en México.">Jorge brings practical experience in international trade, import and export operations, and business development across Mexico, the United States and China. Through his professional experience, including his work with Honey Whale, he has developed knowledge of international sourcing, product imports and exports, electric mobility and commercial operations. His professional relationships across the Mexican business ecosystem help us identify relevant contacts and opportunities for companies looking to establish or expand their presence in Mexico.</p>
-            <a class="text-link" href="https://honeywhale.com.mx/" target="_blank" rel="noopener noreferrer" data-en="Discover Honey Whale ↗" data-es="Descubre Honey Whale ↗">Discover Honey Whale ↗</a>
-          </div>
-        </div>
-        <div class="sector-row" aria-label="Mexico sectors" data-aria-en="Mexico sectors" data-aria-es="Sectores en México">
-          <span class="sector-chip" data-en="Manufacturing & industry" data-es="Manufactura e industria">Manufacturing & industry</span>
-          <span class="sector-chip" data-en="Technology" data-es="Tecnología">Technology</span>
-          <span class="sector-chip" data-en="Trade & sourcing" data-es="Comercio y abastecimiento">Trade & sourcing</span>
-          <span class="sector-chip" data-en="Media & television" data-es="Medios y televisión">Media & television</span>
-          <span class="sector-chip" data-en="Film & production" data-es="Cine y producción">Film & production</span>
-          <span class="sector-chip" data-en="Brands & advertising" data-es="Marcas y publicidad">Brands & advertising</span>
-        </div>
-        <div class="service-grid">
-          <article class="service-card"><p class="eyebrow" data-en="LOCAL CONNECTIONS" data-es="CONEXIONES LOCALES">LOCAL CONNECTIONS</p><h3 data-en="Qualified Business Introduction" data-es="Presentación comercial calificada">Qualified Business Introduction</h3><p data-en="A relevant, mutually agreed introduction based on your business goal and target profile." data-es="Una presentación relevante y aceptada por ambas partes, según tu objetivo y perfil comercial.">A relevant, mutually agreed introduction based on your business goal and target profile.</p><div class="service-card__price">$350</div></article>
-          <article class="service-card"><p class="eyebrow" data-en="MARKET RESEARCH" data-es="INVESTIGACIÓN DE MERCADO">MARKET RESEARCH</p><h3 data-en="Market Opportunity Assessment" data-es="Evaluación de oportunidades de mercado">Market Opportunity Assessment</h3><p data-en="Focused research into Mexican market context, relevant actors and practical entry considerations." data-es="Investigación enfocada en el mercado mexicano, actores relevantes y consideraciones prácticas de entrada.">Focused research into Mexican market context, relevant actors and practical entry considerations.</p><div class="service-card__price" data-en="From $1,500" data-es="Desde $1,500">From $1,500</div></article>
-          <article class="service-card"><p class="eyebrow" data-en="CROSS-BORDER" data-es="TRANSFRONTERIZO">CROSS-BORDER</p><h3 data-en="Market Entry Project" data-es="Proyecto de entrada al mercado">Market Entry Project</h3><p data-en="A tailored project for partner outreach, market access and commercial development." data-es="Proyecto a medida para búsqueda de socios, acceso al mercado y desarrollo comercial.">A tailored project for partner outreach, market access and commercial development.</p><div class="service-card__price" data-en="From $4,500" data-es="Desde $4,500">From $4,500</div></article>
-        </div>
-        <p class="note" data-en="Introductions are coordinated only when relevant and mutually agreed. Professional relationships do not imply formal endorsements or partnerships; no supplier, contract, sales or market-entry outcome is guaranteed." data-es="Las presentaciones se coordinan únicamente cuando son relevantes y existe acuerdo mutuo. Las relaciones profesionales no implican respaldo ni alianzas formales; no se garantizan proveedores, contratos, ventas ni resultados de entrada al mercado.">Introductions are coordinated only when relevant and mutually agreed. Professional relationships do not imply formal endorsements or partnerships; no supplier, contract, sales or market-entry outcome is guaranteed.</p>
-      </div>
-    </section>
-
-    <section class="about-section" id="about">
-      <div class="wrap">
-        <div class="about-intro">
-          <div>
-            <p class="eyebrow" data-en="ABOUT THE TEAM" data-es="SOBRE EL EQUIPO">ABOUT THE TEAM</p>
-            <h2 data-en="Local relationships. International business experience." data-es="Relaciones locales. Experiencia en negocios internacionales.">Local relationships. International business experience.</h2>
-          </div>
-          <div class="about-intro__copy">
-            <p data-en="Negocio USA-Mexico is an international business development initiative by CAAFRAL LLC. We combine Mexico-side operational relationships with international market development and cross-border commercial coordination." data-es="Negocio USA-Mexico es una iniciativa de desarrollo internacional de negocios de CAAFRAL LLC. Combinamos relaciones operativas en México con desarrollo de mercados internacionales y coordinación comercial transfronteriza.">Negocio USA-Mexico is an international business development initiative by CAAFRAL LLC. We combine Mexico-side operational relationships with international market development and cross-border commercial coordination.</p>
-            <p data-en="Our work begins with the company's goals, the market it wants to reach and the relationships that may help move the opportunity forward." data-es="Nuestro trabajo comienza con los objetivos de la empresa, el mercado al que quiere llegar y las relaciones que podrían impulsar la oportunidad.">Our work begins with the company's goals, the market it wants to reach and the relationships that may help move the opportunity forward.</p>
-          </div>
-        </div>
-        <div class="team-grid">
-          <article class="team-card">
-            <p class="eyebrow" data-en="MEXICO BUSINESS & TRADE NETWORK" data-es="RED EMPRESARIAL Y COMERCIAL DE MÉXICO">MEXICO BUSINESS & TRADE NETWORK</p>
-            <h3>Jorge</h3>
-            <p data-en="Jorge leads Mexico-side relationships, bringing practical experience in international trade and import/export operations involving Mexico, the United States and China. His professional background includes electric scooters and mobility products and work with Honey Whale, alongside relationships across Mexican business and industry networks." data-es="Jorge lidera las relaciones en México y aporta experiencia práctica en comercio internacional y operaciones de importación y exportación entre México, Estados Unidos y China. Su trayectoria incluye scooters eléctricos y productos de movilidad, así como su trabajo con Honey Whale y relaciones en redes empresariales e industriales mexicanas.">Jorge leads Mexico-side relationships, bringing practical experience in international trade and import/export operations involving Mexico, the United States and China. His professional background includes electric scooters and mobility products and work with Honey Whale, alongside relationships across Mexican business and industry networks.</p>
+          <article class="service-card">
+            <p class="eyebrow">Representación</p>
+            <h3>Commercial Representation</h3>
+            <p>Desarrollo comercial continuo y coordinación de socios bajo un mandato definido.</p>
+            <div class="service-card__price">Desde $1,500<small> / mes</small></div>
+            <a class="btn btn--dark-outline" href="https://buy.stripe.com/8x29AMgWU5x275f6ajg7e05" target="_blank" rel="noopener">Paga seguro</a>
           </article>
-          <article class="team-card">
-            <p class="eyebrow" data-en="INTERNATIONAL BUSINESS DEVELOPMENT PARTNER" data-es="SOCIA DE DESARROLLO INTERNACIONAL DE NEGOCIOS">INTERNATIONAL BUSINESS DEVELOPMENT PARTNER</p>
-            <h3>Clénat</h3>
-            <p data-en="Clénat supports international business development, cross-border commercial strategy and relationships with professional ecosystems in the United States and Europe. Her role complements Jorge's Mexico-side business and industry relationships." data-es="Clénat apoya el desarrollo internacional de negocios, la estrategia comercial transfronteriza y las relaciones con ecosistemas profesionales en Estados Unidos y Europa. Su rol complementa las relaciones empresariales e industriales de Jorge en México.">Clénat supports international business development, cross-border commercial strategy and relationships with professional ecosystems in the United States and Europe. Her role complements Jorge's Mexico-side business and industry relationships.</p>
+          <article class="service-card">
+            <p class="eyebrow">Proyecto</p>
+            <h3>Market Entry Project</h3>
+            <p>Proyecto a medida para outreach de socios, acceso a mercado y desarrollo comercial.</p>
+            <div class="service-card__price">Desde $4,500</div>
+            <a class="btn btn--dark-outline" href="https://buy.stripe.com/bJe00c6ig9Ni0GRbuDg7e07" target="_blank" rel="noopener">Paga seguro</a>
+          </article>
+          <article class="service-card">
+            <p class="eyebrow">Introducción</p>
+            <h3>Qualified Business Introduction</h3>
+            <p>Una introducción relevante y mutuamente acordada según tu objetivo y perfil objetivo.</p>
+            <div class="service-card__price">$350</div>
+            <a class="btn btn--dark-outline" href="https://buy.stripe.com/3cIfZa220e3y2OZfKTg7e02" target="_blank" rel="noopener">Paga seguro</a>
+          </article>
+          <article class="service-card">
+            <p class="eyebrow">Investigación</p>
+            <h3>Research & Market Access</h3>
+            <p>Investigación enfocada del contexto de mercado, actores relevantes y consideraciones de entrada.</p>
+            <div class="service-card__price">Desde $1,500</div>
+            <a class="btn btn--dark-outline" href="https://buy.stripe.com/8x27sE220bVqexH42bg7e03" target="_blank" rel="noopener">Paga seguro</a>
+          </article>
+          <article class="service-card">
+            <p class="eyebrow">Descubrimiento</p>
+            <h3>Partner Discovery</h3>
+            <p>Define perfiles objetivo, investiga empresas relevantes y recibe un informe de hallazgos.</p>
+            <div class="service-card__price">Desde $1,250</div>
+            <a class="btn btn--dark-outline" href="https://buy.stripe.com/14A6oAeOM6B6ahr1U3g7e04" target="_blank" rel="noopener">Paga seguro</a>
+          </article>
+          <article class="service-card">
+            <p class="eyebrow">Briefing</p>
+            <h3>Ecosystem Briefing</h3>
+            <p>Sesión enfocada para entender el ecosistema y prepararte para conversaciones relevantes.</p>
+            <div class="service-card__price">$250 <small>· 45 min</small></div>
+            <a class="btn btn--dark-outline" href="https://buy.stripe.com/9B6dR2dKIaRm3T3fKTg7e08" target="_blank" rel="noopener">Paga seguro</a>
           </article>
         </div>
+        <p class="note" style="margin-top:28px;">Los precios son indicativos. Para proyectos de alcance variable usamos un proceso de cotización previa. Las introducciones dependen de relevancia, disponibilidad y consentimiento mutuo. No se garantiza ningún resultado comercial.</p>
       </div>
     </section>
 
-    <section class="principles">
-      <div class="wrap">
-        <div class="section-head section-head--light">
-          <p class="eyebrow eyebrow-light" data-en="HOW WE WORK" data-es="CÓMO TRABAJAMOS">HOW WE WORK</p>
-          <h2 data-en="Thoughtful access. Clear expectations." data-es="Acceso estratégico. Expectativas claras.">Thoughtful access. Clear expectations.</h2>
-        </div>
-        <div class="principles__grid">
-          <article class="principle"><strong data-en="01 · Understand" data-es="01 · Comprender">01 · Understand</strong><p data-en="Clarify your objective, market and ideal partner profile." data-es="Definimos tu objetivo, mercado y perfil de socio ideal.">Clarify your objective, market and ideal partner profile.</p></article>
-          <article class="principle"><strong data-en="02 · Identify" data-es="02 · Identificar">02 · Identify</strong><p data-en="Research relevant companies, people and commercial opportunities." data-es="Investigamos empresas, contactos y oportunidades comerciales relevantes.">Research relevant companies, people and commercial opportunities.</p></article>
-          <article class="principle"><strong data-en="03 · Coordinate" data-es="03 · Coordinar">03 · Coordinate</strong><p data-en="Facilitate appropriate connections and agreed next steps." data-es="Facilitamos conexiones apropiadas y los próximos pasos acordados.">Facilitate appropriate connections and agreed next steps.</p></article>
-        </div>
-        <p class="note" style="color:#cbd7dc" data-en="We facilitate access and introductions through professional relationships and partners. Introductions are subject to confirmation, relevance, availability and mutual consent. We do not guarantee funding, contracts, sales or commercial outcomes." data-es="Facilitamos acceso y presentaciones mediante relaciones profesionales y socios. Toda presentación está sujeta a confirmación, pertinencia, disponibilidad y consentimiento mutuo. No garantizamos financiamiento, contratos, ventas ni resultados comerciales.">We facilitate access and introductions through professional relationships and partners. Introductions are subject to confirmation, relevance, availability and mutual consent. We do not guarantee funding, contracts, sales or commercial outcomes.</p>
-      </div>
-    </section>
+    <section id="about"><div class="wrap"><p class="eyebrow">Nosotros</p><h2>Nosotros</h2><p class="lead">The Corridor Builder es una iniciativa de CAAFRAL LLC que conecta empresas con mercados, socios y ecosistemas internacionales.</p></div></section>
 
-    <section class="contact" id="contact">
-      <div class="wrap contact__grid">
-        <div class="contact__copy">
-          <p class="eyebrow" data-en="START A CONVERSATION" data-es="INICIEMOS UNA CONVERSACIÓN">START A CONVERSATION</p>
-          <h2 data-en="Where do you want to grow next?" data-es="¿Hacia dónde quieres crecer ahora?">Where do you want to grow next?</h2>
-          <p data-en="Tell us what you are building, which market you want to reach and the kind of partner or opportunity you are looking for." data-es="Cuéntanos qué estás desarrollando, a qué mercado quieres llegar y qué tipo de socio u oportunidad estás buscando.">Tell us what you are building, which market you want to reach and the kind of partner or opportunity you are looking for.</p>
-          <a class="btn" href="mailto:desienmexico@gmail.com?subject=International%20Business%20Enquiry" data-en="Discuss Your Opportunity" data-es="Hablemos de tu oportunidad">Discuss Your Opportunity</a>
+    <!-- CONTACT -->
+    <section id="contact" style="background:#eaf0ee;">
+      <div class="wrap" style="display:grid;grid-template-columns:1fr .9fr;gap:48px;align-items:center;">
+        <div>
+          <p class="eyebrow">Contacto</p>
+          <h2>¿Hacia dónde quieres crecer?</h2>
+          <p class="muted">Cuéntanos qué estás construyendo, a qué mercado quieres llegar y qué tipo de socio u oportunidad buscas.</p>
+          <div class="actions">
+            <a class="btn btn--whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener">WhatsApp · Jorge</a>
+            <a class="btn btn--dark-outline" href="mailto:business@caafral.com">business@caafral.com</a>
+          </div>
         </div>
-        <div class="contact-box">
-          <div class="contact-box__row"><small data-en="International business enquiries" data-es="Consultas de negocios internacionales">International business enquiries</small><a href="mailto:desienmexico@gmail.com">desienmexico@gmail.com</a></div>
-          <div class="contact-box__row"><small data-en="Business initiative by" data-es="Iniciativa empresarial de">Business initiative by</small><a href="https://www.caafral.com/" target="_blank" rel="noopener noreferrer">CAAFRAL LLC ↗</a></div>
-          <div class="contact-box__row"><small data-en="Partner for Middle East growth" data-es="Socio para crecer en Medio Oriente">Partner for Middle East growth</small><a href="https://www.moujsolutions.com/" target="_blank" rel="noopener noreferrer">Mouj Solutions ↗</a></div>
+        <div style="border:1px solid var(--line);border-radius:18px;padding:28px;background:#fff;">
+          <div style="padding-block:14px;border-bottom:1px solid var(--line);">
+            <small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">WhatsApp</small>
+            <a href="https://wa.me/525531384528" target="_blank" rel="noopener" style="font-weight:750;">+52 55 3138 4528</a>
+          </div>
+          <div style="padding-block:14px;border-bottom:1px solid var(--line);">
+            <small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Email</small>
+            <a href="mailto:business@caafral.com" style="font-weight:750;">business@caafral.com</a>
+          </div>
+          <div style="padding-block:14px;border-bottom:1px solid var(--line);">
+            <small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">LinkedIn</small>
+            <a href="https://www.linkedin.com/in/clenat-desirelle" target="_blank" rel="noopener" style="font-weight:750;">Clénat Desirelle</a>
+          </div>
+          <div style="padding-block:14px;">
+            <small style="display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Instagram</small>
+            <a href="https://www.instagram.com/clenatcaafral/" target="_blank" rel="noopener" style="font-weight:750;">@clenatcaafral</a>
+          </div>
         </div>
       </div>
     </section>
@@ -602,66 +224,23 @@
   <footer>
     <div class="wrap">
       <div class="footer__main">
-        <span>© <span id="year"></span> Negocio USA-Mexico</span>
-        <span><span data-en="A business initiative by" data-es="Una iniciativa empresarial de">A business initiative by</span> <a href="https://www.caafral.com/" target="_blank" rel="noopener noreferrer">CAAFRAL LLC</a></span>
-        <a href="mailto:desienmexico@gmail.com">desienmexico@gmail.com</a>
+        <span>THE CORRIDOR BUILDER · A business initiative by <a href="https://www.caafral.com/" target="_blank" rel="noopener">CAAFRAL LLC</a></span>
+        <span>
+          <a href="https://www.moujsolutions.com/" target="_blank" rel="noopener">Mouj Solutions</a> ·
+          <a href="https://wa.me/525531384528" target="_blank" rel="noopener">WhatsApp</a>
+        </span>
       </div>
-      <p class="footer__legal" data-en="Professional networks and partner services are independent; access and introductions depend on availability, relevance and consent. Engagement scope, deliverables and commercial terms are confirmed before work begins." data-es="Las redes profesionales y los servicios de socios son independientes; el acceso y las presentaciones dependen de disponibilidad, pertinencia y consentimiento. El alcance, los entregables y las condiciones comerciales se confirman antes de iniciar cada proyecto.">Professional networks and partner services are independent; access and introductions depend on availability, relevance and consent. Engagement scope, deliverables and commercial terms are confirmed before work begins.</p>
+      <a href="mailto:business@caafral.com">business@caafral.com</a>
+      <p class="footer__legal">Facilitamos acceso e introducciones a través de relaciones profesionales y socios. Las introducciones están sujetas a confirmación, relevancia, disponibilidad y consentimiento mutuo. No garantizamos financiamiento, contratos, ventas ni resultados comerciales.</p>
     </div>
   </footer>
-  <script>
-    const languageButtons = document.querySelectorAll("[data-language]");
-    const menuToggle = document.getElementById("menu-toggle");
-    const navlinks = document.getElementById("navlinks");
-    const pageDescription = document.querySelector('meta[name="description"]');
-    let currentLanguage = "en";
 
-    function setLanguage(language) {
-      currentLanguage = language;
-      document.documentElement.lang = language;
-      document.querySelectorAll("[data-en][data-es]").forEach((element) => {
-        element.textContent = element.getAttribute(`data-${language}`);
-      });
-      document.querySelectorAll("[data-aria-en][data-aria-es]").forEach((element) => {
-        element.setAttribute("aria-label", element.getAttribute(`data-aria-${language}`));
-      });
-      menuToggle.setAttribute("aria-label", menuToggle.getAttribute("aria-expanded") === "true"
-        ? (language === "en" ? "Close navigation menu" : "Cerrar menú de navegación")
-        : (language === "en" ? "Open navigation menu" : "Abrir menú de navegación"));
-      document.title = language === "en"
-        ? "Negocio USA-Mexico | International Business Development"
-        : "Negocio USA-Mexico | Desarrollo Internacional de Negocios";
-      pageDescription.content = language === "en"
-        ? "Connect with the people you need to move your business forward. International market access across Mexico, the United States, Europe and the Middle East."
-        : "Conéctate con las personas necesarias para impulsar tu negocio. Acceso a mercados internacionales en México, Estados Unidos, Europa y Medio Oriente.";
-      languageButtons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.language === language));
-      });
-    }
+  <a class="wa-float" href="https://wa.me/525531384528" target="_blank" rel="noopener" aria-label="WhatsApp Jorge">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>Hablar con Jorge</span>
+  </a>
 
-    languageButtons.forEach((button) => {
-      button.addEventListener("click", () => setLanguage(button.dataset.language));
-    });
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navlinks.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen
-        ? (currentLanguage === "en" ? "Close navigation menu" : "Cerrar menú de navegación")
-        : (currentLanguage === "en" ? "Open navigation menu" : "Abrir menú de navegación"));
-      menuToggle.textContent = isOpen ? "×" : "☰";
-    });
-
-    navlinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navlinks.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", currentLanguage === "en" ? "Open navigation menu" : "Abrir menú de navegación");
-        menuToggle.textContent = "☰";
-      });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <script src="/js/main.js"></script>
+  <script src="/js/demo.js"></script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+# THE CORRIDOR BUILDER — Website V2
+
+International Market Access & Business Development
+By CAAFRAL LLC
+
+## Structure
+
+- `/` — Spanish homepage (default)
+- `/en/` — English homepage
+- `/es/mexico-to-usa` — Portal México → USA
+- `/es/uk-venture` — Portal UK & Europe Venture
+- `/es/middle-east` — Portal Middle East (Mouj)
+- `/es/usa-to-mexico` — Portal USA → Mexico (Jorge)
+- Matching `/en/...` routes
+
+## Deploy
+
+This is a static site. Deploy the entire folder to Vercel (same project as before).
+
+```bash
+# From repo root, replace content or copy these files into the existing repo
+```
+
+## Stripe links (do not change)
+
+- Commercial Representation: https://buy.stripe.com/8x29AMgWU5x275f6ajg7e05
+- Market Entry Project: https://buy.stripe.com/bJe00c6ig9Ni0GRbuDg7e07
+- Qualified Business Introduction: https://buy.stripe.com/3cIfZa220e3y2OZfKTg7e02
+- Research & Market Access: https://buy.stripe.com/8x27sE220bVqexH42bg7e03
+- Partner Discovery: https://buy.stripe.com/14A6oAeOM6B6ahr1U3g7e04
+- Ecosystem Briefing: https://buy.stripe.com/9B6dR2dKIaRm3T3fKTg7e08
+
+## WhatsApp
+
+https://wa.me/525531384528
+
+## Portal images
+
+Replace the four files in `/images/`, or update the portal-specific
+`.portal-hero__image` paths in `css/portals.css`. Hero motion respects the
+visitor's reduced-motion preference. The Jorge profile uses an initial, not a
+photograph; no partner logo is represented.
+
+## Interactive demo
+
+Located on homepage (`#demo`). Animated comparison: fragmented providers vs The Corridor Builder.

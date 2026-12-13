@@ -1,0 +1,290 @@
+/* Portal-specific styles */
+.portal-hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: flex-end;
+  color: var(--white);
+  overflow: hidden;
+}
+.portal-hero__image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--navy);
+  animation: portal-drift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.portal-hero__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(16 36 58 / 45%) 0%, rgb(16 36 58 / 88%) 100%);
+}
+.portal-hero .wrap {
+  position: relative;
+  z-index: 2;
+  padding-block: 70px 60px;
+}
+.portal-hero h1 {
+  color: var(--white);
+  max-width: 780px;
+}
+.portal-hero .lead {
+  color: #d5e0e4;
+}
+
+/* Replace these image paths to update each market hero. */
+.portal--mexico-usa .portal-hero__image {
+  background-image: url("/images/mexico.jpeg");
+}
+.portal--uk .portal-hero__image {
+  background-image: url("/images/uk-europe.jpeg");
+}
+.portal--middle-east .portal-hero__image {
+  background-image: url("/images/middle-east.jpeg");
+}
+.portal--usa-mexico .portal-hero__image {
+  background-image: url("/images/usa-mexico.jpeg");
+}
+@keyframes portal-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12) translateX(-1%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-hero__image { animation: none; }
+}
+
+/* Ecosystems */
+.ecosystems {
+  margin-top: 48px;
+  border-radius: 20px;
+  padding: 32px;
+  background: var(--navy);
+  color: var(--white);
+}
+.ecosystems h3 {
+  margin: 8px 0 12px;
+  color: var(--white);
+  font: 28px var(--serif);
+}
+.ecosystems__intro {
+  max-width: 800px;
+  margin-bottom: 24px;
+  color: #cbd7dc;
+  font-size: 14px;
+}
+.ecosystems__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.ecosystem-link {
+  min-height: 90px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 12px;
+  padding: 14px;
+  transition: border-color .2s ease;
+}
+.ecosystem-link:hover { border-color: var(--gold); }
+.ecosystem-link strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gold-light);
+  font-size: 14px;
+}
+.ecosystem-link span {
+  display: block;
+  color: #cbd7dc;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Partner card (Mouj) */
+.partner-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  border: 1px solid rgb(231 213 180 / 35%);
+  border-radius: 20px;
+  padding: 32px;
+  background: rgb(255 255 255 / 6%);
+}
+.partner-mark {
+  display: grid;
+  min-height: 200px;
+  place-items: center;
+  border: 1px dashed rgb(231 213 180 / 55%);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 2%));
+  text-align: center;
+}
+.partner-mark__word {
+  color: var(--gold-light);
+  font: 42px var(--serif);
+  letter-spacing: .08em;
+}
+.partner-mark__caption {
+  display: block;
+  margin-top: 8px;
+  color: #cbd7dc;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.partner-card h3 {
+  margin: 6px 0 10px;
+  font: 30px var(--serif);
+  color: var(--white);
+}
+.partner-card__tagline {
+  color: var(--gold-light) !important;
+  font: italic 18px var(--serif);
+  margin-bottom: 14px;
+}
+.partner-card p {
+  color: #d1dce0;
+  font-size: 14px;
+}
+.region-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+.region-tags span {
+  border: 1px solid rgb(231 213 180 / 40%);
+  border-radius: 30px;
+  padding: 5px 12px;
+  color: var(--gold-light);
+  font-size: 11px;
+}
+
+/* Jorge profile */
+.profile {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 28px;
+  margin-top: 40px;
+}
+.profile__identity {
+  display: flex;
+  min-height: 280px;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 18px;
+  padding: 28px;
+  background: var(--navy);
+  color: var(--white);
+}
+.profile__photo {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 180px;
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, #2a4a5a, #10243a);
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  font: 48px var(--serif);
+  margin-bottom: 16px;
+}
+.profile__identity h3 {
+  margin: 12px 0 4px;
+  color: var(--white);
+  font: 26px var(--serif);
+}
+.profile__identity p {
+  margin: 0;
+  color: var(--gold-light);
+  font-size: 13px;
+}
+.profile__bio {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px;
+  background: var(--white);
+}
+.profile__bio p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.sector-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.sector-chip {
+  border: 1px solid #d6dddb;
+  border-radius: 30px;
+  padding: 7px 14px;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.check-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  margin: 14px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+.check-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.check-list li::before {
+  position: absolute;
+  top: .55em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 50%;
+  content: "";
+}
+
+/* Dark pathway (Middle East) */
+.pathway--dark {
+  background: linear-gradient(135deg, #10243a 0%, #173746 56%, #3a4234 100%);
+  color: var(--white);
+}
+.pathway--dark h2,
+.pathway--dark h3 { color: var(--white); }
+.pathway--dark .lead,
+.pathway--dark p { color: #d1dce0; }
+.pathway--dark .check-list li { color: #f0f3f2; }
+.pathway--dark .check-list li::before { border-color: var(--gold-light); }
+
+.note {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.market-experience { background: #f0ede5; }
+.market-experience__items { display: grid; gap: 10px; max-width: 800px; }
+.market-experience details { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; background: var(--white); }
+.market-experience summary { cursor: pointer; color: var(--navy); font-weight: 700; }
+.market-experience details p { margin: 12px 0 0; color: var(--muted); }
+.pathway--dark .note { color: #a9bac2; }
+
+@media (max-width: 900px) {
+  .ecosystems__grid { grid-template-columns: repeat(2, 1fr); }
+  .partner-card,
+  .profile { grid-template-columns: 1fr; }
+  .partner-mark { min-height: 140px; }
+}
+@media (max-width: 580px) {
+  .ecosystems__grid { grid-template-columns: 1fr; }
+  .check-list { grid-template-columns: 1fr; }
+  .portal-hero { min-height: 420px; }
+}
