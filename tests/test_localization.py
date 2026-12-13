@@ -19,6 +19,7 @@ class PageParser(HTMLParser):
         self.in_navigation = False
         self.current_link = None
         self.links = []
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -27,6 +28,8 @@ class PageParser(HTMLParser):
             self.html = attrs
         if tag == "meta" and attrs.get("name") == "google":
             self.google.append(attrs.get("content"))
+        if tag == "img" and "portrait-image" in classes:
+            self.images.append(attrs)
         if tag == "header" and "site-header" in classes:
             self.headers += 1
         if "brand" in classes:
@@ -101,6 +104,30 @@ class LocalizationTests(unittest.TestCase):
                             "/en/" if path == ROOT / "en/index.html" else
                             "/" + str(path.relative_to(ROOT).parent))
                 self.assertEqual(active[0]["attrs"]["href"], expected)
+
+    def test_leadership_portraits_match_in_both_languages(self):
+        expected = [
+            ("/images/jorge-bw.jpg", "Jorge — Mexico Business Operations & Commercial Network"),
+            ("/images/clenat-bw.png", "Clénat — Founder, CAAFRAL LLC"),
+        ]
+        for routes in (("index.html", "en/index.html"),
+                       ("es/nosotros/index.html", "en/about-us/index.html")):
+            for route in routes:
+                with self.subTest(page=route):
+                    page = PageParser()
+                    text = (ROOT / route).read_text()
+                    page.feed(text)
+                    self.assertEqual([(image["src"], image["alt"]) for image in page.images], expected)
+                    self.assertNotIn("portrait__label", text)
+                    self.assertNotIn("portrait__initial", text)
+        for source, _ in expected:
+            self.assertTrue((ROOT / source.lstrip("/")).is_file())
+
+    def test_jorge_portal_uses_the_same_portrait(self):
+        for language in ("es", "en"):
+            page = PageParser()
+            page.feed((ROOT / language / "usa-to-mexico/index.html").read_text())
+            self.assertEqual([image["src"] for image in page.images], ["/images/jorge-bw.jpg"])
 
 
 if __name__ == "__main__":

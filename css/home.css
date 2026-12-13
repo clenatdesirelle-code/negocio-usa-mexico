@@ -1,15 +1,15 @@
 .hero#home { padding-block: 0; }
-.home-hero { position: relative; z-index: 1; padding-block: 54px 46px; }
-.home-hero h1 { max-width: 930px; margin: 12px 0 16px; font-size: clamp(38px, 4.5vw, 61px); }
+.home-hero { position: relative; z-index: 1; padding-block: var(--hero-space); }
+.home-hero h1 { max-width: 930px; margin: 12px 0 16px; }
 .home-hero .hero__copy { max-width: 780px; }
 .home-hero .actions { margin-top: 20px; }
 .home-geography { margin: 24px 0 0; color: var(--gold-light); font-size: 12px; letter-spacing: .06em; }
-.home-services, .home-corridors, .home-team, .home-contact, .demo-section { padding-block: 58px; }
+.home-services, .home-corridors, .home-team, .home-contact, .demo-section { padding-block: var(--section-space); }
 .home-services .section-head, .home-corridors .section-head, .home-team .section-head, .demo-section .section-head { max-width: 950px; margin-bottom: 25px; }
-.home-services .section-head h2, .home-corridors .section-head h2, .home-team .section-head h2, .demo-section .section-head h2 { margin: 8px 0 12px; font-size: clamp(30px, 3.2vw, 42px); }
+.home-services .section-head h2, .home-corridors .section-head h2, .home-team .section-head h2, .demo-section .section-head h2 { margin: 8px 0 12px; }
 .home-services .section-head .eyebrow, .home-corridors .section-head .eyebrow, .home-team .section-head .eyebrow { color: var(--gold-dark); }
 .home-services .section-head .price-range { margin-top: 12px; color: var(--navy); font-weight: 800; }
-.home-services .service-card { padding: 21px; }
+.home-services .service-card { padding: var(--card-padding); }
 .home-services .service-card .eyebrow { flex: 0; margin-bottom: 0; color: var(--gold-dark); font-size: 10px; }
 .home-services .service-card__price { font-size: 22px; }
 .quote-note { margin: 8px 0 0; color: var(--muted); text-align: center; font-size: 11px; }
@@ -30,7 +30,7 @@
 .team-preview article { display: flex; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: white; }
 .team-preview h3 { margin-bottom: 6px; }
 .team-preview p { margin: 0; color: var(--muted); font-size: 14px; }
-.team-initial { display: grid; flex: 0 0 54px; width: 54px; height: 54px; place-items: center; border-radius: 50%; background: var(--navy); color: var(--gold-light); font: 28px var(--serif); }
+.team-portrait { flex: 0 0 64px; width: 64px; height: 64px; overflow: hidden; border-radius: 50%; background: #e6e5e1; }
 .team-summary { margin: 20px 0 16px; color: var(--muted); }
 .home-contact { background: #eaf0ee; }
 .home-contact .wrap > p:not(.eyebrow) { max-width: 850px; }
@@ -54,8 +54,6 @@
   .demo-panel { padding: 20px; }
 }
 @media (max-width: 580px) {
-  .home-hero { padding-block: 44px 38px; }
-  .home-services, .home-corridors, .home-team, .home-contact, .demo-section { padding-block: 42px; }
   .corridor-grid, .team-preview { grid-template-columns: 1fr; }
   .corridor-card { display: grid; grid-template-columns: 110px 1fr; }
   .corridor-card img { height: 100%; min-height: 100%; }

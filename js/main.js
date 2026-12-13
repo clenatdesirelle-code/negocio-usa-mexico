@@ -1,4 +1,10 @@
 (function () {
+  document.querySelectorAll('.portrait-image').forEach((image) => {
+    const hideBrokenImage = () => { image.hidden = true; };
+    image.addEventListener('error', hideBrokenImage);
+    if (image.loading !== 'lazy' && image.complete && !image.naturalWidth) hideBrokenImage();
+  });
+
   // Mobile menu
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('navlinks');
