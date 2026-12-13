@@ -83,8 +83,8 @@
       ],
       resultChaosEs: 'El cliente termina gestionando el proyecto.',
       resultChaosEn: 'The client ends up managing the project.',
-      resultCorridorEs: 'The Corridor Builder coordina. Tú creces.',
-      resultCorridorEn: 'The Corridor Builder coordinates. You grow.'
+      resultCorridorEs: 'Una coordinación enfocada en tu objetivo comercial.',
+      resultCorridorEn: 'Coordination focused on your business objective.'
     }
   ];
 

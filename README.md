@@ -28,6 +28,10 @@ approved photographs are available.
 
 ## Stripe links (do not change)
 
+Fixed-price services link to checkout directly. For services priced "from",
+request and agree on the scope and final quotation before sending the
+appropriate payment link; never send a buyer directly to an unconfirmed charge.
+
 - Commercial Representation: https://buy.stripe.com/8x29AMgWU5x275f6ajg7e05
 - Market Entry Project: https://buy.stripe.com/bJe00c6ig9Ni0GRbuDg7e07
 - Qualified Business Introduction: https://buy.stripe.com/3cIfZa220e3y2OZfKTg7e02
