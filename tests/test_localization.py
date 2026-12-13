@@ -16,6 +16,8 @@ class PageParser(HTMLParser):
         self.google = []
         self.shared_components = []
         self.scripts = []
+        self.head_scripts = []
+        self.in_head = False
         self.images = []
         self.links = []
         self.resources = []
@@ -24,6 +26,8 @@ class PageParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         classes = attrs.get("class", "").split()
+        if tag == "head":
+            self.in_head = True
         if tag == "html":
             self.html = attrs
         if tag == "meta" and attrs.get("name") == "google":
@@ -46,11 +50,47 @@ class PageParser(HTMLParser):
             self.shared_components.append(tag)
         if tag == "script" and attrs.get("src"):
             self.scripts.append(attrs["src"])
+            if self.in_head:
+                self.head_scripts.append(attrs)
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
 
 
 class LocalizationTests(unittest.TestCase):
     def test_all_twelve_localized_pages_exist(self):
         self.assertEqual(len(PAGES), 12)
+
+    def test_shared_header_is_registered_before_page_content(self):
+        for path in PAGES:
+            with self.subTest(page=path.relative_to(ROOT)):
+                page = PageParser()
+                page.feed(path.read_text())
+                scripts = [script for script in page.head_scripts
+                           if script["src"] == "/js/components.js"]
+                self.assertEqual(len(scripts), 1)
+                self.assertNotIn("async", scripts[0])
+                self.assertNotIn("defer", scripts[0])
+                self.assertEqual(page.scripts.count("/js/components.js"), 1)
+
+    def test_demo_renders_before_contact_section(self):
+        for route in ("index.html", "en/index.html"):
+            with self.subTest(page=route):
+                text = (ROOT / route).read_text()
+                self.assertLess(text.index('id="demo-panel"'), text.index('src="/js/demo.js"'))
+                self.assertLess(text.index('src="/js/demo.js"'), text.index('id="contact"'))
+                self.assertEqual(text.count('src="/js/demo.js"'), 1)
+
+    def test_homepages_have_localized_enquiry_forms(self):
+        for route, language in (("index.html", "es"), ("en/index.html", "en")):
+            with self.subTest(page=route):
+                text = (ROOT / route).read_text()
+                self.assertIn('data-enquiry-form data-endpoint="/api/enquiries"', text)
+                self.assertIn(f'name="language" value="{language}"', text)
+                self.assertIn('name="email" type="email"', text)
+                self.assertIn('name="message"', text)
+                self.assertIn('/js/contact-form.js', text)
 
     def test_native_pages_protect_one_header_and_interface(self):
         for path in PAGES:

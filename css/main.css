@@ -44,6 +44,7 @@ button { font: inherit; cursor: pointer; }
 
 .wrap { width: min(var(--content-width), calc(100% - 2 * var(--page-gutter))); margin-inline: auto; }
 site-header, site-footer { display: block; }
+site-header { position: sticky; z-index: 50; top: 0; }
 .eyebrow {
   margin: 0;
   color: var(--gold-dark);
@@ -66,9 +67,6 @@ main p { max-width: 760px; }
 
 /* Header */
 .site-header {
-  position: sticky;
-  z-index: 50;
-  top: 0;
   background: var(--navy);
   box-shadow: 0 8px 22px rgb(11 27 43 / 18%);
 }
