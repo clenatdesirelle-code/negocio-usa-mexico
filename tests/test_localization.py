@@ -16,6 +16,9 @@ class PageParser(HTMLParser):
         self.brands = []
         self.navigation = []
         self.headers = 0
+        self.in_navigation = False
+        self.current_link = None
+        self.links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -30,6 +33,20 @@ class PageParser(HTMLParser):
             self.brands.append(attrs)
         if "navlinks" in classes:
             self.navigation.append(attrs)
+            self.in_navigation = True
+        if self.in_navigation and tag == "a":
+            self.current_link = {"attrs": attrs, "text": ""}
+            self.links.append(self.current_link)
+
+    def handle_data(self, data):
+        if self.current_link is not None:
+            self.current_link["text"] += data
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.current_link = None
+        elif tag == "nav":
+            self.in_navigation = False
 
 
 class LocalizationTests(unittest.TestCase):
@@ -59,6 +76,31 @@ class LocalizationTests(unittest.TestCase):
         self.assertNotIn("Experiencia sobre el terreno.", english)
         self.assertNotIn('class="es"', english)
         self.assertNotIn('class="en"', spanish)
+
+    def test_corridor_navigation_is_localized_and_marks_current_page(self):
+        labels = {
+            "es": ["MÉXICO↓EE.UU.", "REINO UNIDO↓VENTURE",
+                   "MEDIO↓ORIENTE", "EE.UU.↓MÉXICO"],
+            "en": ["MEXICO↓USA", "UK↓VENTURE", "MIDDLE↓EAST", "USA↓MEXICO"],
+        }
+        slugs = ["mexico-to-usa", "uk-venture", "middle-east", "usa-to-mexico"]
+        for path in PAGES:
+            with self.subTest(page=path.relative_to(ROOT)):
+                page = PageParser()
+                page.feed(path.read_text())
+                language = page.html["lang"]
+                corridors = [link for link in page.links
+                             if "nav-corridor" in link["attrs"].get("class", "").split()]
+                self.assertEqual([link["text"].strip() for link in corridors], labels[language])
+                self.assertEqual([link["attrs"]["href"] for link in corridors],
+                                 [f"/{language}/{slug}" for slug in slugs])
+                active = [link for link in page.links
+                          if link["attrs"].get("aria-current") == "page"]
+                self.assertEqual(len(active), 1)
+                expected = ("/" if path == ROOT / "index.html" else
+                            "/en/" if path == ROOT / "en/index.html" else
+                            "/" + str(path.relative_to(ROOT).parent))
+                self.assertEqual(active[0]["attrs"]["href"], expected)
 
 
 if __name__ == "__main__":
