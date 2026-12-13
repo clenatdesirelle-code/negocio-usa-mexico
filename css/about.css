@@ -1,7 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
-
 .about-page { --navy: #0f1c2e; --gold: #c4a35a; --serif: "Cormorant Garamond", Georgia, serif; background: #f8f5f0; }
-html[lang="es"] .en, html[lang="en"] .es { display: none !important; }
 .about-page .eyebrow { color: #947035; }
 .about-hero { padding: 100px 0 86px; background: linear-gradient(135deg, #f8f5f0, #eee8dd); }
 .about-hero h1 { max-width: 930px; margin: 18px 0 22px; color: var(--navy); font-size: clamp(44px, 6vw, 76px); }

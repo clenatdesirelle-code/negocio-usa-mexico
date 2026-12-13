@@ -1,0 +1,65 @@
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = [ROOT / "index.html", *ROOT.glob("es/*/index.html"),
+         ROOT / "en/index.html", *ROOT.glob("en/*/index.html")]
+
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.html = {}
+        self.google = []
+        self.brands = []
+        self.navigation = []
+        self.headers = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = attrs.get("class", "").split()
+        if tag == "html":
+            self.html = attrs
+        if tag == "meta" and attrs.get("name") == "google":
+            self.google.append(attrs.get("content"))
+        if tag == "header" and "site-header" in classes:
+            self.headers += 1
+        if "brand" in classes:
+            self.brands.append(attrs)
+        if "navlinks" in classes:
+            self.navigation.append(attrs)
+
+
+class LocalizationTests(unittest.TestCase):
+    def test_native_pages_protect_one_header_and_interface(self):
+        for path in PAGES:
+            with self.subTest(page=path.relative_to(ROOT)):
+                page = PageParser()
+                page.feed(path.read_text())
+                language = "en" if path.is_relative_to(ROOT / "en") else "es"
+                self.assertEqual(page.html.get("lang"), language)
+                self.assertEqual(page.html.get("translate"), "no")
+                self.assertIn("notranslate", page.html.get("class", "").split())
+                self.assertEqual(page.google, ["notranslate"])
+                self.assertEqual(page.headers, 1)
+                self.assertEqual(len(page.brands), 1)
+                self.assertEqual(len(page.navigation), 1)
+                for element in (page.brands[0], page.navigation[0]):
+                    self.assertEqual(element.get("translate"), "no")
+                    self.assertIn("notranslate", element.get("class", "").split())
+
+    def test_about_pages_contain_only_their_own_language(self):
+        spanish = (ROOT / "es/nosotros/index.html").read_text()
+        english = (ROOT / "en/about-us/index.html").read_text()
+        self.assertIn("Experiencia sobre el terreno.", spanish)
+        self.assertNotIn("On-the-ground experience.", spanish)
+        self.assertIn("On-the-ground experience.", english)
+        self.assertNotIn("Experiencia sobre el terreno.", english)
+        self.assertNotIn('class="es"', english)
+        self.assertNotIn('class="en"', spanish)
+
+
+if __name__ == "__main__":
+    unittest.main()
