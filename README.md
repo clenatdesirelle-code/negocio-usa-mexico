@@ -39,6 +39,10 @@ Page-specific native-language content remains in `en/`, `es/`, and the Spanish
 root homepage. Approved portraits live in `images/jorge-bw.jpg` and
 `images/clenat-bw.png`.
 
+Load `js/components.js` in each page's head so the shared header is rendered
+before the page content. The homepage demo initializes before the sections
+below it to prevent contact links from shifting as the demo loads.
+
 The homepages include bilingual enquiry forms that submit to
 the NestJS API at `POST /api/enquiries`. The API validates submissions, limits
 requests, and emails them to the configured recipient; it does not store them.
