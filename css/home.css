@@ -4,7 +4,6 @@
 .home-hero .hero__copy { max-width: 780px; }
 .home-hero .actions { margin-top: 20px; }
 .home-geography { margin: 24px 0 0; color: var(--gold-light); font-size: 12px; letter-spacing: .06em; }
-.home-services, .home-corridors, .home-team, .home-contact, .demo-section { padding-block: var(--section-space); }
 .home-services .section-head, .home-corridors .section-head, .home-team .section-head, .demo-section .section-head { max-width: 950px; margin-bottom: 25px; }
 .home-services .section-head h2, .home-corridors .section-head h2, .home-team .section-head h2, .demo-section .section-head h2 { margin: 8px 0 12px; }
 .home-services .section-head .eyebrow, .home-corridors .section-head .eyebrow, .home-team .section-head .eyebrow { color: var(--gold-dark); }

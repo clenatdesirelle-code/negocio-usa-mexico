@@ -159,7 +159,6 @@ main p { max-width: 760px; }
 .nav-corridor__arrow { color: var(--gold-dark); font-size: 12px; line-height: 1; }
 .navtools { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; }
 .nav-contact { min-height: 40px; padding: 8px 14px; font-size: 12px; white-space: nowrap; }
-.btn { max-width: 100%; overflow-wrap: anywhere; }
 
 .language {
   display: flex;
@@ -185,6 +184,7 @@ main p { max-width: 760px; }
 
 .btn {
   display: inline-flex;
+  max-width: 100%;
   min-height: 46px;
   align-items: center;
   justify-content: center;
@@ -198,6 +198,7 @@ main p { max-width: 760px; }
   font-weight: 750;
   line-height: 1.35;
   text-align: center;
+  overflow-wrap: anywhere;
   transition: background .2s ease, transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .btn:hover {

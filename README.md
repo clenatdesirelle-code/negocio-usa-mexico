@@ -17,6 +17,12 @@ By CAAFRAL LLC
 ## Deploy
 
 This is a static site. Deploy the entire folder to Vercel (same project as before).
+There is no frontend compile step; Vercel serves the native-language HTML, CSS,
+JavaScript and assets directly.
+
+Run the local integrity tests with `python3 -m unittest discover -s tests -v`.
+For a local browser preview, run `python3 -m http.server 8000` from the project
+root and open `http://localhost:8000`.
 
 The legacy `cross_border_business_caafral_v1.html` address redirects to the
 Spanish homepage.
