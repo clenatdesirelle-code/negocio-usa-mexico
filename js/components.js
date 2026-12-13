@@ -78,8 +78,8 @@
             </form>
             <div class="navtools">
               <div class="language notranslate" translate="no" role="group" aria-label="${text.language}">
-                <button type="button" data-language="es" aria-pressed="${isEnglish ? 'false' : 'true'}">ES</button>
-                <button type="button" data-language="en" aria-pressed="${isEnglish ? 'true' : 'false'}">EN</button>
+                <button type="button" data-language="es" aria-pressed="${isEnglish ? 'false' : 'true'}">🇲🇽 ES</button>
+                <button type="button" data-language="en" aria-pressed="${isEnglish ? 'true' : 'false'}">🇺🇸 EN</button>
               </div>
               <a class="header-contact" href="${home}#contact">${text.contact}</a>
               <a class="header-whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener" aria-label="${isEnglish ? 'Contact Jorge on WhatsApp' : 'Contacta a Jorge por WhatsApp'}">

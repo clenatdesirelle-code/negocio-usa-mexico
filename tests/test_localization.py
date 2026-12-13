@@ -127,6 +127,11 @@ class LocalizationTests(unittest.TestCase):
                 expected_label = "MÉXICO" if language == "es" else "MEXICO"
                 self.assertIn(expected_label, components)
 
+    def test_shared_language_selector_displays_both_flags(self):
+        components = (ROOT / "js/components.js").read_text()
+        self.assertRegex(components, r'data-language="es"[^>]*>🇲🇽 ES</button>')
+        self.assertRegex(components, r'data-language="en"[^>]*>🇺🇸 EN</button>')
+
     def test_commercial_and_partner_links_are_preserved(self):
         readme = (ROOT / "README.md").read_text()
         pages = "\n".join(path.read_text() for path in PAGES)
