@@ -60,6 +60,17 @@
       <p class="eyebrow">Contactos relevantes · Investigación enfocada · Coordinación directa</p><h2>¿Qué mercado quieres desarrollar?</h2>
       <p>Cuéntanos qué necesitas: una introducción comercial, búsqueda de socios, investigación de mercado, representación o un proyecto completo de entrada al mercado.</p>
       <p><strong>Empieza con el servicio adecuado y avanza con un alcance claro.</strong></p>
+      <form class="enquiry-form" data-enquiry-form data-endpoint="/api/enquiries">
+        <input type="hidden" name="language" value="es">
+        <div class="enquiry-form__grid">
+          <label>Nombre<input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Correo electrónico<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label class="enquiry-form__company">Empresa (opcional)<input name="company" autocomplete="organization" maxlength="120"></label>
+          <label class="enquiry-form__message">¿Cómo podemos ayudarte?<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+        </div>
+        <button class="btn" type="submit">Enviar consulta</button>
+        <p class="enquiry-form__status" data-form-status role="status" aria-live="polite"></p>
+      </form>
       <div class="actions"><a class="btn btn--whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener">Hablar con Jorge por WhatsApp</a><a class="btn" href="#servicios">Ver servicios y precios</a><a class="btn btn--dark-outline" href="mailto:business@caafral.com">Escribir a CAAFRAL LLC</a></div>
     </div></section>
   </main>
@@ -74,5 +85,6 @@
   <script src="/js/components.js"></script>
   <script src="/js/main.js"></script>
   <script src="/js/demo.js"></script>
+  <script src="/js/contact-form.js" defer></script>
 </body>
 </html>

@@ -52,6 +52,16 @@ class LocalizationTests(unittest.TestCase):
     def test_all_twelve_localized_pages_exist(self):
         self.assertEqual(len(PAGES), 12)
 
+    def test_homepages_have_localized_enquiry_forms(self):
+        for route, language in (("index.html", "es"), ("en/index.html", "en")):
+            with self.subTest(page=route):
+                text = (ROOT / route).read_text()
+                self.assertIn('data-enquiry-form data-endpoint="/api/enquiries"', text)
+                self.assertIn(f'name="language" value="{language}"', text)
+                self.assertIn('name="email" type="email"', text)
+                self.assertIn('name="message"', text)
+                self.assertIn('/js/contact-form.js', text)
+
     def test_native_pages_protect_one_header_and_interface(self):
         for path in PAGES:
             with self.subTest(page=path.relative_to(ROOT)):

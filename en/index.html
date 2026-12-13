@@ -60,6 +60,17 @@
       <p class="eyebrow">Relevant contacts · Focused research · Direct coordination</p><h2>Which market are you ready to develop?</h2>
       <p>Tell us what you need: a business introduction, partner discovery, market research, commercial representation or a complete market-entry project.</p>
       <p><strong>Start with the right service and move forward with a clearly defined scope.</strong></p>
+      <form class="enquiry-form" data-enquiry-form data-endpoint="/api/enquiries">
+        <input type="hidden" name="language" value="en">
+        <div class="enquiry-form__grid">
+          <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label class="enquiry-form__company">Company (optional)<input name="company" autocomplete="organization" maxlength="120"></label>
+          <label class="enquiry-form__message">How can we help?<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+        </div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="enquiry-form__status" data-form-status role="status" aria-live="polite"></p>
+      </form>
       <div class="actions"><a class="btn btn--whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener">Contact Jorge on WhatsApp</a><a class="btn" href="#servicios">View Services &amp; Pricing</a><a class="btn btn--dark-outline" href="mailto:business@caafral.com">Contact CAAFRAL LLC</a></div>
     </div></section>
   </main>
@@ -74,5 +85,6 @@
   <script src="/js/components.js"></script>
   <script src="/js/main.js"></script>
   <script src="/js/demo.js"></script>
+  <script src="/js/contact-form.js" defer></script>
 </body>
 </html>
