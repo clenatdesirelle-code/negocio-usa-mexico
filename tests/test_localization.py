@@ -1,4 +1,5 @@
 import unittest
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -53,6 +54,20 @@ class PageParser(HTMLParser):
 
 
 class LocalizationTests(unittest.TestCase):
+    def test_generated_headers_are_current(self):
+        subprocess.run(["node", "scripts/generate-headers.js", "--check"],
+                       cwd=ROOT, check=True)
+
+    def test_demo_and_contact_are_reachable_in_the_current_language(self):
+        for path in PAGES:
+            with self.subTest(page=path.relative_to(ROOT)):
+                page = PageParser()
+                page.feed(path.read_text())
+                home = "/en/" if page.html["lang"] == "en" else "/"
+                links = [link["attrs"]["href"] for link in page.links]
+                self.assertIn(home + "#demo", links)
+                self.assertIn(home + "#contact", links)
+
     def test_native_pages_protect_one_header_and_interface(self):
         for path in PAGES:
             with self.subTest(page=path.relative_to(ROOT)):
