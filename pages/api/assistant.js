@@ -1,3 +1,3 @@
-import assistant from '../../api/assistant';
+import assistant from '../../lib/assistant';
 
 export default assistant;

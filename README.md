@@ -18,7 +18,9 @@ By CAAFRAL LLC
 
 Deploy the repository to Vercel with the Next.js framework preset and
 `npm run build`. The pages are prerendered; `/api/assistant` is a server-side
-Next.js API route. Node.js 20.9 or newer is required.
+Next.js API route. `vercel.json` sets the framework and build command explicitly
+so an earlier static-site preset does not skip the Next.js build. Node.js 20.9
+or newer is required.
 
 For local development run `npm ci` followed by `npm run dev`. Run `npm test`
 for the assistant tests, and `npm run build` followed by
