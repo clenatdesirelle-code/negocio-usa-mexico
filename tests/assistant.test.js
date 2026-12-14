@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const assistant = require('../api/assistant');
+const assistant = require('../lib/assistant');
 
 const originalFetch = global.fetch;
 const originalEnv = { ...process.env };
