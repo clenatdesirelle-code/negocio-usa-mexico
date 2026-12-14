@@ -101,7 +101,10 @@ test('returns only text from Anthropic for valid requests', async () => {
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.answer, 'Here is how we can help.');
   assert.equal(calls[1].url, 'https://api.anthropic.com/v1/messages');
+  assert.equal(calls[1].options.headers['anthropic-version'], '2023-06-01');
   const body = JSON.parse(calls[1].options.body);
+  assert.equal(body.max_tokens, 2048);
+  if (body.model === 'claude-opus-5-5') assert.deepEqual(body.output_config, { effort: 'low' });
   assert.match(body.messages[0].content, /Spanish/);
   assert.match(body.messages[0].content, /Hola$/);
 });

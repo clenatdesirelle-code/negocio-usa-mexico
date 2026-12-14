@@ -29,7 +29,13 @@ module.exports = async function assistant(req, res) {
   const { ANTHROPIC_API_KEY, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN } = process.env;
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   if (!ANTHROPIC_API_KEY || !UPSTASH_REDIS_REST_URL || !UPSTASH_REDIS_REST_TOKEN || !isIP(ip)) {
-    console.error('Assistant unavailable: missing configuration or client IP');
+    const missing = [
+      !ANTHROPIC_API_KEY && 'ANTHROPIC_API_KEY',
+      !UPSTASH_REDIS_REST_URL && 'UPSTASH_REDIS_REST_URL',
+      !UPSTASH_REDIS_REST_TOKEN && 'UPSTASH_REDIS_REST_TOKEN',
+      !isIP(ip) && 'client IP'
+    ].filter(Boolean);
+    console.error(`Assistant unavailable: missing or invalid ${missing.join(', ')}`);
     return res.status(503).json({ error: 'unavailable' });
   }
 
@@ -46,16 +52,18 @@ module.exports = async function assistant(req, res) {
     if (limit.result === 0) return res.status(429).json({ error: 'rate_limited' });
     if (limit.result !== 1) throw new Error('Invalid rate limiter response');
 
+    const model = process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
         'x-api-key': ANTHROPIC_API_KEY,
-        'anthropic-version': '2026-10-21',
+        'anthropic-version': '2023-06-01',
         'content-type': 'application/json'
       },
       body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL || 'claude-opus-5-5',
-        max_tokens: 400,
+        model,
+        max_tokens: 2048,
+        ...(model === 'claude-opus-5-5' ? { output_config: { effort: 'low' } } : {}),
         system: SYSTEM,
         messages: [{ role: 'user', content: `Interface language: ${language === 'en' ? 'English' : 'Spanish'}.\n\nQuestion: ${question.trim()}` }]
       }),
@@ -66,7 +74,7 @@ module.exports = async function assistant(req, res) {
     const answer = Array.isArray(data.content)
       ? data.content.filter((block) => block.type === 'text' && typeof block.text === 'string').map((block) => block.text).join('\n').trim()
       : '';
-    if (!answer) throw new Error('Anthropic returned no text');
+    if (!answer) throw new Error(`Anthropic returned no text (stop reason: ${data.stop_reason || 'unknown'})`);
     return res.status(200).json({ answer });
   } catch (error) {
     console.error('Assistant request failed:', error.message);
