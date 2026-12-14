@@ -16,7 +16,8 @@ By CAAFRAL LLC
 
 ## Deploy
 
-This is a static site. Deploy the entire folder to Vercel (same project as before).
+Deploy the entire folder to Vercel (same project as before). The site is static
+apart from the customer assistant's Vercel function.
 
 The legacy `cross_border_business_caafral_v1.html` address redirects to the
 Spanish homepage.
@@ -30,9 +31,7 @@ layout and components), `css/home.css`, `css/portals.css`, `css/about.css`,
 remain in `en/`, `es/`, and the Spanish root homepage. Approved portraits live
 in `images/jorge-bw.jpg` and `images/clenat-bw.png`.
 
-No NestJS server is included: the current site has no server-side enquiry
-processing and deploys as static files on Vercel. Introduce a separate API
-only when there is a real backend requirement, without changing these routes.
+No NestJS server or server-side enquiry processing is included.
 
 The site uses native Spanish and English pages. Translation opt-out attributes
 and the Google notranslate directive request that browsers leave the interface
@@ -67,3 +66,31 @@ visitor's reduced-motion preference. No partner logo is represented.
 
 Located on both homepages (`#demo`). The step-by-step comparison illustrates
 potential time and coordination-cost savings, not guaranteed results.
+
+## Customer assistant
+
+The bilingual assistant appears on every page and sends one question at a time
+to `/api/assistant`; it does not retain conversation history or automatically
+send questions to the team. WhatsApp and email remain available for human help.
+Questions are sent to Anthropic, so update the site's privacy disclosures as
+appropriate before enabling the assistant.
+
+To enable it on Vercel:
+
+1. Create a new Anthropic API key and a dedicated Upstash Redis database.
+2. Set `ANTHROPIC_API_KEY`, `UPSTASH_REDIS_REST_URL`, and
+   `UPSTASH_REDIS_REST_TOKEN` as Vercel environment variables for the desired
+   environments. Never put keys in frontend code or commit them. Optionally set
+   `ANTHROPIC_MODEL` to a Messages API model available to your account; the
+   default is `claude-opus-5-5`.
+3. Redeploy and try a question in each language. Configure Anthropic spending
+   limits and monitor usage.
+
+The function fails closed if configuration, the client IP, or Redis is
+unavailable. Redis enforces at most 10 requests per IP per hour and 300 requests
+across the deployment per rolling 24-hour window; requests are counted before
+calling Anthropic, including failed provider calls. IP addresses are hashed for
+the temporary Redis keys. These limits reduce abuse but do not replace provider
+spending limits or Vercel firewall protections. The function relies on Vercel's
+trusted `x-forwarded-for` header; do not expose it behind an untrusted proxy.
+The assistant requires Vercel Functions and will not work on a static-only host.

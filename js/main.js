@@ -73,4 +73,8 @@
     const lang = btn.getAttribute('data-language');
     btn.setAttribute('aria-pressed', (lang === 'en' && isEn) || (lang === 'es' && !isEn) ? 'true' : 'false');
   });
+
+  const assistantScript = document.createElement('script');
+  assistantScript.src = '/js/assistant.js';
+  document.body.appendChild(assistantScript);
 })();
