@@ -1,0 +1,26 @@
+import Script from 'next/script';
+import { useRouter } from 'next/router';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import '../css/main.css';
+import '../css/home.css';
+import '../css/portals.css';
+import '../css/about.css';
+import '../css/demo.css';
+
+export default function App({ Component, pageProps }) {
+  const { pathname } = useRouter();
+  const english = pathname === '/en' || pathname.startsWith('/en/');
+  return (
+    <>
+      <Header english={english} pathname={pathname} />
+      <Component {...pageProps} />
+      <Footer english={english} />
+      {(pathname === '/en/about-us' || pathname === '/es/nosotros') &&
+        <a className="pricing-float" href={`${english ? '/en/' : '/'}#servicios`}>{english ? 'View pricing' : 'Ver precios'}</a>}
+      <Script src="/js/main.js" strategy="afterInteractive" />
+      <Script src="/js/assistant.js" strategy="afterInteractive" />
+      {(pathname === '/' || pathname === '/en') && <Script src="/js/demo.js" strategy="afterInteractive" />}
+    </>
+  );
+}
