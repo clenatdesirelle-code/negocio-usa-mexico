@@ -77,19 +77,20 @@ potential time and coordination-cost savings, not guaranteed results.
 The bilingual assistant appears on every page and sends one question at a time
 to `/api/assistant`; it does not retain conversation history or automatically
 send questions to the team. WhatsApp and email remain available for human help.
-Questions are sent to Anthropic, so update the site's privacy disclosures as
-appropriate before enabling the assistant.
+Questions are sent through Vercel AI Gateway to a model provider. Update the
+site's privacy disclosures as appropriate before enabling the assistant.
 
 To enable it on Vercel:
 
-1. Use a valid Anthropic API key and create a dedicated Upstash Redis database.
-2. Set `ANTHROPIC_API_KEY`, `UPSTASH_REDIS_REST_URL`, and
+1. Use a valid Vercel AI Gateway API key and create a dedicated Upstash Redis database.
+2. Set `AI_GATEWAY_API_KEY`, `UPSTASH_REDIS_REST_URL`, and
    `UPSTASH_REDIS_REST_TOKEN` as Vercel environment variables for the desired
    environments. Never put keys in frontend code or commit them. Optionally set
-   `ANTHROPIC_MODEL` to a Messages API model available to your account; the
-   default is `claude-opus-5-5`. The output limit is 2,048 tokens, including
-   any thinking tokens, and the default model uses low effort.
-3. Redeploy and try a question in each language. Configure Anthropic spending
+   `AI_GATEWAY_MODEL` to a Claude model ID supported by the gateway; the
+   default is `anthropic/claude-opus-5.5`. The former `ANTHROPIC_MODEL` and
+   `ANTHROPIC_API_KEY` variables are not used by this route. The output limit
+   is 2,048 tokens, including thinking tokens, and the default model uses low effort.
+3. Redeploy and try a question in each language. Configure AI Gateway spending
    limits and monitor usage. If the assistant returns 503, check Vercel
    function logs for the missing configuration, client IP, or provider error.
 
@@ -97,7 +98,7 @@ The function fails closed if configuration, the client IP, or Redis is
 unavailable. Redis enforces at most 10 requests per IP per hour and 300 requests
 across the deployment per 24-hour window starting with the first request;
 requests are counted before
-calling Anthropic, including failed provider calls. IP addresses are hashed for
+calling AI Gateway, including failed provider calls. IP addresses are hashed for
 the temporary Redis keys. These limits reduce abuse but do not replace provider
 spending limits or Vercel firewall protections. The function relies on Vercel's
 trusted `x-forwarded-for` header; do not expose it behind an untrusted proxy.

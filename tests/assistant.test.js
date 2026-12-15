@@ -19,7 +19,8 @@ function request(overrides = {}) {
 }
 
 test.beforeEach(() => {
-  process.env.ANTHROPIC_API_KEY = 'test-key';
+  process.env.AI_GATEWAY_API_KEY = 'test-key';
+  delete process.env.AI_GATEWAY_MODEL;
   process.env.UPSTASH_REDIS_REST_URL = 'https://redis.example';
   process.env.UPSTASH_REDIS_REST_TOKEN = 'test-token';
 });
@@ -40,7 +41,7 @@ test('validates input before contacting providers', async () => {
   assert.equal(res.statusCode, 405);
 });
 
-test('rate limits before sending a question to Anthropic', async () => {
+test('rate limits before sending a question to AI Gateway', async () => {
   let calls = 0;
   global.fetch = async () => { calls++; return { ok: true, json: async () => ({ result: 0 }) }; };
   const res = response();
@@ -69,14 +70,14 @@ test('fails closed for malformed limiter responses and missing credentials', asy
   await assistant(request(), res);
   assert.equal(res.statusCode, 503);
   assert.equal(calls, 1);
-  delete process.env.ANTHROPIC_API_KEY;
+  delete process.env.AI_GATEWAY_API_KEY;
   const missingKey = response();
   await assistant(request(), missingKey);
   assert.equal(missingKey.statusCode, 503);
   assert.equal(calls, 1);
 });
 
-test('does not expose Anthropic errors to visitors', async () => {
+test('does not expose gateway errors to visitors', async () => {
   let calls = 0;
   global.fetch = async () => {
     calls++;
@@ -88,7 +89,7 @@ test('does not expose Anthropic errors to visitors', async () => {
   assert.deepEqual(res.body, { error: 'unavailable' });
 });
 
-test('returns only text from Anthropic for valid requests', async () => {
+test('sends Claude requests through AI Gateway and returns only text', async () => {
   const calls = [];
   global.fetch = async (url, options) => {
     calls.push({ url, options });
@@ -100,11 +101,31 @@ test('returns only text from Anthropic for valid requests', async () => {
   await assistant(request({ body: { question: '  Hola  ', language: 'es' } }), res);
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.answer, 'Here is how we can help.');
-  assert.equal(calls[1].url, 'https://api.anthropic.com/v1/messages');
+  assert.equal(calls[1].url, 'https://ai-gateway.vercel.sh/v1/messages');
+  assert.equal(calls[1].options.headers.Authorization, 'Bearer test-key');
+  assert.equal(calls[1].options.headers['x-api-key'], undefined);
   assert.equal(calls[1].options.headers['anthropic-version'], '2023-06-01');
   const body = JSON.parse(calls[1].options.body);
   assert.equal(body.max_tokens, 2048);
-  if (body.model === 'claude-opus-5-5') assert.deepEqual(body.output_config, { effort: 'low' });
+  assert.equal(body.model, 'anthropic/claude-opus-5.5');
+  assert.deepEqual(body.output_config, { effort: 'low' });
   assert.match(body.messages[0].content, /Spanish/);
   assert.match(body.messages[0].content, /Hola$/);
+});
+
+test('honors a gateway model override without applying default-model settings', async () => {
+  process.env.AI_GATEWAY_MODEL = 'anthropic/claude-sonnet-5.5';
+  const calls = [];
+  global.fetch = async (url, options) => {
+    calls.push({ url, options });
+    return calls.length === 1
+      ? { ok: true, json: async () => ({ result: 1 }) }
+      : { ok: true, json: async () => ({ content: [{ type: 'text', text: 'Hello' }] }) };
+  };
+  const res = response();
+  await assistant(request(), res);
+  assert.equal(res.statusCode, 200);
+  const body = JSON.parse(calls[1].options.body);
+  assert.equal(body.model, 'anthropic/claude-sonnet-5.5');
+  assert.equal(body.output_config, undefined);
 });

@@ -3,7 +3,7 @@
   const text = english ? {
     open: 'Ask our AI', title: 'The Corridor Assistant', close: 'Close assistant',
     intro: 'Ask about our services and international business corridors.',
-    notice: 'AI guidance may be inaccurate. Please do not share sensitive information. Questions are sent to Anthropic.',
+    notice: 'AI guidance may be inaccurate. Please do not share sensitive information. Questions are sent through Vercel AI Gateway to a model provider.',
     placeholder: 'How can you help me enter a new market?', label: 'Your question',
     initial: 'Your answer will appear here.', send: 'Send', sending: 'Sending…',
     limit: 'Too many requests. Please try again later or contact a person.',
@@ -12,7 +12,7 @@
   } : {
     open: 'Pregunta a la IA', title: 'Asistente de The Corridor', close: 'Cerrar asistente',
     intro: 'Pregunta sobre nuestros servicios y corredores de negocios internacionales.',
-    notice: 'La orientación de IA puede ser incorrecta. No compartas información confidencial. Las preguntas se envían a Anthropic.',
+    notice: 'La orientación de IA puede ser incorrecta. No compartas información confidencial. Las preguntas se envían a través de Vercel AI Gateway a un proveedor de modelos.',
     placeholder: '¿Cómo pueden ayudarme a entrar en un nuevo mercado?', label: 'Tu pregunta',
     initial: 'Tu respuesta aparecerá aquí.', send: 'Enviar', sending: 'Enviando…',
     limit: 'Demasiadas consultas. Inténtalo más tarde o contacta a una persona.',
