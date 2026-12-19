@@ -102,7 +102,15 @@ h2, h3 { color: var(--navy); }
 .navlinks a:hover,
 .navlinks a[aria-current="page"] { color: var(--gold-light); }
 .navtools { gap: 9px; }
-.header-contact { font-size: 11px; }
+.header-contact {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 8px;
+  color: #f5f2eb;
+  font-size: 11px;
+}
+.header-contact:hover, .header-contact:focus-visible { color: var(--gold-light); }
 .header-whatsapp {
   min-height: 34px;
   border: 1px solid rgb(77 186 140 / 30%);
@@ -129,9 +137,12 @@ h2, h3 { color: var(--navy); }
     linear-gradient(116deg, #0d0f11 8%, #191c1f 65%, #232321 100%);
 }
 .hero::after {
-  right: -155px;
-  bottom: -315px;
-  border-color: rgb(189 165 119 / 18%);
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 92% 105%, rgb(189 165 119 / 9%), transparent 48%);
 }
 .hero__grid { min-height: 470px; }
 .hero h1, .portal-hero h1 { max-width: 840px; }
@@ -667,20 +678,20 @@ footer { border-top: 1px solid rgb(255 255 255 / 9%); background: #0b0d0f; }
 
 @media (max-width: 580px) {
   :root { --header-height: 106px; }
-  .header-primary__inner { gap: 8px; }
+  .header-primary__inner { position: relative; gap: 8px; }
   .brand { gap: 7px; }
   .brand__mark { width: 34px; height: 34px; }
   .brand__name { max-width: 112px; font-size: 9px; letter-spacing: .045em; }
   .brand__sub { font-size: 8px; }
   .navtools { gap: 5px; }
-  .header-contact { display: none; }
+  .header-contact { position: absolute; right: 0; bottom: 10px; justify-content: center; padding-inline: 4px; }
   .header-whatsapp { width: 34px; min-height: 34px; padding: 7px; }
   .header-whatsapp span { display: none; }
   .header-whatsapp svg { width: 17px; height: 17px; }
   .language { gap: 0; padding: 2px; }
   .language button { padding: 5px 6px; font-size: 9px; }
   .menu-toggle { width: 34px; height: 34px; flex-shrink: 0; }
-  .site-search { grid-template-columns: minmax(110px, 34%) minmax(0, 1fr) 42px; }
+  .site-search { width: calc(100% - 80px); grid-template-columns: minmax(70px, 40%) minmax(0, 1fr) 42px; }
   .site-search select, .site-search input { height: 40px; font-size: 10px; }
   .site-search select { padding: 0 14px 0 8px; }
   .site-search input { padding: 0 8px; }
