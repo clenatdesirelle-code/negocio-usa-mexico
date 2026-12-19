@@ -1,4 +1,5 @@
 import Head from "next/head";
+import CorridorMarquee from "../components/CorridorMarquee";
 
 export default function Page() {
   return (
@@ -13,6 +14,7 @@ export default function Page() {
       <div className="actions"><a className="btn btn--gold" href="#servicios">Ver servicios y precios</a><a className="btn btn--outline" href="https://wa.me/525531384528" target="_blank" rel="noopener">Hablar con Jorge por WhatsApp</a></div>
       <p className="home-geography">México · Estados Unidos · Reino Unido · Europa · Medio Oriente</p>
     </div></section>
+    <CorridorMarquee english={false} />
     <section className="home-services" id="servicios"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Servicios profesionales · Precios en USD</p><h2>De una introducción comercial a un proyecto de entrada al mercado.</h2><p>Servicios para empresas que necesitan contactos relevantes, investigación, acceso a mercados y desarrollo comercial internacional.</p><p className="price-range">Servicios desde $250 hasta proyectos de $4,500 o más.</p></div>
       <div className="service-grid">

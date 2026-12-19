@@ -21,6 +21,7 @@ export default function App({ Component, pageProps }) {
         <a className="pricing-float" href={`${english ? '/en/' : '/'}#servicios`}>{english ? 'View pricing' : 'Ver precios'}</a>}
       <Script src="/js/main.js" strategy="afterInteractive" />
       <Script src="/js/assistant.js" strategy="afterInteractive" />
+      <Script src="/js/motion.js" strategy="afterInteractive" />
       {(pathname === '/' || pathname === '/en') && <Script src="/js/demo.js" strategy="afterInteractive" />}
     </>
   );

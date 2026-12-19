@@ -23,6 +23,15 @@
 }
 
 html { scroll-padding-top: calc(var(--header-height) + 18px); }
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: .24s; animation-timing-function: ease; }
+  ::view-transition-old(root) { animation-name: corridor-page-out; }
+  ::view-transition-new(root) { animation-name: corridor-page-in; }
+  @keyframes corridor-page-out { to { opacity: .84; } }
+  @keyframes corridor-page-in { from { opacity: .84; } }
+}
 body { background: var(--paper); color: var(--ink); }
 h1, h2 { letter-spacing: -.025em; }
 h2, h3 { color: var(--navy); }
@@ -190,6 +199,102 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
 .home-contact { border-top: 1px solid var(--line); }
 .payment-note { border-left-color: var(--gold); }
 .payment-note span { color: var(--gold-dark); }
+.service-card__price, .price-range { font-variant-numeric: tabular-nums lining-nums; }
+.service-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s ease, border-color .35s ease;
+}
+.service-card::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid rgb(189 165 119 / 55%);
+  background: radial-gradient(240px circle at var(--pointer-x, 50%) var(--pointer-y, 0%), rgb(189 165 119 / 12%), transparent 72%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+.service-card > * { position: relative; z-index: 1; }
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(189 165 119 / 72%);
+  box-shadow: 0 20px 46px rgb(33 30 23 / 10%);
+}
+.service-card:hover::before { opacity: 1; }
+
+.corridor-marquee {
+  overflow: hidden;
+  border-block: 1px solid rgb(189 165 119 / 22%);
+  background: #101214;
+  color: var(--gold-light);
+}
+.corridor-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: corridor-marquee-scroll 44s linear infinite;
+}
+.corridor-marquee__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 66px;
+}
+.corridor-marquee a {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px clamp(22px, 4vw, 58px);
+  color: #d3bd91;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .25s ease, background-color .25s ease;
+}
+.corridor-marquee a span { color: var(--gold); font-size: 11px; }
+.corridor-marquee a:hover,
+.corridor-marquee a:focus-visible { background: rgb(255 255 255 / 4%); color: #fffefa; }
+.corridor-marquee:hover .corridor-marquee__track,
+.corridor-marquee:focus-within .corridor-marquee__track { animation-play-state: paused; }
+@keyframes corridor-marquee-scroll {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.motion-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity .65s ease var(--reveal-delay, 0ms), transform .65s cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms);
+}
+.motion-ready .motion-reveal.is-pending {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  will-change: transform, opacity;
+}
+.motion-reveal.is-visible { will-change: auto; }
+
+.portal-hero__image {
+  animation: none;
+  transform: translate3d(0, var(--hero-drift, 0px), 0) scale(1.09);
+  transition: transform .12s linear;
+  will-change: transform;
+}
+.portal-hero:hover .portal-hero__image { transform: translate3d(0, var(--hero-drift, 0px), 0) scale(1.105); }
+
+.portrait { aspect-ratio: 4 / 5; min-height: 0; }
+.portrait .portrait-image { object-position: center 24%; }
+.team-portrait { aspect-ratio: 1; }
+.team-portrait .portrait-image { object-position: center 24%; }
+
+.language button,
+.navlinks a,
+.header-contact,
+.btn {
+  transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
 
 .btn {
   min-height: 44px;
@@ -308,6 +413,33 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
+.action-dock__toggle {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgb(228 216 189 / 55%);
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 8px 26px rgb(0 0 0 / 24%);
+  color: #161614;
+  font-size: 20px;
+  transition: transform .3s ease, background-color .3s ease, box-shadow .3s ease;
+}
+.action-dock__toggle:hover { transform: rotate(45deg); background: #d0bb92; }
+.action-dock__toggle[aria-expanded="true"] { transform: rotate(45deg); }
+.action-dock__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  animation: dock-actions-in .25s ease both;
+}
+.action-dock__actions[hidden] { display: none; }
+@keyframes dock-actions-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
 .wa-float {
   position: static;
   z-index: auto;
@@ -418,6 +550,7 @@ footer { border-top: 1px solid rgb(255 255 255 / 9%); background: #0b0d0f; }
       linear-gradient(0deg, rgb(8 10 12 / 75%), transparent 72%);
   }
   .action-dock { right: 16px; bottom: 16px; }
+  .action-dock__toggle { width: 46px; height: 46px; }
   .assistant__panel { width: calc(100vw - 48px); }
   .assistant__panel { max-height: calc(100dvh - 164px); }
   .wa-float { padding: 11px 13px; }
@@ -440,4 +573,22 @@ footer { border-top: 1px solid rgb(255 255 255 / 9%); background: #0b0d0f; }
   .header-primary__inner { gap: 7px; }
   .navtools { gap: 4px; }
   .language button { padding-inline: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: .01ms !important; }
+  .corridor-marquee__track { width: 100%; animation: none; }
+  .corridor-marquee__group { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; padding: 6px; }
+  .corridor-marquee__group[aria-hidden="true"] { display: none; }
+  .portal-hero__image { animation: none; transform: none; transition: none; will-change: auto; }
+  .motion-reveal,
+  .motion-ready .motion-reveal.is-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+  .action-dock__actions { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
 }

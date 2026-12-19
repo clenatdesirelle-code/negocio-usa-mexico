@@ -117,6 +117,22 @@ class LocalizationTests(unittest.TestCase):
                 self.assertEqual(len(active), 1)
                 self.assertEqual(active[0]["attrs"]["href"], expected)
 
+    def test_home_corridor_marquee_uses_localized_routes(self):
+        labels = {
+            "es": ["México ↔ EE.UU.", "Reino Unido + Venture",
+                   "Medio Oriente", "EE.UU. ↔ México"],
+            "en": ["Mexico ↔ US", "UK + Venture",
+                   "Middle East", "US ↔ Mexico"],
+        }
+        slugs = ["mexico-to-usa", "uk-venture", "middle-east", "usa-to-mexico"]
+        for route, language in (("index.html", "es"), ("en.html", "en")):
+            page = (BUILD / route).read_text()
+            with self.subTest(page=route):
+                self.assertIn('class="corridor-marquee"', page)
+                self.assertEqual([label in page for label in labels[language]], [True] * 4)
+                for slug in slugs:
+                    self.assertIn(f'href="/{language}/{slug}"', page)
+
     def test_route_specific_body_styles_are_preserved(self):
         portal_classes = {
             "mexico-to-usa": "portal--mexico-usa",
