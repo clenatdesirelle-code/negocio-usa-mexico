@@ -24,6 +24,9 @@
   const revealTargets = document.querySelectorAll([
     '.home-hero > *',
     '.portal-hero .wrap > *',
+    '.about-hero .wrap > *',
+    '.pricing-hero .wrap > *',
+    '.demo-page .section-head > *',
     '.service-card',
     '.corridor-card',
     '.home-team .section-head',

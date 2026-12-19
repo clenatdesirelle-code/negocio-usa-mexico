@@ -8,12 +8,12 @@
   --teal-light: #bca878;
   --gold: #bda577;
   --gold-light: #e4d8bd;
-  --gold-dark: #8d7449;
-  --ink: #eeeae1;
-  --muted: #a4a8ae;
+  --gold-dark: #d3bf99;
+  --ink: #f5f2eb;
+  --muted: #c8c3b8;
   --paper: #07090e;
   --white: #111722;
-  --line: rgb(255 255 255 / 11%);
+  --line: rgb(255 255 255 / 15%);
   --shadow: 0 24px 70px rgb(0 0 0 / 32%);
   --emerald: #14845b;
   --emerald-hover: #0f704d;
@@ -719,6 +719,110 @@ footer { border-top: 1px solid rgb(255 255 255 / 9%); background: #0b0d0f; }
   .language button { padding-inline: 5px; }
 }
 
+/* Text and controls share dark surfaces throughout the site. */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+.brand, .brand:hover, .brand__name, .menu-toggle { color: #f5f2eb; }
+.brand__sub { color: #e4d8bd; }
+main h1, main h2, main h3, main h4,
+main [class] :is(h1, h2, h3, h4),
+.market-experience summary { color: #f5f2eb; }
+main .eyebrow, main .section-head .eyebrow,
+.about-page .eyebrow, .about-page .profile-reveal .descriptor,
+.about-page .cap-card .number, .corridor-card a,
+.home-services .section-head .price-range, .payment-note span {
+  color: #e4d8bd;
+}
+.home-services p:not(.eyebrow), .home-team p, .home-corridors p, .home-contact p,
+.about-page .lead, .about-page .profile-copy__body p, .about-page .cap-card p,
+.about-page .feature--light p, .about-page .compare-summary, .about-page .compare li,
+.pricing-hero p:last-child, .pricing-card > p:not(.eyebrow), .pricing-page .payment-note p,
+.demo-section .section-head p:not(.eyebrow), .demo-panel__desc, .demo-nav__label,
+footer, footer p, .footer__legal { color: #c8c3b8; }
+.payment-note strong, .sector-chip, .network-quote { color: #f5f2eb; }
+.demo-step { min-height: 44px; border-color: rgb(255 255 255 / 15%); color: #e6e1d8; }
+.demo-step__num, .demo-step__try, .demo-node.is-broken { opacity: 1; }
+.demo-panel h3, .demo-section h1, .demo-section .section-head h2 { color: #f5f2eb; }
+.btn--dark-outline, .about-page .btn--dark-outline {
+  border-color: rgb(255 255 255 / 35%);
+  color: #f5f2eb;
+}
+.btn--dark-outline:hover, .about-page .btn--dark-outline:hover {
+  border-color: var(--gold-light);
+  background: rgb(255 255 255 / 8%);
+  color: #f5f2eb;
+}
+.header-whatsapp, .btn--whatsapp, .about-page .btn--whatsapp,
+.assistant__toggle, .assistant__actions button, .wa-float { background: #096441; color: #fff; }
+.header-whatsapp:hover, .btn--whatsapp:hover, .about-page .btn--whatsapp:hover,
+.assistant__toggle:hover, .assistant__actions button:hover, .wa-float:hover { background: #075638; color: #fff; }
+
+.portal-hero__image::after {
+  background:
+    radial-gradient(ellipse at 75% 40%, transparent 10%, rgb(7 9 14 / 45%) 100%),
+    linear-gradient(100deg, rgb(7 9 14 / 94%) 0%, rgb(7 9 14 / 80%) 48%, rgb(7 9 14 / 48%) 100%),
+    linear-gradient(0deg, rgb(7 9 14 / 86%), transparent 70%);
+}
+.corridor-card, .pricing-card, .cap-card, .compare details,
+.partner-details, .market-experience details, .jorge-card, .daisy-card,
+.demo-card, .demo-shell, .pricing-tab { border-color: rgb(255 255 255 / 18%); }
+.pricing-tab:hover, .pricing-tab[aria-selected="true"],
+details[open].cap-card, .compare details[open], .partner-details[open],
+.market-experience details[open] { border-color: rgb(228 216 189 / 65%); }
+.profile-reveal summary, .cap-card summary, .compare details summary,
+.partner-details summary, .market-experience summary { min-height: 44px; color: #f5f2eb; }
+.profile-reveal summary::after, .cap-card summary::after,
+.compare details summary::after, .partner-details summary::after,
+.market-experience summary::marker { color: #e4d8bd; }
+summary:focus-visible, .pricing-tab:focus-visible, .demo-step:focus-visible {
+  outline: 3px solid #e4d8bd;
+  outline-offset: 3px;
+}
+.corridor-card, .jorge-card, .daisy-card {
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+.corridor-card:hover, .corridor-card:focus-within,
+.jorge-card:hover, .jorge-card:focus-within,
+.daisy-card:hover, .daisy-card:focus-within,
+.pricing-card:focus-within {
+  border-color: rgb(228 216 189 / 70%);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 35%), inset 0 1px rgb(228 216 189 / 18%);
+}
+.corridor-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+.corridor-marquee:focus-within { -webkit-mask-image: none; mask-image: none; }
+.action-dock__toggle { order: 1; }
+.action-dock__toggle:hover, .action-dock__toggle[aria-expanded="true"] { transform: none; }
+.action-dock__toggle span { transition: transform .3s ease; }
+.action-dock__toggle:hover span, .action-dock__toggle[aria-expanded="true"] span { transform: rotate(45deg); }
+.assistant__panel { max-height: max(0px, calc(100dvh - 220px)); }
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height .3s ease, opacity .25s ease, content-visibility .3s allow-discrete;
+  }
+  details[open]::details-content { height: auto; opacity: 1; }
+}
+
+@media (max-width: 580px) {
+  .header-whatsapp, .menu-toggle { width: 44px; min-height: 44px; height: 44px; }
+  .language button { min-height: 40px; min-width: 28px; }
+  .site-search select, .site-search input, .site-search__submit { height: 44px; }
+  .navlinks a { min-height: 44px; }
+  .portal-hero__image::after {
+    background:
+      radial-gradient(ellipse at 75% 40%, transparent 10%, rgb(7 9 14 / 45%) 100%),
+      linear-gradient(100deg, rgb(7 9 14 / 94%) 0%, rgb(7 9 14 / 80%) 55%, rgb(7 9 14 / 60%) 100%),
+      linear-gradient(0deg, rgb(7 9 14 / 86%), transparent 70%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.route-arrival main { animation: none; }
   ::view-transition-old(root),
@@ -735,6 +839,7 @@ footer { border-top: 1px solid rgb(255 255 255 / 9%); background: #0b0d0f; }
     will-change: auto;
   }
   .action-dock__actions { animation: none; }
+  .corridor-marquee { -webkit-mask-image: none; mask-image: none; }
   .pricing-panel, .profile-copy__body, .cap-card[open] p { animation: none; }
   .pricing-card, .pricing-entry, .pricing-tab, .profile-reveal summary::after, .cap-card summary::after { transition: none; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
