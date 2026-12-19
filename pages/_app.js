@@ -7,6 +7,7 @@ import '../css/home.css';
 import '../css/portals.css';
 import '../css/about.css';
 import '../css/demo.css';
+import '../css/luxury.css';
 
 export default function App({ Component, pageProps }) {
   const { pathname } = useRouter();

@@ -38,7 +38,8 @@
       </div>
     </section>
     <button class="assistant__toggle" type="button" aria-controls="assistant-panel" aria-expanded="false"></button>`;
-  document.body.appendChild(container);
+  const dock = document.querySelector('.action-dock');
+  (dock || document.body).prepend(container);
   const find = (selector) => container.querySelector(selector);
   const panel = find('.assistant__panel');
   const toggle = find('.assistant__toggle');
