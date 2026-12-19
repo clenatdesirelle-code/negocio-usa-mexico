@@ -38,29 +38,7 @@ export default function Page() {
           <li>Brand and entertainment opportunities</li>
         </ul>
 
-        <div className="service-grid">
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Introduction</p>
-            <h3>Qualified Business Introduction</h3>
-            <p>A relevant, mutually agreed introduction based on your business objective and target profile.</p>
-            <div className="service-card__price">$350</div>
-            <a className="btn btn--dark-outline" href="https://buy.stripe.com/3cIfZa220e3y2OZfKTg7e02" target="_blank" rel="noopener">Pay securely</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Research</p>
-            <h3>Research & Market Access</h3>
-            <p>Focused research on the Mexican market, relevant players and practical entry considerations.</p>
-            <div className="service-card__price">From $1,500</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Research%20and%20Market%20Access%20-%20quotation%20request">Request a quotation</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Project</p>
-            <h3>Market Entry Project</h3>
-            <p>A tailored project for partner outreach, market access and commercial development.</p>
-            <div className="service-card__price">From $4,500</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Market%20Entry%20Project%20-%20quotation%20request">Request a quotation</a>
-          </article>
-        </div>
+        <a className="pricing-entry" href="/en/pricing?corridor=us-mexico"><span className="pricing-entry__index">04 / 04</span><span className="pricing-entry__label">View US ↔ Mexico pricing</span><span className="pricing-entry__arrow">↗</span></a>
       </div>
     </section>
 

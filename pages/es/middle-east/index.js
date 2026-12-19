@@ -25,6 +25,7 @@ export default function Page() {
           <div>
             <h3>Mouj Solutions</h3>
             <p className="partner-card__tagline">Tu puerta de entrada al crecimiento de negocios en Medio Oriente.</p>
+            <details className="partner-details"><summary>Capacidades y alcance del socio</summary><div className="partner-details__body">
             <p>Mouj Solutions aporta capacidades de mercado y crecimiento digital entregadas por el socio. Las empresas que consideran entrada o expansión pueden explorar este experiencia a través de nuestra asociación, con el alcance del servicio acordado directamente para cada proyecto.</p>
             <ul className="check-list">
               <li>Estrategia comercial y de entrada al mercado</li>
@@ -42,6 +43,7 @@ export default function Page() {
               <span>Resto de Medio Oriente y norte de África</span>
             </div>
             <p style={{"fontSize": "13px", "color": "#becbd0", "marginBottom": "20px"}}>Mouj Solutions entrega sus propios servicios especializados. CAAFRAL / The Corridor Builder apoya el desarrollo de negocios y la coordinación a través de la asociación. El alcance, la entrega y los términos comerciales se confirman con el proveedor relevante antes de iniciar el trabajo.</p>
+            </div></details>
             <div className="actions" style={{"marginTop": "0"}}>
               <a className="btn btn--gold" href="https://www.moujsolutions.com/" target="_blank" rel="noopener">Sitio oficial Mouj Solutions ↗</a>
               <a className="btn btn--outline" href="https://wa.me/525531384528" target="_blank" rel="noopener">Hablar de un proyecto en Medio Oriente</a>

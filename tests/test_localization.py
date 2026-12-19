@@ -133,6 +133,39 @@ class LocalizationTests(unittest.TestCase):
                 for slug in slugs:
                     self.assertIn(f'href="/{language}/{slug}"', page)
 
+    def test_demo_and_corridor_pricing_have_dedicated_routes(self):
+        for route, demo_href, pricing_href in [
+            ("index.html", "/demo", "/es/precios"),
+            ("en.html", "/en/demo", "/en/pricing"),
+        ]:
+            page = (BUILD / route).read_text()
+            with self.subTest(page=route):
+                self.assertIn(f'href="{demo_href}"', page)
+                self.assertIn(f'href="{pricing_href}"', page)
+                self.assertNotIn('id="demo-nav"', page)
+                self.assertNotIn('class="service-card', page)
+
+        for route in ("demo.html", "en/demo.html"):
+            page = (BUILD / route).read_text()
+            with self.subTest(page=route):
+                self.assertIn('id="demo-nav"', page)
+                self.assertIn('id="demo-panel"', page)
+
+        for route in ("es/precios.html", "en/pricing.html"):
+            page = (BUILD / route).read_text()
+            with self.subTest(page=route):
+                self.assertIn('role="tablist"', page)
+                self.assertIn('role="tabpanel"', page)
+        pricing_source = (ROOT / "components/PricingPage.js").read_text()
+        for amount in ("$250", "$350", "$1,250", "$1,500", "$4,500"):
+            self.assertIn(amount, pricing_source)
+
+        for language in ("es", "en"):
+            for slug in ("mexico-to-usa", "uk-venture", "usa-to-mexico"):
+                page = (BUILD / language / f"{slug}.html").read_text()
+                with self.subTest(page=f"{language}/{slug}"):
+                    self.assertNotIn('class="service-card', page)
+
     def test_route_specific_body_styles_are_preserved(self):
         portal_classes = {
             "mexico-to-usa": "portal--mexico-usa",

@@ -11,7 +11,7 @@ export default function Page() {
         <h1><span>On-the-ground experience. International perspective. Connections that create opportunities.</span></h1>
         <p className="lead">An active commercial network and hands-on experience in Mexico meet an international perspective to help you explore markets, identify relevant contacts and move forward with clarity. Start with our services or speak directly with Jorge.</p>
         <div className="about-actions">
-          <a className="btn btn--navy" href="/en/#servicios">View Services &amp; Pricing</a>
+          <a className="btn btn--navy" href="/en/pricing">View Services &amp; Pricing</a>
           <a className="btn btn--whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener"><span>Talk to Jorge now</span></a>
         </div>
       </div>
@@ -20,27 +20,28 @@ export default function Page() {
       <div className="wrap">
         <article className="jorge-card">
           <div className="portrait"><img className="portrait-image" src="/images/jorge-bw.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="864" height="1152" /></div>
-          <div className="profile-copy">
-            <p className="descriptor">JORGE — MEXICO BUSINESS OPERATIONS &amp; COMMERCIAL NETWORK</p>
-            <h2>Jorge</h2>
+          <details className="profile-reveal">
+            <summary><p className="descriptor">JORGE — MEXICO BUSINESS OPERATIONS &amp; COMMERCIAL NETWORK</p><h2>Jorge</h2><span className="profile-hint">View full profile</span></summary>
+            <div className="profile-copy__body">
             <div>
               <p><strong>Experience and relationships to move forward in Mexico.</strong> Jorge brings approximately 30 years of practical commercial experience in the Mexican market and a professional network built on the ground.</p>
               <p>His background spans import and export between China, Mexico and the United States, commercialization and sales development, store management, retail, merchandising and commercial décor. He understands both day-to-day operations and the importance of identifying the right people to open doors.</p>
               <p>His professional experience includes work in the Honey Whale electric mobility retail environment: from product presentation and customer service to commercial operations and relationships with local contacts.</p>
-            </div>
+              </div>
             <div className="about-actions"><a className="btn btn--whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener"><span>Talk to Jorge on WhatsApp</span></a></div>
-          </div>
+            </div>
+          </details>
         </article>
         <div className="capabilities">
           <p className="eyebrow"><span>EXPERIENCE THAT TURNS INTO ACTION</span></p>
           <h2><span>Areas of expertise</span></h2>
           <div className="cap-grid">
-            <article className="cap-card"><span className="number">01</span><h3><span>Import &amp; export</span></h3><p>Commercial operations and product movement between China, Mexico and the United States, from import to commercialization.</p></article>
-            <article className="cap-card"><span className="number">02</span><h3><span>Store management &amp; commercial operations</span></h3><p>Organization and operation of commercial spaces, activity coordination and customer service.</p></article>
-            <article className="cap-card"><span className="number">03</span><h3><span>Retail, merchandising &amp; commercial décor</span></h3><p>Visual store organization, product displays and commercial spaces designed around the shopping experience.</p></article>
-            <article className="cap-card"><span className="number">04</span><h3><span>Commercialization &amp; sales development</span></h3><p>Product commercialization, customer contact, distribution and identification of business opportunities.</p></article>
-            <article className="cap-card"><span className="number">05</span><h3><span>Professional relationships &amp; networking</span></h3><p>A network developed in Mexico and international business environments to identify contacts and facilitate relevant connections.</p></article>
-            <article className="cap-card"><span className="number">06</span><h3><span>Media visibility &amp; visit coordination</span></h3><p>Welcoming and coordinating content creator visits in commercial spaces and understanding their visibility potential.</p></article>
+            <details className="cap-card"><summary><span className="number">01 / 06</span><h3>Import &amp; export</h3></summary><p>Commercial operations and product movement between China, Mexico and the United States, from import to commercialization.</p></details>
+            <details className="cap-card"><summary><span className="number">02 / 06</span><h3>Store management &amp; commercial operations</h3></summary><p>Organization and operation of commercial spaces, activity coordination and customer service.</p></details>
+            <details className="cap-card"><summary><span className="number">03 / 06</span><h3>Retail, merchandising &amp; commercial décor</h3></summary><p>Visual store organization, product displays and commercial spaces designed around the shopping experience.</p></details>
+            <details className="cap-card"><summary><span className="number">04 / 06</span><h3>Commercialization &amp; sales development</h3></summary><p>Product commercialization, customer contact, distribution and identification of business opportunities.</p></details>
+            <details className="cap-card"><summary><span className="number">05 / 06</span><h3>Professional relationships &amp; networking</h3></summary><p>A network developed in Mexico and international business environments to identify contacts and facilitate relevant connections.</p></details>
+            <details className="cap-card"><summary><span className="number">06 / 06</span><h3>Media visibility &amp; visit coordination</h3></summary><p>Welcoming and coordinating content creator visits in commercial spaces and understanding their visibility potential.</p></details>
           </div>
           <blockquote className="network-quote"><span>“Real value is not only market knowledge, but relationships and the ability to act on the ground.”</span></blockquote>
           <div className="about-actions"><a className="btn btn--whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener"><span>Talk to Jorge now</span></a></div>
@@ -71,14 +72,15 @@ export default function Page() {
         </article>
         <article className="daisy-card">
           <div className="portrait"><img className="portrait-image" src="/images/clenat-bw.png" alt="Clénat — Founder, CAAFRAL LLC" width="3344" height="1882" loading="lazy" /></div>
-          <div className="profile-copy">
-            <p className="descriptor">CLÉNAT DESIRELLE BK — INTERNATIONAL BUSINESS DEVELOPMENT</p>
-            <h2>Clénat Desirelle BK</h2>
+          <details className="profile-reveal">
+            <summary><p className="descriptor">CLÉNAT DESIRELLE BK — INTERNATIONAL BUSINESS DEVELOPMENT</p><h2>Clénat Desirelle BK</h2><span className="profile-hint">View full profile</span></summary>
+            <div className="profile-copy__body">
             <p>Professionally known as Daisy, Clénat brings international business development and a multicultural perspective through CAAFRAL LLC. Fluent in four languages, she has postgraduate qualifications in International Relations and Business Administration.</p>
             <p>Her background includes consulting, entrepreneurship, startup ecosystems and cross-border work across different business cultures.</p>
             <span className="award">★ &nbsp; Africa Next Award — Innovation Entrepreneurship</span>
             <div className="about-actions"><a className="btn btn--dark-outline" href="https://www.linkedin.com/in/clenat-desirelle" target="_blank" rel="noopener">LinkedIn ↗</a><a className="btn btn--dark-outline" href="https://www.instagram.com/clenatcaafral/" target="_blank" rel="noopener">Instagram ↗</a></div>
-          </div>
+            </div>
+          </details>
         </article>
       </div>
     </section>
@@ -86,8 +88,8 @@ export default function Page() {
       <div className="wrap">
         <div className="complement-head"><p className="eyebrow"><span>TWO PERSPECTIVES. ONE CONNECTION BETWEEN MARKETS.</span></p><h2><span>Why these profiles work together</span></h2></div>
         <div className="compare">
-          <article><h3>Jorge</h3><ul><li>Mexican market execution and knowledge</li><li>Commercial network and local relationships</li><li>Retail, import and export operations</li></ul></article>
-          <article><h3>Clénat</h3><ul><li>International business development</li><li>Multicultural navigation and four languages</li><li>Consulting and business ecosystems</li></ul></article>
+          <details><summary><h3>Jorge</h3></summary><ul><li>Mexican market execution and knowledge</li><li>Commercial network and local relationships</li><li>Retail, import and export operations</li></ul></details>
+          <details><summary><h3>Clénat</h3></summary><ul><li>International business development</li><li>Multicultural navigation and four languages</li><li>Consulting and business ecosystems</li></ul></details>
         </div>
         <p className="compare-summary">Together they combine the ability to act in Mexico with a cross-border perspective: a practical combination for exploring markets and developing relevant commercial relationships.</p>
       </div>
@@ -98,7 +100,7 @@ export default function Page() {
         <p className="lead">Tell us what you’re looking for and take the next step today.</p>
         <div className="about-actions">
           <a className="btn btn--whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener"><span>Talk to Jorge on WhatsApp</span></a>
-          <a className="btn btn--navy" href="/en/#servicios">View Services &amp; Pricing</a>
+          <a className="btn btn--navy" href="/en/pricing">View Services &amp; Pricing</a>
           <a className="btn btn--dark-outline" href="mailto:business@caafral.com"><span>Email CAAFRAL LLC</span></a>
         </div>
       </div>

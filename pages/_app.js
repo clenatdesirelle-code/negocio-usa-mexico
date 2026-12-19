@@ -37,11 +37,11 @@ export default function App({ Component, pageProps }) {
       <Component {...pageProps} />
       <Footer english={english} />
       {(pathname === '/en/about-us' || pathname === '/es/nosotros') &&
-        <a className="pricing-float" href={`${english ? '/en/' : '/'}#servicios`}>{english ? 'View pricing' : 'Ver precios'}</a>}
+        <a className="pricing-float" href={english ? '/en/pricing' : '/es/precios'}>{english ? 'View pricing' : 'Ver precios'}</a>}
       <Script src="/js/main.js" strategy="afterInteractive" />
       <Script src="/js/assistant.js" strategy="afterInteractive" />
       <Script src="/js/motion.js" strategy="afterInteractive" />
-      {(pathname === '/' || pathname === '/en') && <Script src="/js/demo.js" strategy="afterInteractive" />}
+      {(pathname === '/demo' || pathname === '/en/demo') && <Script src="/js/demo.js" strategy="afterInteractive" />}
     </>
   );
 }

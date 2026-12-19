@@ -25,6 +25,7 @@ export default function Page() {
           <div>
             <h3>Mouj Solutions</h3>
             <p className="partner-card__tagline">Your gateway to business growth in the Middle East.</p>
+            <details className="partner-details"><summary>Partner capabilities and scope</summary><div className="partner-details__body">
             <p>Mouj Solutions provides market and digital growth capabilities. Businesses considering entry or expansion can explore this expertise through our partnership, with the scope agreed directly for each project.</p>
             <ul className="check-list">
               <li>Go-to-market and market entry strategy</li>
@@ -42,6 +43,7 @@ export default function Page() {
               <span>Wider MENA</span>
             </div>
             <p style={{"fontSize": "13px", "color": "#becbd0", "marginBottom": "20px"}}>Mouj Solutions delivers its own specialist services. CAAFRAL / The Corridor Builder supports business development and coordination through the partnership. Scope, delivery and commercial terms are confirmed with the relevant provider before work begins.</p>
+            </div></details>
             <div className="actions" style={{"marginTop": "0"}}>
               <a className="btn btn--gold" href="https://www.moujsolutions.com/" target="_blank" rel="noopener">Official Mouj Solutions website ↗</a>
               <a className="btn btn--outline" href="https://wa.me/525531384528" target="_blank" rel="noopener">Discuss a Middle East project</a>

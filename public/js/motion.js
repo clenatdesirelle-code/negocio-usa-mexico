@@ -30,7 +30,11 @@
     '.team-preview article',
     '.jorge-card',
     '.daisy-card',
-    '.profile'
+    '.profile',
+    '.pricing-card',
+    '.cap-card',
+    '.partner-card',
+    '.compare details'
   ].join(','));
 
   if ('IntersectionObserver' in window && revealTargets.length) {
@@ -52,7 +56,7 @@
     });
   }
 
-  const cards = document.querySelectorAll('.service-card');
+  const cards = document.querySelectorAll('.service-card, .pricing-card, .cap-card');
   if (window.matchMedia('(pointer: fine)').matches) {
     cards.forEach((card) => {
       card.addEventListener('pointermove', (event) => {

@@ -13,7 +13,7 @@ export default function Page() {
         <p className="lead">For Mexican and international founders, startups seeking capital, businesses seeking investors, founders seeking strategic venture partners and emerging fund managers.</p>
         <div className="actions">
           <a className="btn btn--gold" href="https://wa.me/525531384528" target="_blank" rel="noopener">Explore venture capital opportunities</a>
-          <a className="btn btn--outline" href="#servicios">Explore services</a>
+          <a className="btn btn--outline" href="/en/pricing?corridor=uk-venture">View services &amp; pricing</a>
         </div>
       </div>
     </section>
@@ -33,29 +33,7 @@ export default function Page() {
           <li>Access to the UK and European ecosystem</li>
         </ul>
 
-        <div className="service-grid">
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Mapping</p>
-            <h3>Partner Discovery</h3>
-            <p>A focused map of funds, investors, networks and relevant ecosystem entry points.</p>
-            <div className="service-card__price">From $1,250</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Partner%20Discovery%20-%20quotation%20request">Request a quotation</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Briefing</p>
-            <h3>Ecosystem Briefing</h3>
-            <p>A focused session to understand the ecosystem and prepare for relevant conversations.</p>
-            <div className="service-card__price">$250 <small>· 45 min</small></div>
-            <a className="btn btn--dark-outline" href="https://buy.stripe.com/9B6dR2dKIaRm3T3fKTg7e08" target="_blank" rel="noopener">Pay securely</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Assessment</p>
-            <h3>Research & Market Access</h3>
-            <p>A review of positioning, ecosystem fit and potential next steps. Investment is never guaranteed.</p>
-            <div className="service-card__price">From $1,500</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Research%20and%20Market%20Access%20-%20quotation%20request">Request a quotation</a>
-          </article>
-        </div>
+        <a className="pricing-entry" href="/en/pricing?corridor=uk-venture"><span className="pricing-entry__index">02 / 04</span><span className="pricing-entry__label">View UK + Venture pricing</span><span className="pricing-entry__arrow">↗</span></a>
 
         <div className="ecosystems" style={{"marginTop": "48px"}}>
           <p className="eyebrow eyebrow-light">EUROPEAN VENTURE ECOSYSTEM</p>

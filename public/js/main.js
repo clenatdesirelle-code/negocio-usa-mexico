@@ -14,42 +14,42 @@
       category: 'commercial',
       title: ['Representación comercial', 'Commercial Representation'],
       summary: ['Desarrollo comercial continuo y coordinación de socios bajo un mandato definido.', 'Ongoing business development and partner coordination under a defined mandate.'],
-      href: `${home}#servicios`,
+      href: isEnglish ? '/en/pricing' : '/es/precios',
       terms: 'representacion comercial commercial representation mandate desarrollo business development ventas sales',
     },
     {
       category: 'market-entry',
       title: ['Proyecto de entrada al mercado', 'Market Entry Project'],
       summary: ['Identificación de socios y coordinación de actividades para entrar a un mercado.', 'Partner identification and coordinated activities to enter a market.'],
-      href: `${home}#servicios`,
+      href: isEnglish ? '/en/pricing' : '/es/precios',
       terms: 'entrada al mercado market entry expansion expansion project proyecto acceso market access go to market',
     },
     {
       category: 'introductions',
       title: ['Presentación comercial calificada', 'Qualified Business Introduction'],
       summary: ['Una introducción de negocio relevante, calificada y acordada mutuamente.', 'A relevant, qualified and mutually agreed business introduction.'],
-      href: `${home}#servicios`,
+      href: isEnglish ? '/en/pricing' : '/es/precios',
       terms: 'introduccion introducciones introductions business introduction contacto connection presentación comercial qualified referral',
     },
     {
       category: 'research',
       title: ['Investigación y acceso al mercado', 'Research & Market Access'],
       summary: ['Investigación enfocada, actores relevantes y recomendaciones prácticas.', 'Focused research, relevant market actors and practical recommendations.'],
-      href: `${home}#servicios`,
+      href: isEnglish ? '/en/pricing' : '/es/precios',
       terms: 'investigacion investigación research market access acceso al mercado mercado market análisis analysis',
     },
     {
       category: 'partners',
       title: ['Búsqueda de socios', 'Partner Discovery'],
       summary: ['Identificación de fabricantes, distribuidores, proveedores y socios comerciales.', 'Identify manufacturers, distributors, suppliers and commercial partners.'],
-      href: `${home}#servicios`,
+      href: isEnglish ? '/en/pricing' : '/es/precios',
       terms: 'socio socios partners partner discovery búsqueda busqueda fabricantes manufacturers distributors distribuidores proveedores suppliers',
     },
     {
       category: 'ecosystem',
       title: ['Sesión informativa del ecosistema', 'Ecosystem Briefing'],
       summary: ['Comprende un ecosistema de negocios, startups o venture y sus actores.', 'Understand a business, startup or venture ecosystem and its key actors.'],
-      href: `${home}#servicios`,
+      href: isEnglish ? '/en/pricing' : '/es/precios',
       terms: 'ecosistema ecosystem briefing sesión informativa startups venture capital inversión investors fondos',
     },
     {
@@ -91,7 +91,7 @@
       category: 'pages',
       title: ['Demo: compara rutas de negocio', 'Demo: compare business pathways'],
       summary: ['Explora una comparación ilustrativa de coordinación de negocios.', 'Explore an illustrative comparison of business coordination.'],
-      href: `${home}#demo`,
+      href: isEnglish ? '/en/demo' : '/demo',
       terms: 'demo demostración comparison comparación coordinación coordination tiempo time costos costs',
     },
     {
@@ -207,7 +207,11 @@
       const path = window.location.pathname.replace(/\/$/, '') || '/';
 
       let newPath;
-      if (path === '/es/nosotros' || path === '/es/nosotros/index.html' || path === '/en/about-us' || path === '/en/about-us/index.html') {
+      if (path === '/demo' || path === '/demo/index.html' || path === '/en/demo' || path === '/en/demo/index.html') {
+        newPath = target === 'es' ? '/demo' : '/en/demo';
+      } else if (path === '/es/precios' || path === '/es/precios/index.html' || path === '/en/pricing' || path === '/en/pricing/index.html') {
+        newPath = target === 'es' ? '/es/precios' : '/en/pricing';
+      } else if (path === '/es/nosotros' || path === '/es/nosotros/index.html' || path === '/en/about-us' || path === '/en/about-us/index.html') {
         newPath = target === 'es' ? '/es/nosotros' : '/en/about-us';
       } else if (target === 'es') {
         if (path === '/en' || path === '/en/index.html') {

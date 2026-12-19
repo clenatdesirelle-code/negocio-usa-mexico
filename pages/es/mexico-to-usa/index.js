@@ -13,7 +13,7 @@ export default function Page() {
         <p className="lead">Para empresas mexicanas, exportadores, fabricantes, negocios de tecnología y emprendedores listos para explorar clientes, distribuidores y socios comerciales en EE.UU.</p>
         <div className="actions">
           <a className="btn btn--gold" href="https://wa.me/525531384528" target="_blank" rel="noopener">Conectar con oportunidades en Estados Unidos</a>
-          <a className="btn btn--outline" href="#servicios">Ver servicios</a>
+          <a className="btn btn--outline" href="/es/precios?corridor=mexico-us">Ver servicios y precios</a>
         </div>
       </div>
     </section>
@@ -35,29 +35,7 @@ export default function Page() {
           <li>Desarrollo de negocios internacionales</li>
         </ul>
 
-        <div className="service-grid">
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Descubrimiento</p>
-            <h3>Búsqueda de socios</h3>
-            <p>Define perfiles objetivo, investiga empresas relevantes en EE.UU. y recibe un informe de hallazgos.</p>
-            <div className="service-card__price">Desde $1,250</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=B%C3%BAsqueda%20de%20socios%20-%20solicitud%20de%20cotizaci%C3%B3n">Solicitar cotización</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Investigación</p>
-            <h3>Investigación y acceso al mercado</h3>
-            <p>Evalúa contexto de mercado, actores relevantes, consideraciones de entrada y siguientes pasos prácticos.</p>
-            <div className="service-card__price">Desde $1,500</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Investigaci%C3%B3n%20y%20acceso%20al%20mercado%20-%20solicitud%20de%20cotizaci%C3%B3n">Solicitar cotización</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Representación</p>
-            <h3>Representación comercial</h3>
-            <p>Desarrollo comercial continuo y coordinación de socios bajo un mandato definido.</p>
-            <div className="service-card__price">Desde $1,500<small> / mes</small></div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Representaci%C3%B3n%20comercial%20-%20solicitud%20de%20cotizaci%C3%B3n">Solicitar cotización</a>
-          </article>
-        </div>
+        <a className="pricing-entry" href="/es/precios?corridor=mexico-us"><span className="pricing-entry__index">01 / 04</span><span className="pricing-entry__label">Ver precios de México ↔ EE.UU.</span><span className="pricing-entry__arrow">↗</span></a>
 
         <div className="ecosystems">
           <p className="eyebrow eyebrow-light">EXPERIENCIA EN ECOSISTEMAS</p>

@@ -38,29 +38,7 @@ export default function Page() {
           <li>Oportunidades de marca y entretenimiento</li>
         </ul>
 
-        <div className="service-grid">
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Introducción</p>
-            <h3>Presentación comercial calificada</h3>
-            <p>Una introducción relevante y mutuamente acordada según tu objetivo de negocio y perfil objetivo.</p>
-            <div className="service-card__price">$350</div>
-            <a className="btn btn--dark-outline" href="https://buy.stripe.com/3cIfZa220e3y2OZfKTg7e02" target="_blank" rel="noopener">Paga seguro</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Investigación</p>
-            <h3>Investigación y acceso al mercado</h3>
-            <p>Investigación enfocada del contexto de mercado mexicano, actores relevantes y consideraciones prácticas de entrada.</p>
-            <div className="service-card__price">Desde $1,500</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Investigaci%C3%B3n%20y%20acceso%20al%20mercado%20-%20solicitud%20de%20cotizaci%C3%B3n">Solicitar cotización</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Proyecto</p>
-            <h3>Proyecto de entrada al mercado</h3>
-            <p>Proyecto a medida para búsqueda de socios, acceso a mercado y desarrollo comercial.</p>
-            <div className="service-card__price">Desde $4,500</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Proyecto%20de%20entrada%20al%20mercado%20-%20solicitud%20de%20cotizaci%C3%B3n">Solicitar cotización</a>
-          </article>
-        </div>
+        <a className="pricing-entry" href="/es/precios?corridor=us-mexico"><span className="pricing-entry__index">04 / 04</span><span className="pricing-entry__label">Ver precios de EE.UU. ↔ México</span><span className="pricing-entry__arrow">↗</span></a>
       </div>
     </section>
 

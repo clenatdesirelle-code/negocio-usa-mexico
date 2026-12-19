@@ -13,7 +13,7 @@ export default function Page() {
         <p className="lead">Para fundadores mexicanos e internacionales, startups que buscan capital, empresas que buscan inversionistas, fundadores que buscan socios estratégicos de venture y gestores de fondos emergentes.</p>
         <div className="actions">
           <a className="btn btn--gold" href="https://wa.me/525531384528" target="_blank" rel="noopener">Explorar oportunidades de venture capital</a>
-          <a className="btn btn--outline" href="#servicios">Ver servicios</a>
+          <a className="btn btn--outline" href="/es/precios?corridor=uk-venture">Ver servicios y precios</a>
         </div>
       </div>
     </section>
@@ -33,29 +33,7 @@ export default function Page() {
           <li>Acceso al ecosistema del Reino Unido y Europa</li>
         </ul>
 
-        <div className="service-grid">
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Mapeo</p>
-            <h3>Búsqueda de socios</h3>
-            <p>Un mapa enfocado de fondos, inversionistas, redes y puntos de entrada relevantes al ecosistema.</p>
-            <div className="service-card__price">Desde $1,250</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=B%C3%BAsqueda%20de%20socios%20-%20solicitud%20de%20cotizaci%C3%B3n">Solicitar cotización</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Sesión informativa</p>
-            <h3>Sesión informativa del ecosistema</h3>
-            <p>Sesión enfocada para entender el ecosistema y prepararte para conversaciones relevantes.</p>
-            <div className="service-card__price">$250 <small>· 45 min</small></div>
-            <a className="btn btn--dark-outline" href="https://buy.stripe.com/9B6dR2dKIaRm3T3fKTg7e08" target="_blank" rel="noopener">Paga seguro</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Evaluación</p>
-            <h3>Investigación y acceso al mercado</h3>
-            <p>Revisión de posicionamiento, compatibilidad con el ecosistema y posibles siguientes pasos. La inversión nunca está garantizada.</p>
-            <div className="service-card__price">Desde $1,500</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Investigaci%C3%B3n%20y%20acceso%20al%20mercado%20-%20solicitud%20de%20cotizaci%C3%B3n">Solicitar cotización</a>
-          </article>
-        </div>
+        <a className="pricing-entry" href="/es/precios?corridor=uk-venture"><span className="pricing-entry__index">02 / 04</span><span className="pricing-entry__label">Ver precios de Reino Unido + Venture</span><span className="pricing-entry__arrow">↗</span></a>
 
         <div className="ecosystems" style={{"marginTop": "48px"}}>
           <p className="eyebrow eyebrow-light">ECOSISTEMA EUROPEO DE CAPITAL DE RIESGO</p>

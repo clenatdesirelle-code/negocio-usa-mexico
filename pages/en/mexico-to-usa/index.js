@@ -13,7 +13,7 @@ export default function Page() {
         <p className="lead">For Mexican companies, exporters, manufacturers, technology businesses and entrepreneurs ready to explore customers, distributors and commercial partners in the United States.</p>
         <div className="actions">
           <a className="btn btn--gold" href="https://wa.me/525531384528" target="_blank" rel="noopener">Connect with opportunities in the United States</a>
-          <a className="btn btn--outline" href="#servicios">Explore services</a>
+          <a className="btn btn--outline" href="/en/pricing?corridor=mexico-us">View services &amp; pricing</a>
         </div>
       </div>
     </section>
@@ -35,29 +35,7 @@ export default function Page() {
           <li>International business development</li>
         </ul>
 
-        <div className="service-grid">
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Discovery</p>
-            <h3>Partner Discovery</h3>
-            <p>Define target profiles, research relevant US companies and receive a findings report.</p>
-            <div className="service-card__price">From $1,250</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Partner%20Discovery%20-%20quotation%20request">Request a quotation</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Research</p>
-            <h3>Research & Market Access</h3>
-            <p>Assess market context, relevant players, entry considerations and practical next steps.</p>
-            <div className="service-card__price">From $1,500</div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Research%20and%20Market%20Access%20-%20quotation%20request">Request a quotation</a>
-          </article>
-          <article className="service-card notranslate" translate="no">
-            <p className="eyebrow">Representation</p>
-            <h3>Commercial Representation</h3>
-            <p>Ongoing commercial development and partner coordination under a defined mandate.</p>
-            <div className="service-card__price">From $1,500<small> / month</small></div>
-            <a className="btn btn--dark-outline" href="mailto:business@caafral.com?subject=Commercial%20Representation%20-%20quotation%20request">Request a quotation</a>
-          </article>
-        </div>
+        <a className="pricing-entry" href="/en/pricing?corridor=mexico-us"><span className="pricing-entry__index">01 / 04</span><span className="pricing-entry__label">View Mexico ↔ US pricing</span><span className="pricing-entry__arrow">↗</span></a>
 
         <div className="ecosystems">
           <p className="eyebrow eyebrow-light">NETWORK EXPERIENCE</p>
