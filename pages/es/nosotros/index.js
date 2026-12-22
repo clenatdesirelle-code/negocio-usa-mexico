@@ -19,7 +19,7 @@ export default function Page() {
     <section className="about-section">
       <div className="wrap">
         <article className="jorge-card">
-          <div className="portrait"><img className="portrait-image portrait-image--jorge" src="/images/jorge-portrait.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="800" height="800" /></div>
+          <div className="portrait"><img className="portrait-image portrait-image--jorge" src="/images/jorge-corporate.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="956" height="1276" /></div>
           <details className="profile-reveal">
             <summary><p className="descriptor">JORGE — OPERACIONES COMERCIALES Y RED DE NEGOCIOS EN MÉXICO</p><h2>Jorge</h2><span className="profile-hint">Ver perfil completo</span></summary>
             <div className="profile-copy__body">

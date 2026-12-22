@@ -49,7 +49,7 @@ export default function Page() {
         <div className="profile">
           <div className="profile__identity">
             <div>
-              <div className="profile__photo"><img className="portrait-image portrait-image--jorge" src="/images/jorge-portrait.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="800" height="800" loading="lazy" /></div>
+              <div className="profile__photo"><img className="portrait-image portrait-image--jorge" src="/images/jorge-corporate.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="956" height="1276" loading="lazy" /></div>
               <h3>Jorge</h3>
               <p>Red empresarial e industrial de México</p>
             </div>
