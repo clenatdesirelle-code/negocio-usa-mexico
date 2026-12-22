@@ -64,8 +64,8 @@ Email: business@caafral.com
 ## Portal images
 
 Replace the four files in `public/images/`, or update the portal-specific
-`.portal-hero__image` paths in `css/portals.css`. Hero motion respects the
-visitor's reduced-motion preference. No partner logo is represented.
+`.portal-hero__image` paths in `css/portals.css`. Portal hero images are
+stationary. No partner logo is represented.
 
 Jorge's portrait is shared at `public/images/jorge-corporate.jpg`; its color
 and circular crop are controlled in `css/luxury.css`.

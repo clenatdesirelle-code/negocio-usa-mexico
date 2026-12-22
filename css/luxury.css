@@ -186,7 +186,6 @@ html.route-arrival main { animation: corridor-route-arrive .28s ease both; }
   min-height: 480px;
   background: #10434b;
 }
-.portal-hero__image { animation-duration: 36s; }
 .portal-hero__image::after {
   background:
     radial-gradient(ellipse at 74% 40%, transparent 12%, rgb(4 38 43 / 48%) 100%),
@@ -445,12 +444,8 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
 .motion-reveal.is-visible { will-change: auto; }
 
 .portal-hero__image {
-  animation: none;
-  transform: translate3d(0, var(--hero-drift, 0px), 0) scale(1.09);
-  transition: transform .12s linear;
-  will-change: transform;
+  transform: scale(1.09);
 }
-.portal-hero:hover .portal-hero__image { transform: translate3d(0, var(--hero-drift, 0px), 0) scale(1.105); }
 
 .portrait { aspect-ratio: 4 / 5; min-height: 0; }
 .portrait .portrait-image { object-position: center 24%; }

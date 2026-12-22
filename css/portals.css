@@ -15,8 +15,6 @@
   background-size: cover;
   background-position: center;
   background-color: var(--navy);
-  animation: portal-drift 24s ease-in-out infinite alternate;
-  will-change: transform;
 }
 .portal-hero__image::after {
   content: "";
@@ -50,14 +48,6 @@
 .portal--usa-mexico .portal-hero__image {
   background-image: url("/images/usa-mexico.jpeg");
 }
-@keyframes portal-drift {
-  from { transform: scale(1.02); }
-  to { transform: scale(1.12) translateX(-1%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .portal-hero__image { animation: none; }
-}
-
 /* Ecosystems */
 .ecosystems {
   margin-top: 48px;
