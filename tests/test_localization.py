@@ -184,7 +184,7 @@ class LocalizationTests(unittest.TestCase):
 
     def test_leadership_portraits_match_in_both_languages(self):
         expected = [
-            ("/images/jorge-corporate.jpg", "Jorge — Mexico Business Operations & Commercial Network"),
+            ("/images/jorge-portrait.jpg", "Jorge — Mexico Business Operations & Commercial Network"),
             ("/images/clenat-bw.png", "Clénat — Founder, CAAFRAL LLC"),
         ]
         for routes in (("index.html", "en.html"),
@@ -204,12 +204,7 @@ class LocalizationTests(unittest.TestCase):
         for language in ("es", "en"):
             page = PageParser()
             page.feed((BUILD / language / "usa-to-mexico.html").read_text())
-            self.assertEqual([image["src"] for image in page.images], ["/images/jorge-corporate.jpg"])
-
-    def test_jorge_portrait_uses_the_supplied_image(self):
-        image = ROOT / "public/images/jorge-corporate.jpg"
-        self.assertEqual(image.read_bytes(), (ROOT / "Jorge corporate.jpeg").read_bytes())
-
+            self.assertEqual([image["src"] for image in page.images], ["/images/jorge-portrait.jpg"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -237,7 +237,7 @@ footer a, footer a:hover { color: #f3d57e; }
 
 main > section::before { opacity: .2; }
 .portrait .portrait-image--jorge, .team-portrait .portrait-image--jorge,
-.profile__photo .portrait-image--jorge { object-position: center 70%; filter: grayscale(100%); }
+.profile__photo .portrait-image--jorge { object-position: center top; filter: grayscale(100%); }
 
 @media (max-width: 1100px) {
   .navlinks { background: #fff; border-color: var(--line); }
