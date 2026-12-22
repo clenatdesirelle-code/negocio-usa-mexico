@@ -395,6 +395,7 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
   display: flex;
   width: max-content;
   animation: corridor-marquee-scroll 44s linear infinite;
+  will-change: transform;
 }
 .corridor-marquee__group {
   display: flex;

@@ -16,10 +16,13 @@ export default function App({ Component, pageProps }) {
   const english = pathname === '/en' || pathname.startsWith('/en/');
   useEffect(() => {
     let timeout;
+    let frame;
     const animateRoute = () => {
       document.documentElement.classList.remove('route-arrival');
-      window.requestAnimationFrame(() => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
         document.documentElement.classList.add('route-arrival');
+        window.dispatchEvent(new Event('corridor:route-change'));
         timeout = window.setTimeout(() => {
           document.documentElement.classList.remove('route-arrival');
         }, 320);
@@ -29,6 +32,7 @@ export default function App({ Component, pageProps }) {
     return () => {
       router.events.off('routeChangeComplete', animateRoute);
       window.clearTimeout(timeout);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, [router.events]);
   return (
