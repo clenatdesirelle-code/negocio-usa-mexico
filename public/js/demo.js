@@ -208,11 +208,16 @@
   render();
   reserveHeight();
   let measuredWidth = shellEl.getBoundingClientRect().width;
+  let resizeFrame = 0;
   const observer = new ResizeObserver(() => {
     const width = shellEl.getBoundingClientRect().width;
     if (width !== measuredWidth) {
       measuredWidth = width;
-      reserveHeight();
+      if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
+      resizeFrame = window.requestAnimationFrame(() => {
+        reserveHeight();
+        resizeFrame = 0;
+      });
     }
   });
   observer.observe(shellEl);
