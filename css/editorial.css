@@ -1,5 +1,14 @@
 :root {
   color-scheme: light;
+  --palette-teal: #23807e;
+  --palette-cyan: #4afcfe;
+  --palette-sky: #55dafd;
+  --palette-ocean: #2e95b4;
+  --palette-aqua: #59d3c8;
+  --palette-mint: #41ffc9;
+  --palette-marine: #1d7791;
+  --palette-ice: #b2fefe;
+  --palette-turquoise: #41bbac;
   --ink: #0b131e;
   --muted: #334155;
   --paper: #f7f9fa;
@@ -30,7 +39,7 @@ a:hover { color: #075e64; }
 .brand__mark {
   color: #075e64;
   background: #e7f6f4;
-  border-color: #9dcfcb;
+  border-color: var(--palette-aqua);
 }
 .brand__sub { color: var(--gold-dark); }
 .site-search, .site-search__results {
@@ -75,7 +84,7 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
   color: var(--ink);
 }
 main > section.hero, main > section.pricing-hero, .about-page .about-hero {
-  background: radial-gradient(ellipse at 85% 12%, #ddf5f2, transparent 48%), #f7f9fa;
+  background: radial-gradient(ellipse at 85% 12%, rgb(178 254 254 / 38%), transparent 48%), #f7f9fa;
 }
 .hero::after { background: none; }
 .home-corridors, .home-contact, .portal-contact, .portal-profile-section,
@@ -136,7 +145,7 @@ main .eyebrow, main .section-head .eyebrow, .about-page .eyebrow,
 .pricing-entry:hover, .path-link:hover, .pricing-tab:hover,
 .pricing-tab[aria-selected="true"], .site-search__result:hover {
   background: #e9f7f5;
-  border-color: #8fcac5;
+  border-color: var(--palette-turquoise);
   color: var(--ink);
 }
 .pricing-entry__label, .pricing-entry__arrow, .pricing-tab span,
@@ -185,7 +194,12 @@ main .eyebrow, main .section-head .eyebrow, .about-page .eyebrow,
 }
 .btn--whatsapp, .about-page .btn--whatsapp { background: #075638; border-color: #075638; color: #fff; }
 .btn--whatsapp:hover, .about-page .btn--whatsapp:hover { background: #06442e; color: #fff; }
-.corridor-marquee { background: #e9f7f5; border-color: #c6e5e1; }
+.corridor-marquee {
+  background: #e9f7f5;
+  border-image: linear-gradient(90deg, var(--palette-teal), var(--palette-cyan),
+    var(--palette-sky), var(--palette-ocean), var(--palette-aqua), var(--palette-mint),
+    var(--palette-marine), var(--palette-ice), var(--palette-turquoise)) 1;
+}
 .corridor-marquee a, .corridor-marquee a span { color: #075e64; }
 .corridor-marquee a:hover, .corridor-marquee a:focus-visible { background: #d3efeb; color: var(--ink); }
 
