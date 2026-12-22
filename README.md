@@ -67,6 +67,10 @@ Replace the four files in `public/images/`, or update the portal-specific
 `.portal-hero__image` paths in `css/portals.css`. Hero motion respects the
 visitor's reduced-motion preference. No partner logo is represented.
 
+Jorge's portrait is shared at `public/images/jorge-corporate.jpg`; its circular
+crop and grayscale styling are defined in `css/luxury.css` and `css/main.css`.
+The decorative section diamonds animate only when reduced motion is not requested.
+
 ## Interactive demo
 
 Located on both homepages (`#demo`). The step-by-step comparison illustrates
