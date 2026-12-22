@@ -9,6 +9,7 @@ import '../css/portals.css';
 import '../css/about.css';
 import '../css/demo.css';
 import '../css/luxury.css';
+import '../css/editorial.css';
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();

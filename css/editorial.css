@@ -1,0 +1,232 @@
+:root {
+  color-scheme: light;
+  --ink: #0b131e;
+  --muted: #334155;
+  --paper: #f7f9fa;
+  --white: #fff;
+  --line: #e2e8f0;
+  --gold-dark: #8a6209;
+  --shadow: 0 12px 34px rgb(11 19 30 / 7%);
+}
+
+body, .about-page {
+  background: var(--paper);
+  color: var(--ink);
+}
+a:hover { color: #075e64; }
+:focus-visible { outline-color: #08747a; }
+
+.site-header {
+  background: rgb(255 255 255 / 97%);
+  box-shadow: 0 4px 20px rgb(11 19 30 / 6%);
+}
+.header-primary, .header-secondary {
+  background: transparent;
+  border-color: var(--line);
+}
+.brand, .brand:hover, .brand__name, .menu-toggle, .header-contact {
+  color: var(--ink);
+}
+.brand__mark {
+  color: #075e64;
+  background: #e7f6f4;
+  border-color: #9dcfcb;
+}
+.brand__sub { color: var(--gold-dark); }
+.site-search, .site-search__results {
+  background: #fff;
+  border-color: var(--line);
+}
+.site-search select, .site-search input, .site-search option {
+  color: var(--ink);
+  background-color: #f7f9fa;
+}
+.site-search select { border-right-color: var(--line); }
+.site-search input::placeholder { color: #526170; }
+.site-search__submit, .site-search__submit:hover {
+  background: #0b131e;
+  color: #fff;
+}
+.site-search__result, .site-search__result strong,
+.site-search__result:hover strong, .site-search__result:focus-visible strong {
+  color: var(--ink);
+}
+.site-search__result { border-color: var(--line); }
+.site-search__result span, .site-search__empty { color: var(--muted); }
+.site-search__result:hover, .site-search__result:focus-visible {
+  background: #e9f7f5;
+  color: var(--ink);
+}
+.navlinks a, .language button { color: var(--muted); }
+.navlinks a:hover, .navlinks a[aria-current="page"],
+.header-contact:hover, .header-contact:focus-visible { color: #075e64; }
+.navlinks a[aria-current="page"] { box-shadow: inset 0 -2px #08747a; }
+.language { border-color: var(--line); background: #f7f9fa; }
+.language button[aria-pressed="true"] { background: #10434b; color: #fff; }
+.menu-toggle { border-color: #cbd5e1; background: #fff; }
+
+main > section:not(.portal-hero),
+main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience),
+.about-page .about-section, .about-page .complement, .about-page .final-about,
+.about-page .about-hero, .home-services, .home-team,
+.home-corridors, .home-contact, .portal-contact, .portal-profile-section,
+.market-experience, .about-page .feature--light, .pathway--dark, .demo-section {
+  background: #fff;
+  color: var(--ink);
+}
+main > section.hero, main > section.pricing-hero, .about-page .about-hero {
+  background: radial-gradient(ellipse at 85% 12%, #ddf5f2, transparent 48%), #f7f9fa;
+}
+.hero::after { background: none; }
+.home-corridors, .home-contact, .portal-contact, .portal-profile-section,
+.market-experience, .demo-section, .about-page .feature--light {
+  background: #f7f9fa;
+}
+main > section.demo-section, main > section.home-corridors,
+main > section.home-contact, main > section.portal-contact,
+main > section.market-experience { background: #f7f9fa; }
+.portal-hero { background: #f7f9fa; color: var(--ink); }
+.portal-hero__image::after {
+  background: linear-gradient(90deg, rgb(255 255 255 / 98%), rgb(247 249 250 / 91%));
+}
+@media (max-width: 580px) {
+  .portal-hero__image::after {
+    background: linear-gradient(90deg, rgb(255 255 255 / 98%), rgb(247 249 250 / 94%));
+  }
+}
+
+main h1, main h2, main h3, main h4,
+main [class] :is(h1, h2, h3, h4), .market-experience summary,
+.demo-section .section-head h2, .demo-section h1, .demo-panel h3,
+.hero h1, .portal-hero h1, .about-page .about-hero h1 {
+  color: var(--ink);
+}
+main p, main li, .hero__copy, .portal-hero .lead, .hero__statement,
+.home-services p:not(.eyebrow), .home-team p, .home-corridors p, .home-contact p,
+.about-page .lead, .about-page .profile-copy p, .about-page .profile-copy__body p,
+.about-page .cap-card p, .about-page .feature--light p, .about-page .compare-summary,
+.about-page .compare li, .pricing-hero p:last-child, .pricing-card > p:not(.eyebrow),
+.pricing-page .payment-note p, .demo-section .section-head p:not(.eyebrow),
+.demo-panel__desc, .demo-nav__label, .demo-disclaimer, .ecosystems__intro, .ecosystem-link span,
+.partner-card p, .profile__bio p, .pathway--dark .check-list li, .note {
+  color: var(--muted);
+}
+main .eyebrow, main .section-head .eyebrow, .about-page .eyebrow,
+.about-page .profile-reveal .descriptor, .about-page .cap-card .number,
+.home-services .section-head .price-range, .payment-note span,
+.home-geography, .profile-hint, .pricing-entry__index, .pricing-card__index,
+.pricing-card .eyebrow, .pricing-card__price, .demo-panel__badge {
+  color: var(--gold-dark);
+}
+.hero__statement, .payment-note { border-color: #c99a2e; }
+.payment-note strong, .sector-chip, .network-quote { color: var(--ink); }
+.corridor-card a, .text-link, .path-link__number, .path-link__arrow,
+.ecosystem-link strong { color: #075e64; }
+
+.service-card, .path-link, .team-preview article, .profile__bio,
+.market-experience details, .corridor-card, .about-page .jorge-card,
+.about-page .daisy-card, .about-page .cap-card, .about-page .compare article,
+.pricing-card, .pricing-entry, .partner-card, .compare details,
+.partner-details, .ecosystems, .profile__identity, .demo-shell, .pricing-tab {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.pricing-entry:hover, .path-link:hover, .pricing-tab:hover,
+.pricing-tab[aria-selected="true"], .site-search__result:hover {
+  background: #e9f7f5;
+  border-color: #8fcac5;
+  color: var(--ink);
+}
+.pricing-entry__label, .pricing-entry__arrow, .pricing-tab span,
+.profile-reveal summary, .cap-card summary, .compare details summary,
+.partner-details summary, .market-experience summary {
+  color: var(--ink);
+}
+.profile-reveal summary::after, .cap-card summary::after,
+.compare details summary::after, .partner-details summary::after {
+  color: #075e64;
+}
+.pricing-tab { color: var(--muted); box-shadow: none; }
+.profile-reveal[open] { background: #f7f9fa; }
+.partner-mark, .about-page .award, .region-tags span, .sector-chip {
+  background: #eff9f7;
+  border-color: #b8dcd8;
+  color: #075e64;
+}
+.partner-mark__word, .partner-card__tagline, .region-tags span { color: #075e64 !important; }
+.partner-mark__caption, .profile__identity p { color: var(--muted); }
+.corridor-card img { filter: none; }
+.corridor-card::before { background: none; }
+.feature--dark { background: #eef8f7; color: var(--ink); }
+.about-page .feature--dark .eyebrow { color: var(--gold-dark); }
+.about-page .network-quote { color: var(--ink); }
+
+.btn, .btn--gold, .about-page .btn--navy {
+  background: #0a0d12;
+  border-color: #0a0d12;
+  color: #fff;
+}
+.btn:hover, .btn--gold:hover, .about-page .btn--navy:hover {
+  background: #10434b;
+  border-color: #10434b;
+  color: #fff;
+}
+.btn--outline, .btn--dark-outline, .about-page .btn--dark-outline {
+  background: #fff;
+  border-color: #94a3b8;
+  color: var(--ink);
+}
+.btn--outline:hover, .btn--dark-outline:hover, .about-page .btn--dark-outline:hover {
+  background: #e9f7f5;
+  border-color: #08747a;
+  color: var(--ink);
+}
+.btn--whatsapp, .about-page .btn--whatsapp { background: #075638; border-color: #075638; color: #fff; }
+.btn--whatsapp:hover, .about-page .btn--whatsapp:hover { background: #06442e; color: #fff; }
+.corridor-marquee { background: #e9f7f5; border-color: #c6e5e1; }
+.corridor-marquee a, .corridor-marquee a span { color: #075e64; }
+.corridor-marquee a:hover, .corridor-marquee a:focus-visible { background: #d3efeb; color: var(--ink); }
+
+.demo-nav { background: #f7f9fa; border-color: var(--line); }
+.demo-step, .demo-step.is-done { background: transparent; color: var(--muted); border-color: var(--line); }
+.demo-step:hover { background: #e9f7f5; color: var(--ink); }
+.demo-step.is-active { background: #10434b; border-color: #10434b; color: #fff; }
+.demo-card, .demo-card--chaos, .demo-card--corridor { background: #fff; border-color: var(--line); }
+.demo-card__title, .demo-node, .demo-savings, .demo-savings strong { color: var(--ink); }
+.demo-node { background: #f7f9fa; border-color: var(--line); }
+.demo-node.is-highlight { background: #e9f7f5; border-color: #b8dcd8; }
+.demo-card--chaos .demo-card__label, .demo-card--chaos .demo-result { color: #8b3232; }
+.demo-card--corridor .demo-card__label, .demo-card--corridor .demo-result { color: #075e64; }
+.demo-card--corridor .demo-result { background: #e9f7f5; border-color: #b8dcd8; }
+.demo-savings { border-color: var(--line); }
+.demo-progress span { background: #dbe5e8; }
+.demo-message { background: #eff9f7; border-color: #b8dcd8; }
+.demo-message p { color: var(--ink); }
+
+footer { background: #0a0d12; border-color: #0a0d12; color: #e2e8f0; }
+footer p, footer .footer__legal { color: #cbd5e1; }
+footer a, footer a:hover { color: #f3d57e; }
+.action-dock { background: rgb(255 255 255 / 97%); border-color: var(--line); }
+.action-dock__toggle { background: #0a0d12; border-color: #0a0d12; color: #fff; }
+.action-dock__toggle:hover { background: #10434b; }
+.assistant__panel { background: #fff; color: var(--ink); border-color: var(--line); }
+.assistant__header h2, .assistant__close { color: var(--ink); }
+.assistant__intro, .assistant__notice, .assistant__count { color: var(--muted); }
+.assistant__answer, .assistant__form textarea { background: #f7f9fa; border-color: #cbd5e1; color: var(--ink); }
+.assistant__form textarea::placeholder { color: #526170; }
+.assistant__header, .assistant__notice { border-color: var(--line); }
+.assistant__contact a { color: #075e64; }
+.assistant__toggle, .assistant__actions button { background: #10434b; color: #fff; }
+.assistant__toggle:hover, .assistant__actions button:hover { background: #075e64; color: #fff; }
+
+main > section::before { opacity: .2; }
+.portrait .portrait-image--jorge, .team-portrait .portrait-image--jorge,
+.profile__photo .portrait-image--jorge { object-position: center 70%; filter: grayscale(100%); }
+
+@media (max-width: 1100px) {
+  .navlinks { background: #fff; border-color: var(--line); }
+  .navlinks a { border-color: var(--line); }
+  .navlinks a[aria-current="page"] { box-shadow: inset 3px 0 #08747a; }
+}
