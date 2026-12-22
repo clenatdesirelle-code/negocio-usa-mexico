@@ -129,6 +129,7 @@ class LocalizationTests(unittest.TestCase):
             page = (BUILD / route).read_text()
             with self.subTest(page=route):
                 self.assertIn('class="corridor-marquee"', page)
+                self.assertEqual(page.count('class="corridor-marquee__group"'), 1)
                 self.assertEqual([label in page for label in labels[language]], [True] * 4)
                 for slug in slugs:
                     self.assertIn(f'href="/{language}/{slug}"', page)

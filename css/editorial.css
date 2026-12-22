@@ -244,3 +244,28 @@ main > section::before { opacity: .2; }
   .navlinks a { border-color: var(--line); }
   .navlinks a[aria-current="page"] { box-shadow: inset 3px 0 #08747a; }
 }
+
+/* Keep content and decorative elements stationary. */
+html { scroll-behavior: auto; }
+.corridor-marquee { -webkit-mask-image: none; mask-image: none; }
+.corridor-marquee__track { width: 100%; animation: none; }
+.corridor-marquee__group { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; padding: 6px; }
+.portal-hero__image, .portal-hero:hover .portal-hero__image {
+  animation: none;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+main > section::before, .pricing-panel, .profile-copy__body, .cap-card[open] p,
+.action-dock__actions, .demo-node, .demo-connector, .demo-card--corridor .demo-connector {
+  animation: none;
+}
+.demo-node { opacity: 1; transform: none; }
+.demo-connector, .demo-card--corridor .demo-connector { opacity: 1; }
+.btn:hover, .hero .actions .btn--gold:hover, .hero .actions .btn--outline:hover,
+.wa-float:hover, .path-link:hover, .corridor-card:hover, .service-card:hover,
+.pricing-card:hover, .pricing-entry:hover { transform: none; }
+.action-dock__toggle:hover span, .action-dock__toggle[aria-expanded="true"] span { transform: none; }
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  details::details-content { transition: none; }
+}

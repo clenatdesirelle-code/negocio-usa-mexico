@@ -64,12 +64,11 @@ Email: business@caafral.com
 ## Portal images
 
 Replace the four files in `public/images/`, or update the portal-specific
-`.portal-hero__image` paths in `css/portals.css`. Hero motion respects the
-visitor's reduced-motion preference. No partner logo is represented.
+`.portal-hero__image` paths in `css/portals.css`. No partner logo is represented.
 
 Jorge's portrait is shared at `public/images/jorge-portrait.jpg`, a grayscale
 crop of `Jorge corporate.jpeg`. Its circular display is controlled in the site stylesheets.
-The decorative section diamonds animate only when reduced motion is not requested.
+The decorative section diamonds are stationary.
 
 ## Interactive demo
 

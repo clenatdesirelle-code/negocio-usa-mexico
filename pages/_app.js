@@ -1,5 +1,4 @@
 import Script from 'next/script';
-import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -15,23 +14,6 @@ export default function App({ Component, pageProps }) {
   const router = useRouter();
   const { pathname } = router;
   const english = pathname === '/en' || pathname.startsWith('/en/');
-  useEffect(() => {
-    let timeout;
-    const animateRoute = () => {
-      document.documentElement.classList.remove('route-arrival');
-      window.requestAnimationFrame(() => {
-        document.documentElement.classList.add('route-arrival');
-        timeout = window.setTimeout(() => {
-          document.documentElement.classList.remove('route-arrival');
-        }, 320);
-      });
-    };
-    router.events.on('routeChangeComplete', animateRoute);
-    return () => {
-      router.events.off('routeChangeComplete', animateRoute);
-      window.clearTimeout(timeout);
-    };
-  }, [router.events]);
   return (
     <>
       <Header english={english} pathname={pathname} />
