@@ -87,24 +87,40 @@
 
   const heroImages = document.querySelectorAll('.portal-hero__image');
   if (heroImages.length) {
-    let ticking = false;
+    let frame = 0;
+    const activeImages = new Set();
     const updateHeroDrift = () => {
-      heroImages.forEach((image) => {
+      frame = 0;
+      activeImages.forEach((image) => {
         const bounds = image.parentElement.getBoundingClientRect();
         if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
         const progress = (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height);
         const offset = Math.max(-18, Math.min(18, (progress - 0.5) * 36));
         image.style.setProperty('--hero-drift', `${offset.toFixed(2)}px`);
       });
-      ticking = false;
     };
     const requestHeroUpdate = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(updateHeroDrift);
+      if (!activeImages.size || frame) return;
+      frame = window.requestAnimationFrame(updateHeroDrift);
     };
     window.addEventListener('scroll', requestHeroUpdate, { passive: true });
     window.addEventListener('resize', requestHeroUpdate, { passive: true });
-    requestHeroUpdate();
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) activeImages.add(entry.target);
+          else activeImages.delete(entry.target);
+        });
+        if (!activeImages.size && frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        requestHeroUpdate();
+      }, { rootMargin: '100px 0px' });
+      heroImages.forEach((image) => heroObserver.observe(image));
+    } else {
+      heroImages.forEach((image) => activeImages.add(image));
+      requestHeroUpdate();
+    }
   }
 })();

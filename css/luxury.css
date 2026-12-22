@@ -441,7 +441,6 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
 .motion-ready .motion-reveal.is-pending {
   opacity: 0;
   transform: translate3d(0, 20px, 0);
-  will-change: transform, opacity;
 }
 .motion-reveal.is-visible { will-change: auto; }
 
