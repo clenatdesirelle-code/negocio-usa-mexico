@@ -23,7 +23,6 @@
 }
 
 html { scroll-padding-top: calc(var(--header-height) + 18px); }
-@view-transition { navigation: auto; }
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root),
   ::view-transition-new(root) { animation-duration: .24s; animation-timing-function: ease; }
@@ -168,11 +167,6 @@ h2, h3 { color: var(--navy); }
   box-shadow: 0 14px 34px rgb(189 165 119 / 30%);
 }
 .hero .actions .btn--outline:hover { transform: translateY(-2px); }
-html.route-arrival main { animation: corridor-route-arrive .28s ease both; }
-@keyframes corridor-route-arrive {
-  from { opacity: .84; transform: translate3d(0, 5px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
-}
 .portal-hero {
   min-height: 480px;
   background: #0f1d33;
@@ -844,7 +838,6 @@ summary:focus-visible, .pricing-tab:focus-visible, .demo-step:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.route-arrival main { animation: none; }
   ::view-transition-old(root),
   ::view-transition-new(root) { animation-duration: .01ms !important; }
   .corridor-marquee__track { width: 100%; animation: none; }
@@ -863,4 +856,29 @@ summary:focus-visible, .pricing-tab:focus-visible, .demo-step:focus-visible {
   .pricing-panel, .profile-copy__body, .cap-card[open] p { animation: none; }
   .pricing-card, .pricing-entry, .pricing-tab, .profile-reveal summary::after, .cap-card summary::after { transition: none; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+html { scroll-behavior: auto; }
+.corridor-marquee { -webkit-mask-image: none; mask-image: none; }
+.corridor-marquee__track { width: 100%; animation: none; }
+.corridor-marquee__group { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; padding: 6px; }
+.corridor-marquee__group[aria-hidden="true"] { display: none; }
+.portal-hero__image, .portal-hero:hover .portal-hero__image {
+  animation: none;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+main > section::before, .pricing-panel, .profile-copy__body, .cap-card[open] p,
+.action-dock__actions, .demo-node, .demo-connector, .demo-card--corridor .demo-connector {
+  animation: none;
+}
+.demo-node { opacity: 1; transform: none; }
+.demo-connector, .demo-card--corridor .demo-connector { opacity: 1; }
+.btn:hover, .hero .actions .btn--gold:hover, .hero .actions .btn--outline:hover,
+.wa-float:hover, .path-link:hover, .corridor-card:hover, .service-card:hover,
+.pricing-card:hover, .pricing-entry:hover { transform: none; }
+.action-dock__toggle:hover span, .action-dock__toggle[aria-expanded="true"] span { transform: none; }
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  details::details-content { transition: none; }
 }
