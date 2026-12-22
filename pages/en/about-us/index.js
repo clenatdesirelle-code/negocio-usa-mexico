@@ -19,7 +19,7 @@ export default function Page() {
     <section className="about-section">
       <div className="wrap">
         <article className="jorge-card">
-          <div className="portrait"><img className="portrait-image" src="/images/jorge-bw.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="864" height="1152" /></div>
+          <div className="portrait"><img className="portrait-image portrait-image--jorge" src="/images/jorge-portrait.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="800" height="800" /></div>
           <details className="profile-reveal">
             <summary><p className="descriptor">JORGE — MEXICO BUSINESS OPERATIONS &amp; COMMERCIAL NETWORK</p><h2>Jorge</h2><span className="profile-hint">View full profile</span></summary>
             <div className="profile-copy__body">
