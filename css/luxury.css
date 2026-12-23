@@ -197,7 +197,7 @@ html.route-arrival main { animation: corridor-route-arrive .28s ease both; }
 
 section { scroll-margin-top: var(--header-height); }
 .home-services, .home-team,
-main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero) {
+main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero):not(.complement):not(.final-about) {
   background: linear-gradient(180deg, #06272c, #031c20);
 }
 .home-corridors, .home-contact, .portal-contact, .portal-profile-section, .market-experience {
@@ -285,7 +285,7 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
 .pricing-card:hover::before, .cap-card:hover::before { opacity: 1; }
 
 body, .about-page { background-color: #06272c; color: #f4f6fa; }
-main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero),
+main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero):not(.complement):not(.final-about),
 .about-page .about-section, .about-page .complement, .about-page .final-about,
 .about-page .about-hero, .home-services, .home-team {
   background: linear-gradient(180deg, #06272c, #031c20);
@@ -757,6 +757,26 @@ footer { border-top: 1px solid rgb(225 235 255 / 15%); background: #06272c; }
   .brand__name { max-width: 98px; font-size: 8px; }
   .header-primary__inner { gap: 7px; }
   .navtools { gap: 4px; }
+}
+
+main > section.home-corridors {
+  background: linear-gradient(rgb(3 28 32 / 45%), rgb(3 28 32 / 45%)), url('/images/international-pathways-background.webp') center / cover no-repeat;
+}
+
+.portal--mexico-usa main > :is(.portal-contact, .market-experience) {
+  background: linear-gradient(rgb(3 28 32 / 50%), rgb(3 28 32 / 50%)), url('/images/us-market-background.webp') center / cover no-repeat;
+}
+
+.portal--usa-mexico main > :is(.portal-contact, .market-experience) {
+  background: linear-gradient(rgb(3 28 32 / 50%), rgb(3 28 32 / 50%)), url('/images/mexico-market-background.webp') center / cover no-repeat;
+}
+
+.portal--uk main > :is(.portal-contact, .market-experience) {
+  background: linear-gradient(rgb(3 28 32 / 50%), rgb(3 28 32 / 50%)), url('/images/uk-venture-background.webp') center / cover no-repeat;
+}
+
+.about-page main > :is(.complement, .final-about) {
+  background: linear-gradient(rgb(3 28 32 / 50%), rgb(3 28 32 / 50%)), url('/images/team-section-background.webp') center / cover no-repeat;
 }
 
 /* Text and controls share dark surfaces throughout the site. */
