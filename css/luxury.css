@@ -197,7 +197,7 @@ html.route-arrival main { animation: corridor-route-arrive .28s ease both; }
 
 section { scroll-margin-top: var(--header-height); }
 .home-services, .home-team,
-main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero):not(.complement):not(.final-about) {
+main > section:not(.hero):not(.home-services):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero):not(.complement):not(.final-about) {
   background: linear-gradient(180deg, #06272c, #031c20);
 }
 .home-corridors, .home-contact, .portal-contact, .portal-profile-section, .market-experience {
@@ -285,7 +285,7 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
 .pricing-card:hover::before, .cap-card:hover::before { opacity: 1; }
 
 body, .about-page { background-color: #06272c; color: #f4f6fa; }
-main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero):not(.complement):not(.final-about),
+main > section:not(.hero):not(.home-services):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero):not(.complement):not(.final-about),
 .about-page .about-section, .about-page .complement, .about-page .final-about,
 .about-page .about-hero, .home-services, .home-team {
   background: linear-gradient(180deg, #06272c, #031c20);
@@ -761,6 +761,18 @@ footer { border-top: 1px solid rgb(225 235 255 / 15%); background: #06272c; }
 
 main > section.home-corridors {
   background: linear-gradient(rgb(3 28 32 / 45%), rgb(3 28 32 / 45%)), url('/images/international-pathways-background.webp') center / cover no-repeat;
+}
+
+main > section.home-services {
+  background: linear-gradient(90deg, rgb(3 28 32 / 94%), rgb(3 28 32 / 65%)), url('/images/architectural-gateway-background.webp') right center / cover no-repeat, #06272c;
+}
+
+main > section.demo-teaser {
+  background: linear-gradient(90deg, rgb(3 28 32 / 94%), rgb(3 28 32 / 65%)), url('/images/global-corridors-background.webp') right center / cover no-repeat, #06272c;
+}
+
+main > section.home-contact {
+  background: linear-gradient(90deg, rgb(3 28 32 / 94%), rgb(3 28 32 / 65%)), url('/images/network-connections-background.webp') right center / cover no-repeat, #06272c;
 }
 
 .portal--mexico-usa main > :is(.portal-contact, .market-experience) {
