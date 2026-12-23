@@ -147,9 +147,9 @@ h2, h3 { color: var(--navy); }
 
 .hero {
   background:
-    radial-gradient(ellipse at 77% 18%, rgb(35 158 166 / 24%), transparent 34%),
-    radial-gradient(ellipse at 100% 100%, rgb(16 113 128 / 25%), transparent 45%),
-    linear-gradient(116deg, #06272c 8%, #0a343a 65%, #12505b 100%);
+    linear-gradient(100deg, rgb(3 28 32 / 96%) 0%, rgb(3 28 32 / 87%) 48%, rgb(3 28 32 / 45%) 100%),
+    url("/images/international-business-hero.webp") center / cover no-repeat,
+    #06272c;
 }
 .hero::after {
   inset: 0;
