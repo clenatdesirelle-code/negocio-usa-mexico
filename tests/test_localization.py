@@ -30,6 +30,7 @@ class PageParser(HTMLParser):
         self.images = []
         self.body = {}
         self.searches = 0
+        self.language_buttons = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -40,6 +41,8 @@ class PageParser(HTMLParser):
             self.body = attrs
         if tag == "form" and attrs.get("role") == "search":
             self.searches += 1
+        if tag == "button" and "data-language" in attrs:
+            self.language_buttons.append(attrs)
         if tag == "meta" and attrs.get("name") == "google":
             self.google.append(attrs.get("content"))
         if tag == "img" and "portrait-image" in classes:
@@ -67,6 +70,21 @@ class PageParser(HTMLParser):
 
 
 class LocalizationTests(unittest.TestCase):
+    def test_flag_language_switcher_is_labeled_and_marks_current_language(self):
+        for route, language in (("index.html", "es"), ("en.html", "en")):
+            with self.subTest(page=route):
+                content = (BUILD / route).read_text()
+                page = PageParser()
+                page.feed(content)
+                self.assertIn("🇲🇽", content)
+                self.assertIn("🇺🇸", content)
+                self.assertEqual(
+                    [(button["data-language"], button["aria-label"], button["aria-pressed"])
+                     for button in page.language_buttons],
+                    [("es", "Español", str(language == "es").lower()),
+                     ("en", "English", str(language == "en").lower())],
+                )
+
     def test_native_pages_protect_one_header_and_interface(self):
         for route, language, _ in ROUTES:
             path = BUILD / route

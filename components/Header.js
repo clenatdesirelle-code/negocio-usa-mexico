@@ -42,8 +42,8 @@ export default function Header({ english, pathname }) {
         </form>
         <div className="navtools">
           <div className="language notranslate" translate="no" role="group" aria-label={english ? 'Choose language' : 'Elegir idioma'}>
-            <button type="button" data-language="es" aria-pressed={!english}>ES</button>
-            <button type="button" data-language="en" aria-pressed={english}>EN</button>
+            <button type="button" data-language="es" aria-label="Español" aria-pressed={!english}><span aria-hidden="true">🇲🇽</span></button>
+            <button type="button" data-language="en" aria-label="English" aria-pressed={english}><span aria-hidden="true">🇺🇸</span></button>
           </div>
           <a className="header-contact" href={`${home}#contact`}>{english ? 'Contact' : 'Contacto'}</a>
           <a className="header-whatsapp" href="https://wa.me/525531384528" target="_blank" rel="noopener" aria-label={english ? 'Contact Jorge on WhatsApp' : 'Contacta a Jorge por WhatsApp'}>
