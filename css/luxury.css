@@ -546,6 +546,18 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
     radial-gradient(ellipse at 80% 0, rgb(229 193 88 / 12%), transparent 35%),
     #0a343a;
 }
+.demo-page::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: clamp(440px, 55vw, 600px);
+  background:
+    linear-gradient(0deg, #0a343a, transparent 35%),
+    linear-gradient(100deg, rgb(3 28 32 / 96%) 0%, rgb(3 28 32 / 88%) 48%, rgb(3 28 32 / 50%) 100%),
+    url("/images/coordinated-demo-background.webp") center / cover no-repeat;
+  content: "";
+  pointer-events: none;
+}
 .demo-shell { border-radius: 8px; background: #10434b; }
 .demo-nav { background: #06272c; }
 .demo-step.is-active {
