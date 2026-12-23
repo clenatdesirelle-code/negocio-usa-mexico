@@ -69,7 +69,7 @@ stationary. No partner logo is represented.
 
 Jorge's portrait is shared at `public/images/jorge-corporate.jpg`; its color
 and circular crop are controlled in `css/luxury.css`.
-The decorative section diamonds animate only when reduced motion is not requested.
+The corridor navigation and decorative section diamonds remain stationary.
 The homepage services, demo teaser, and contact sections use the architectural
 gateway, global corridors, and network connections backgrounds respectively.
 Their optimized images are in `public/images/`; overlays and positioning are

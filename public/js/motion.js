@@ -21,44 +21,6 @@
 
   if (reducedMotion) return;
 
-  const revealTargets = document.querySelectorAll([
-    '.home-hero > *',
-    '.portal-hero .wrap > *',
-    '.about-hero .wrap > *',
-    '.pricing-hero .wrap > *',
-    '.demo-page .section-head > *',
-    '.service-card',
-    '.corridor-card',
-    '.home-team .section-head',
-    '.team-preview article',
-    '.jorge-card',
-    '.daisy-card',
-    '.profile',
-    '.pricing-card',
-    '.cap-card',
-    '.partner-card',
-    '.compare details'
-  ].join(','));
-
-  if ('IntersectionObserver' in window && revealTargets.length) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        entry.target.classList.remove('is-pending');
-        currentObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -36px 0px' });
-
-    document.documentElement.classList.add('motion-ready');
-    revealTargets.forEach((element) => {
-      const siblingIndex = Array.from(element.parentElement.children).indexOf(element);
-      element.style.setProperty('--reveal-delay', `${Math.min(siblingIndex, 5) * 65}ms`);
-      element.classList.add('motion-reveal', 'is-pending');
-      observer.observe(element);
-    });
-  }
-
   const cards = document.querySelectorAll('.service-card, .pricing-card, .cap-card');
   if (window.matchMedia('(pointer: fine)').matches) {
     cards.forEach((card) => {

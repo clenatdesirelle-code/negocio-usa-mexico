@@ -62,3 +62,17 @@ test('portal hero images do not register scroll or resize animation work', () =>
   assert.equal(listeners.scroll, undefined);
   assert.equal(listeners.resize, undefined);
 });
+
+test('content is not hidden or repositioned by scroll reveal setup', () => {
+  let observed = false;
+  const document = {
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+  };
+  const window = {
+    matchMedia() { return { matches: false }; },
+    IntersectionObserver: class { constructor() { observed = true; } },
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/js/motion.js'), 'utf8'), { window, document });
+  assert.equal(observed, false);
+});

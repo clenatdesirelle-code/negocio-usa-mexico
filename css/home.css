@@ -36,6 +36,7 @@
 .home-contact .wrap > p:not(.eyebrow) { max-width: 850px; }
 .home-contact .actions { margin-top: 18px; }
 .demo-shell { min-height: 0; }
+.demo-shell:has(.demo-panel:empty) { min-height: 900px; }
 .demo-panel { padding: 24px 28px; }
 .demo-nav { padding: 18px 14px; }
 .demo-panel__desc { margin-bottom: 16px; }
@@ -49,11 +50,13 @@
 .demo-savings { margin-top: 9px; padding-top: 8px; }
 .demo-result { margin-top: 9px; padding: 9px 12px; }
 @media (max-width: 980px) {
+  .demo-shell:has(.demo-panel:empty) { min-height: 1450px; }
   .corridor-grid { grid-template-columns: repeat(2, 1fr); }
   .demo-nav { padding: 12px; }
   .demo-panel { padding: 20px; }
 }
 @media (max-width: 580px) {
+  .demo-shell:has(.demo-panel:empty) { min-height: 2000px; }
   .corridor-grid, .team-preview { grid-template-columns: 1fr; }
   .corridor-card { display: grid; grid-template-columns: 110px 1fr; }
   .corridor-card img { height: 100%; min-height: 100%; }
