@@ -956,3 +956,42 @@ main > .portal-hero::before { z-index: 1; }
 .hero__copy, .portal-hero .lead, .section-head p:not(.eyebrow),
 footer, footer p, .footer__legal { color: #f5f2eb; }
 footer { border-top-color: rgb(229 193 88 / 35%); }
+
+@media (max-width: 580px) {
+  :root {
+    --hero-heading: clamp(29px, 8vw, 33px);
+    --section-heading: clamp(24px, 6.5vw, 28px);
+    --section-space: 36px;
+    --hero-space: 32px;
+    --card-padding: 16px;
+  }
+  body { font-size: 15px; line-height: 1.55; }
+  .hero__copy, .lead { font-size: 16px; }
+  .home-geography { margin-top: 18px; }
+  .hero .actions .btn { min-height: 44px; }
+  .portal-hero { min-height: 0; }
+  .portal-hero .wrap { padding-block: 36px 40px; }
+  .pricing-hero { padding-block: 36px; }
+  .pricing-catalog { padding-block: 30px; }
+  .section-head { margin-bottom: 24px; }
+  .demo-page { padding-top: 36px; }
+  .demo-nav .demo-step {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .pricing-card { min-height: 0; padding: 18px; }
+  .ecosystems, .partner-card, .profile__identity, .profile__bio { padding: 20px; }
+  .ecosystems, .feature, .daisy-card, .capabilities { margin-top: 32px; }
+  .about-actions { margin-top: 20px; }
+  .about-page .jorge-card .portrait { width: min(60%, 220px); }
+}
+
+@media (max-width: 360px) {
+  .brand { min-width: 0; }
+  .brand__mark { width: 30px; height: 30px; flex-shrink: 0; }
+  .brand > span:last-child { min-width: 0; }
+  .brand__name { white-space: normal; line-height: 1.2; }
+}
