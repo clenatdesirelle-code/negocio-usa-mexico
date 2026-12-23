@@ -197,7 +197,7 @@ html.route-arrival main { animation: corridor-route-arrive .28s ease both; }
 
 section { scroll-margin-top: var(--header-height); }
 .home-services, .home-team,
-main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero) {
+main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero) {
   background: linear-gradient(180deg, #06272c, #031c20);
 }
 .home-corridors, .home-contact, .portal-contact, .portal-profile-section, .market-experience {
@@ -285,7 +285,7 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
 .pricing-card:hover::before, .cap-card:hover::before { opacity: 1; }
 
 body, .about-page { background-color: #06272c; color: #f4f6fa; }
-main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero),
+main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero):not(.about-hero),
 .about-page .about-section, .about-page .complement, .about-page .final-about,
 .about-page .about-hero, .home-services, .home-team {
   background: linear-gradient(180deg, #06272c, #031c20);
@@ -509,7 +509,12 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
 
 .about-page { --navy: var(--teal-surface); --gold: #e5c158; background: var(--paper); }
 .about-page .eyebrow { color: var(--gold-dark); }
-.about-hero { background: linear-gradient(130deg, #0a343a, #06272c); }
+.about-page .about-hero, main > .about-hero {
+  background:
+    linear-gradient(100deg, rgb(3 28 32 / 96%) 0%, rgb(3 28 32 / 88%) 48%, rgb(3 28 32 / 50%) 100%),
+    url("/images/about-business-background.webp") center / cover no-repeat,
+    #06272c;
+}
 .about-hero h1 { color: var(--navy); }
 .jorge-card, .daisy-card, .cap-card, .compare article {
   border-color: var(--line);
