@@ -197,7 +197,7 @@ html.route-arrival main { animation: corridor-route-arrive .28s ease both; }
 
 section { scroll-margin-top: var(--header-height); }
 .home-services, .home-team,
-main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience) {
+main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero) {
   background: linear-gradient(180deg, #06272c, #031c20);
 }
 .home-corridors, .home-contact, .portal-contact, .portal-profile-section, .market-experience {
@@ -285,7 +285,7 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
 .pricing-card:hover::before, .cap-card:hover::before { opacity: 1; }
 
 body, .about-page { background-color: #06272c; color: #f4f6fa; }
-main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience),
+main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience):not(.pricing-hero),
 .about-page .about-section, .about-page .complement, .about-page .final-about,
 .about-page .about-hero, .home-services, .home-team {
   background: linear-gradient(180deg, #06272c, #031c20);
@@ -332,7 +332,13 @@ main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-cont
 .pricing-entry__index, .pricing-card__index { color: var(--gold-light); font-variant-numeric: tabular-nums; font-size: 11px; letter-spacing: .12em; }
 .pricing-entry__label { font: 24px var(--serif); color: #f1eee8; }
 .pricing-entry__arrow { color: var(--gold-light); font-size: 22px; }
-.pricing-hero { padding-block: clamp(56px, 8vw, 104px); background: radial-gradient(ellipse at 80% 0, rgb(35 158 166 / 18%), transparent 40%), linear-gradient(115deg, #06272c, #12505b); }
+.pricing-hero {
+  padding-block: clamp(56px, 8vw, 104px);
+  background:
+    linear-gradient(100deg, rgb(3 28 32 / 94%) 0%, rgb(3 28 32 / 78%) 48%, rgb(3 28 32 / 35%) 100%),
+    url("/images/pricing-business-background.webp") center / cover no-repeat,
+    #06272c;
+}
 .pricing-hero h1 { margin-block: 16px; }
 .pricing-hero p:last-child { color: #b6bbc3; }
 .pricing-catalog { padding-block: clamp(32px, 6vw, 76px); background: #0a343a; }
