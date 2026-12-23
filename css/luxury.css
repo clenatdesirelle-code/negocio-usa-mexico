@@ -197,7 +197,7 @@ html.route-arrival main { animation: corridor-route-arrive .28s ease both; }
 section { scroll-margin-top: var(--header-height); }
 .home-services, .home-team,
 main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience) {
-  background: linear-gradient(180deg, #0a343a, #06272c);
+  background: linear-gradient(180deg, #06272c, #031c20);
 }
 .home-corridors, .home-contact, .portal-contact, .portal-profile-section, .market-experience {
   background: #0a343a;
@@ -287,7 +287,7 @@ body, .about-page { background-color: #06272c; color: #f4f6fa; }
 main > section:not(.hero):not(.home-corridors):not(.demo-section):not(.home-contact):not(.portal-hero):not(.portal-contact):not(.pathway--dark):not(.market-experience),
 .about-page .about-section, .about-page .complement, .about-page .final-about,
 .about-page .about-hero, .home-services, .home-team {
-  background: linear-gradient(180deg, #0a343a, #06272c);
+  background: linear-gradient(180deg, #06272c, #031c20);
 }
 .about-page .about-hero { background: radial-gradient(ellipse at 80% 10%, rgb(35 158 166 / 16%), transparent 42%), #0a343a; }
 .home-corridors, .home-contact, .portal-contact, .portal-profile-section, .market-experience,
@@ -930,3 +930,9 @@ main > .portal-hero::before { z-index: 1; }
 .site-search__result:hover strong, .site-search__result:focus-visible strong { color: #fff; }
 .btn:hover { background: #1b626b; color: #fff; }
 .btn--gold:hover { background: #f3d57e; color: #171715; }
+
+/* Deep teal provides a stronger contrast without changing the brand palette. */
+.site-header, .header-secondary, footer { background: #031c20; }
+.hero__copy, .portal-hero .lead, .section-head p:not(.eyebrow),
+footer, footer p, .footer__legal { color: #f5f2eb; }
+footer { border-top-color: rgb(229 193 88 / 35%); }
