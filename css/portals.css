@@ -14,7 +14,8 @@
   inset: 0;
   background-size: cover;
   background-position: center;
-  background-color: var(--navy);
+  background-color: #000;
+  background-blend-mode: luminosity;
 }
 .portal-hero__image::after {
   content: "";

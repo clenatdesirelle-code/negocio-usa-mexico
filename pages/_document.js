@@ -7,6 +7,7 @@ export default function Document({ language, bodyClass }) {
         <meta name="google" content="notranslate" />
         <meta name="theme-color" content="#10243a" />
         <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2310243a'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-size='28' fill='%23c5a36a'%3EC%3C/text%3E%3C/svg%3E" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&display=swap" />
         {bodyClass === 'about-page' && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" />}
       </Head>
       <body className={bodyClass}><Main /><NextScript /></body>

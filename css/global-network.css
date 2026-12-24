@@ -220,8 +220,7 @@ main > #global-network::before { display: none; }
 }
 .about-page .complement-head h2 {
   color: #fff;
-  font-family: "Brush Script MT", "Segoe Script", "URW Chancery L", cursive;
-  font-style: italic;
+  font-family: "Caveat", "Brush Script MT", "Segoe Script", cursive;
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: 0;
