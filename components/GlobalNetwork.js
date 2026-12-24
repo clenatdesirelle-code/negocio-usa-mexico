@@ -20,14 +20,6 @@ const content = {
       'Our network brings together expertise in international trade, business development, import/export, distribution, technology and market access.',
       'We work with different profiles and organizations depending on the needs of each project, connecting international opportunities with local knowledge and execution capabilities.'
     ],
-    members: 'Network members and collaborators',
-    activities: 'Activities',
-    profiles: [
-      { flag: '🇺🇸', location: 'United States', name: 'CAAFRAL LLC', role: 'Founder & Strategic Coordination', status: 'US-registered company / Core initiative', items: ['International business development', 'Cross-border trade and partnerships', 'Market entry and commercial strategy', 'AI-powered procurement intelligence', 'International project structuring'], link: 'https://www.caafral.com/' },
-      { flag: '🇦🇪', location: 'Dubai, United Arab Emirates', name: 'MOUJ SOLUTIONS', role: 'International Business / Commercial Network', status: 'Network contact / affiliation; no formal partnership is implied', items: ['Business development', 'International commercial connections', 'Market access', 'Strategic opportunities in the Middle East'] },
-      { flag: '🇲🇽', location: 'Mexico', name: 'JORGE', role: 'Local Operations & Business Development Collaborator', status: 'Independent operational collaborator', background: 'Operations and team management; works at Honeywhale. Honeywhale is not a partner, subsidiary or affiliate of The Corridor Builder or CAAFRAL.', items: ['Local business coordination', 'Commercial follow-up', 'Operational team coordination', 'Mexican market development', 'Local partner and supplier connections'] },
-      { flag: '◎', location: 'Mexico, United States, Latin America, Europe, Middle East and other international markets', name: 'INTERNATIONAL TRADE NETWORK', role: 'Professional contacts and potential collaborators', status: 'International network; contacts are not necessarily confirmed partners', items: ['Import and export opportunities', 'Supplier and buyer connections', 'International sourcing', 'Distribution opportunities', 'Commercial introductions', 'Cross-border business development'] }
-    ],
     sectorsTitle: 'Sectors of activity',
     sectors: ['Agriculture & Commodities', 'Food & Beverage', 'Coffee & Cacao', 'Manufacturing & Industry', 'Import & Export', 'Logistics & Supply Chain', 'Distribution & Retail', 'Construction & Infrastructure', 'Technology, AI & Robotics', 'International Business Development'],
     presence: 'Our international presence',
@@ -55,14 +47,6 @@ const content = {
       'The Corridor Builder opera a través de una red internacional de empresas, profesionales independientes, contactos comerciales y colaboradores operativos locales.',
       'Nuestra red reúne experiencia en comercio internacional, desarrollo de negocios, importación y exportación, distribución, tecnología y acceso a mercados.',
       'Trabajamos con distintos perfiles y organizaciones según las necesidades de cada proyecto, conectando oportunidades internacionales con conocimiento local y capacidad de ejecución.'
-    ],
-    members: 'Miembros de la red y colaboradores',
-    activities: 'Actividades',
-    profiles: [
-      { flag: '🇺🇸', location: 'Estados Unidos', name: 'CAAFRAL LLC', role: 'Fundación y coordinación estratégica', status: 'Empresa registrada en EE. UU. / Iniciativa central', items: ['Desarrollo de negocios internacionales', 'Comercio y alianzas transfronterizas', 'Entrada a mercados y estrategia comercial', 'Inteligencia de compras con IA', 'Estructuración de proyectos internacionales'], link: 'https://www.caafral.com/' },
-      { flag: '🇦🇪', location: 'Dubái, Emiratos Árabes Unidos', name: 'MOUJ SOLUTIONS', role: 'Negocios internacionales / Red comercial', status: 'Contacto de la red / afiliación; no implica una alianza formal', items: ['Desarrollo de negocios', 'Conexiones comerciales internacionales', 'Acceso a mercados', 'Oportunidades estratégicas en Medio Oriente'] },
-      { flag: '🇲🇽', location: 'México', name: 'JORGE', role: 'Colaborador de operaciones locales y desarrollo de negocios', status: 'Colaborador operativo independiente', background: 'Experiencia en operaciones y gestión de equipos; trabaja en Honeywhale. Honeywhale no es socio, subsidiaria ni empresa afiliada de The Corridor Builder o CAAFRAL.', items: ['Coordinación de negocios locales', 'Seguimiento comercial', 'Coordinación de equipos operativos', 'Desarrollo del mercado mexicano', 'Conexiones con socios y proveedores locales'] },
-      { flag: '◎', location: 'México, Estados Unidos, Latinoamérica, Europa, Medio Oriente y otros mercados internacionales', name: 'RED DE COMERCIO INTERNACIONAL', role: 'Contactos profesionales y colaboradores potenciales', status: 'Red internacional; los contactos no son necesariamente socios confirmados', items: ['Oportunidades de importación y exportación', 'Conexiones entre proveedores y compradores', 'Abastecimiento internacional', 'Oportunidades de distribución', 'Presentaciones comerciales', 'Desarrollo de negocios transfronterizos'] }
     ],
     sectorsTitle: 'Sectores de actividad',
     sectors: ['Agricultura y materias primas', 'Alimentos y bebidas', 'Café y cacao', 'Manufactura e industria', 'Importación y exportación', 'Logística y cadena de suministro', 'Distribución y retail', 'Construcción e infraestructura', 'Tecnología, IA y robótica', 'Desarrollo de negocios internacionales'],
