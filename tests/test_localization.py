@@ -72,18 +72,15 @@ class PageParser(HTMLParser):
 class LocalizationTests(unittest.TestCase):
     def test_global_network_is_localized_and_explains_relationships(self):
         cases = [
-            ("es/global-network.html", "NUESTRA RED GLOBAL", "Colaborador operativo independiente",
-             "Honeywhale no es socio", "CONTACTO DE LA RED / AFILIACIÓN"),
-            ("en/global-network.html", "OUR GLOBAL NETWORK", "Independent operational collaborator",
-             "Honeywhale is not a partner", "NETWORK CONTACT / AFFILIATION"),
+            ("es/global-network.html", "NUESTRA RED GLOBAL", "CONTACTO DE LA RED / AFILIACIÓN"),
+            ("en/global-network.html", "OUR GLOBAL NETWORK", "NETWORK CONTACT / AFFILIATION"),
         ]
-        for route, title, status, honeywhale, mouj_label in cases:
+        for route, title, mouj_label in cases:
             with self.subTest(page=route):
                 page = (BUILD / route).read_text()
                 self.assertIn('id="global-network"', page)
                 self.assertIn(title, page)
-                self.assertIn(status, page)
-                self.assertIn(honeywhale, page)
+                self.assertNotIn('global-network__profiles', page)
                 self.assertIn("MOUJ SOLUTIONS", page)
                 language = "en" if route.startswith("en/") else "es"
                 middle_east = (BUILD / language / "middle-east.html").read_text()
@@ -92,6 +89,15 @@ class LocalizationTests(unittest.TestCase):
                 self.assertNotIn("socio contractual", middle_east.lower())
         for landing in ("index.html", "en.html"):
             self.assertNotIn('id="global-network"', (BUILD / landing).read_text())
+
+    def test_global_network_has_no_member_grid_and_header_mark_is_removed(self):
+        for route in ("es/global-network.html", "en/global-network.html"):
+            page = (BUILD / route).read_text()
+            self.assertNotIn('global-network__profiles', page)
+        for route in ("index.html", "en.html", "es/nosotros.html", "en/about-us.html"):
+            page = PageParser()
+            page.feed((BUILD / route).read_text())
+            self.assertNotIn('brand__mark', (BUILD / route).read_text())
         self.assertEqual(
             (ROOT / "public/images/our-global-network.jpeg").read_bytes(),
             (ROOT / "Our global network.jpeg").read_bytes(),

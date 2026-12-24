@@ -25,7 +25,6 @@ export default function Header({ english, pathname }) {
     <header className="site-header">
       <div className="header-primary"><div className="wrap header-primary__inner">
         <a className="brand notranslate" translate="no" href={home}>
-          <span className="brand__mark" aria-hidden="true">C</span>
           <span><span className="brand__name">THE CORRIDOR BUILDER</span><small className="brand__sub">BY CAAFRAL LLC</small></span>
         </a>
         <form className="site-search" id="site-search" role="search" aria-label={search}>
