@@ -58,6 +58,7 @@ export default function Header({ english, pathname }) {
           <a href={home} aria-current={pathname === '/' || pathname === '/en' ? 'page' : undefined}>{english ? 'Home' : 'Inicio'}</a>
           {corridors.map(([slug, es, en]) => <a className="nav-corridor" href={`${root}/${slug}`} aria-current={pathname === `${root}/${slug}` ? 'page' : undefined} key={slug}>{english ? en : es}</a>)}
           <a href={about} aria-current={pathname === about ? 'page' : undefined}>{english ? 'About Us' : 'Nosotros'}</a>
+          <a href={`${home}#global-network`}>{english ? 'Global Network' : 'Red global'}</a>
           <a href={english ? '/en/demo' : '/demo'} aria-current={pathname === (english ? '/en/demo' : '/demo') ? 'page' : undefined}>Demo</a>
           <a href={english ? '/en/pricing' : '/es/precios'} aria-current={pathname === (english ? '/en/pricing' : '/es/precios') ? 'page' : undefined}>{english ? 'Pricing' : 'Precios'}</a>
           <a href={`${home}#contact`}>{english ? 'Contact' : 'Contacto'}</a>

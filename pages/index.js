@@ -1,6 +1,7 @@
 import Head from "next/head";
 import CorridorMarquee from "../components/CorridorMarquee";
 import PromotionalVideo from "../components/PromotionalVideo";
+import GlobalNetwork from "../components/GlobalNetwork";
 
 export default function Page() {
   return (
@@ -26,7 +27,7 @@ export default function Page() {
         <article className="corridor-card"><img src="/images/mexico.jpeg" width="1536" height="1024" alt="" loading="lazy" /><div><p className="eyebrow">01 · México → Estados Unidos</p><h3>Expande tu negocio mexicano al mercado estadounidense.</h3><p>Encuentra compradores, distribuidores, proveedores y socios comerciales para desarrollar tu presencia en Estados Unidos.</p><a href="/es/mexico-to-usa">Explorar mercado →</a></div></article>
         <article className="corridor-card"><img src="/images/uk-europe.jpeg" width="2048" height="945" alt="" loading="lazy" /><div><p className="eyebrow">02 · Reino Unido y Europa</p><h3>Conecta con el ecosistema venture del Reino Unido y Europa.</h3><p>Explora fondos, inversionistas, redes profesionales y oportunidades de colaboración.</p><a href="/es/uk-venture">Explorar ecosistema →</a></div></article>
         <article className="corridor-card"><img src="/images/usa-mexico.jpeg" width="1000" height="667" alt="" loading="lazy" /><div><p className="eyebrow">03 · Estados Unidos → México</p><h3>Tu puerta de entrada al mercado mexicano.</h3><p>Identifica fabricantes, proveedores, distribuidores y oportunidades comerciales con apoyo local.</p><a href="/es/usa-to-mexico">Descubrir México →</a></div></article>
-        <article className="corridor-card"><img src="/images/middle-east.jpeg" width="1920" height="1080" alt="" loading="lazy" /><div><p className="eyebrow">04 · Medio Oriente / MENA</p><h3>Explora oportunidades de expansión hacia Medio Oriente.</h3><p>Conoce las capacidades de nuestro socio contractual Mouj Solutions en estrategia de mercado, investigación y crecimiento digital.</p><a href="/es/middle-east">Explorar Medio Oriente →</a></div></article>
+        <article className="corridor-card"><img src="/images/middle-east.jpeg" width="1920" height="1080" alt="" loading="lazy" /><div><p className="eyebrow">04 · Medio Oriente / MENA</p><h3>Explora oportunidades de expansión hacia Medio Oriente.</h3><p>Conoce las capacidades de Mouj Solutions, contacto de nuestra red, en estrategia de mercado, investigación y crecimiento digital.</p><a href="/es/middle-east">Explorar Medio Oriente →</a></div></article>
       </div>
     </div></section>
     <section className="demo-section demo-teaser" id="demo"><div className="wrap">
@@ -38,6 +39,7 @@ export default function Page() {
       <div className="team-preview"><article><span className="team-portrait"><img className="portrait-image portrait-image--jorge" src="/images/jorge-corporate.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="956" height="1276" loading="lazy" /></span><div><h3>Jorge</h3><p>Alrededor de 30 años de experiencia comercial práctica en México, importación, exportación, retail y relaciones profesionales locales.</p></div></article><article><span className="team-portrait"><img className="portrait-image" src="/images/clenat-bw.png" alt="Clénat — Founder, CAAFRAL LLC" width="3344" height="1882" loading="lazy" /></span><div><h3>Clénat Desirelle BK (Daisy)</h3><p>Desarrollo de negocios internacionales, experiencia multicultural, cuatro idiomas y conocimiento de ecosistemas empresariales y de startups.</p></div></article></div>
       <p className="team-summary">Dos perspectivas complementarias para conectar mercados y desarrollar oportunidades.</p><a className="btn btn--dark-outline" href="/es/nosotros">Conoce al equipo</a>
     </div></section>
+    <GlobalNetwork />
     <section className="home-contact" id="contact"><div className="wrap">
       <p className="eyebrow">Contactos relevantes · Investigación enfocada · Coordinación directa</p><h2>¿Qué mercado quieres desarrollar?</h2>
       <p>Cuéntanos qué necesitas: una introducción comercial, búsqueda de socios, investigación de mercado, representación o un proyecto completo de entrada al mercado.</p>

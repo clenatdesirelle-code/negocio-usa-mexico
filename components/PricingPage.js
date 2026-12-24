@@ -88,10 +88,10 @@ export default function PricingPage({ english }) {
               </div>
               {selected === "middle-east" ? (
                 <article className="pricing-card pricing-card--partner">
-                  <p className="eyebrow">{english ? "CONTRACTUAL PARTNER" : "SOCIO CONTRACTUAL"}</p>
+                  <p className="eyebrow">{english ? "NETWORK CONTACT" : "CONTACTO DE LA RED"}</p>
                   <h3>Mouj Solutions</h3>
                   <p>{english ? "Scope, delivery and commercial terms are confirmed with the relevant provider before work begins." : "El alcance, la entrega y los términos comerciales se confirman con el proveedor relevante antes de iniciar el trabajo."}</p>
-                  <a className="btn btn--gold" href={english ? "/en/middle-east" : "/es/middle-east"}>{english ? "View partner services" : "Ver servicios del socio"}</a>
+                  <a className="btn btn--gold" href={english ? "/en/middle-east" : "/es/middle-east"}>{english ? "View contact profile" : "Ver perfil del contacto"}</a>
                 </article>
               ) : (
                 <div className="pricing-grid">

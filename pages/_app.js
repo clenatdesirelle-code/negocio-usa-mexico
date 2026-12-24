@@ -9,6 +9,7 @@ import '../css/about.css';
 import '../css/demo.css';
 import '../css/luxury.css';
 import '../css/updates.css';
+import '../css/global-network.css';
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();

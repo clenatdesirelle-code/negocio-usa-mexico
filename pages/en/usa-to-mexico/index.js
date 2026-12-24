@@ -57,7 +57,7 @@ export default function Page() {
           </div>
           <div className="profile__bio">
             <p>Jorge brings practical experience in international import and export operations involving the United States and China. He has worked on imports and exports of electric scooters and related products, international sourcing and commercial operations. He has professional experience with Honey Whale and relationships across Mexican industry and business networks, including media, television, entertainment and commercial contacts.</p>
-            <p>His experience is presented accurately without implying unverified titles, ownership, years of experience or formal partnerships with major brands.</p>
+            <p>Jorge works at Honeywhale. Honeywhale is not a partner, subsidiary or affiliate of The Corridor Builder or CAAFRAL.</p>
             <a className="btn btn--dark-outline" href="https://honeywhale.com.mx/" target="_blank" rel="noopener" style={{"marginTop": "8px"}}>Discover Honey Whale ↗</a>
             <div className="sector-row">
               <span className="sector-chip">Manufacturing and industry</span>
