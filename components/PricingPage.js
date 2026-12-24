@@ -53,7 +53,7 @@ export default function PricingPage({ english }) {
             <p>{english ? "Select a corridor to explore the services available for your market." : "Selecciona un corredor para explorar los servicios disponibles para tu mercado."}</p>
           </div>
         </section>
-        <section className="pricing-catalog" id="pricing">
+        <section className="pricing-catalog mono-section" id="pricing">
           <div className="wrap">
             <div className="pricing-tabs" role="tablist" aria-label={english ? "Select a corridor" : "Selecciona un corredor"}>
               {corridors.map((item, index) => (

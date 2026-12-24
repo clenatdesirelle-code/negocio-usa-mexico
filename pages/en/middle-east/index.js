@@ -18,9 +18,9 @@ export default function Page() {
       </div>
     </section>
 
-    <section id="partner" className="pathway--dark">
+    <section id="partner" className="pathway--dark mono-section">
       <div className="wrap">
-        <p className="eyebrow" style={{"color": "var(--gold-light)"}}>CONTRACTUAL PARTNER</p>
+        <p className="eyebrow">CONTRACTUAL PARTNER</p>
         <div className="partner-card">
           <img className="partner-card__portrait" src="/images/farzana.jpg" alt="Farzana" width="1400" height="349" />
           <div>
@@ -43,7 +43,7 @@ export default function Page() {
               <span>Saudi Arabia</span>
               <span>Wider MENA</span>
             </div>
-            <p style={{"fontSize": "13px", "color": "#becbd0", "marginBottom": "20px"}}>Mouj Solutions delivers its own specialist services. CAAFRAL / The Corridor Builder supports business development and coordination through the partnership. Scope, delivery and commercial terms are confirmed with the relevant provider before work begins.</p>
+            <p style={{"fontSize": "13px", "marginBottom": "20px"}}>Mouj Solutions delivers its own specialist services. CAAFRAL / The Corridor Builder supports business development and coordination through the partnership. Scope, delivery and commercial terms are confirmed with the relevant provider before work begins.</p>
             </div></details>
             <div className="actions" style={{"marginTop": "0"}}>
               <a className="btn btn--gold" href="https://www.moujsolutions.com/" target="_blank" rel="noopener">Official Mouj Solutions website ↗</a>

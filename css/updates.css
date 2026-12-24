@@ -82,6 +82,81 @@
   font-size: 11px;
 }
 
+/* Monochrome treatment for the selected content sections. */
+main > section.mono-section {
+  background: #000 !important;
+}
+main > section.mono-section::before { display: none; }
+main .mono-section {
+  color: #f5f5f5;
+}
+main .capabilities.mono-section {
+  padding: clamp(24px, 4vw, 48px);
+  background: #000;
+}
+main .mono-section :is(h2, h3, .eyebrow, .price-range, .number, .pricing-card__index, .pricing-card__price, .pricing-entry__index, .pricing-entry__label, .pricing-entry__arrow, .text-link, .partner-card__tagline, .region-tags span, .payment-note span) {
+  color: #fff;
+}
+main .mono-section :is(p, li, .ecosystem-link span, .note, .payment-note strong, .network-quote) {
+  color: #ddd;
+}
+main .mono-section .check-list li::before { border-color: #fff; }
+main .mono-section :is(.ecosystems, .partner-card, .partner-details, .pricing-card, .cap-card, .pricing-entry, .pricing-tab, .payment-note) {
+  border: 1px solid #555;
+  background: #111;
+  box-shadow: none;
+}
+main .mono-section .ecosystems { padding: clamp(24px, 3vw, 36px); }
+main .mono-section .ecosystem-link {
+  border-color: #555;
+  background: #191919;
+}
+main .mono-section .ecosystem-link strong { color: #fff; }
+main .mono-section .region-tags span { border-color: #777; }
+main .mono-section :is(.pricing-card, .cap-card)::before {
+  border-color: #777;
+  background: radial-gradient(240px circle at var(--pointer-x, 50%) var(--pointer-y, 0%), rgb(255 255 255 / 10%), transparent 72%);
+}
+main .mono-section :is(.pricing-card:hover, .pricing-card:focus-within, .cap-card:hover, .cap-card[open], .partner-details:hover, .partner-details[open], .ecosystem-link:hover, .ecosystem-link:focus-visible) {
+  border-color: #fff;
+  background: #222;
+}
+main .mono-section :is(.cap-card summary, .partner-details summary) { color: #fff; }
+main .mono-section :is(.cap-card summary, .partner-details summary)::after { color: #fff; }
+main .mono-section .pricing-entry:hover,
+main .mono-section .pricing-entry:focus-visible {
+  border-color: #fff;
+  background: #fff;
+}
+main .mono-section .pricing-entry:hover span,
+main .mono-section .pricing-entry:focus-visible span { color: #000; }
+main .mono-section .pricing-tab { color: #eee; }
+main .mono-section .pricing-tab span { color: #ddd; }
+main .mono-section .pricing-tab:hover,
+main .mono-section .pricing-tab[aria-selected="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+main .mono-section .pricing-tab:hover span,
+main .mono-section .pricing-tab[aria-selected="true"] span { color: #222; }
+main .mono-section .btn {
+  border: 1px solid #fff;
+  background: #fff;
+  color: #000;
+}
+main .mono-section .btn:hover,
+main .mono-section .btn:focus-visible {
+  background: #000;
+  color: #fff;
+}
+main .mono-section :is(a, button, summary):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+main .mono-section .network-quote { border-color: #fff; }
+main .mono-section .partner-card__portrait { filter: grayscale(100%); }
+
 @media (max-width: 800px) {
   .home-hero { grid-template-columns: 1fr; }
   .home-video { max-width: 640px; }
