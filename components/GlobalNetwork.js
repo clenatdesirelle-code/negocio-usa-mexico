@@ -97,18 +97,6 @@ export default function GlobalNetwork({ english = false }) {
         <div className="global-network__intro">{t.intro.map(text => <p key={text}>{text}</p>)}</div>
       </div></div>
       <div className="wrap global-network__body">
-        <h3>{t.members}</h3>
-        <div className="global-network__profiles">
-          {t.profiles.map(profile => <article className="global-network__profile" key={profile.name}>
-            <p className="global-network__location"><span className="global-network__flag" aria-hidden="true">{profile.flag}</span> {profile.location}</p>
-            <h4>{profile.name}</h4><p className="global-network__role">{profile.role}</p>
-            <p className="global-network__status">{profile.status}</p>
-            {profile.background && <p>{profile.background}</p>}
-            <p className="global-network__label">{t.activities}</p>
-            <ul>{profile.items.map(item => <li key={item}>{item}</li>)}</ul>
-            {profile.link && <a href={profile.link} target="_blank" rel="noopener noreferrer">caafral.com ↗</a>}
-          </article>)}
-        </div>
         <h3>{t.sectorsTitle}</h3>
         <div className="global-network__sectors">{t.sectors.map((sector, i) => <div key={sector}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={sectorIcons[i]} /></svg><strong>{sector}</strong></div>)}</div>
         <h3>{t.presence}</h3>

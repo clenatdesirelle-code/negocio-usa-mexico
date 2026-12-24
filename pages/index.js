@@ -1,7 +1,6 @@
 import Head from "next/head";
 import CorridorMarquee from "../components/CorridorMarquee";
 import PromotionalVideo from "../components/PromotionalVideo";
-import GlobalNetwork from "../components/GlobalNetwork";
 
 export default function Page() {
   return (
@@ -39,7 +38,6 @@ export default function Page() {
       <div className="team-preview"><article><span className="team-portrait"><img className="portrait-image portrait-image--jorge" src="/images/jorge-corporate.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="956" height="1276" loading="lazy" /></span><div><h3>Jorge</h3><p>Alrededor de 30 años de experiencia comercial práctica en México, importación, exportación, retail y relaciones profesionales locales.</p></div></article><article><span className="team-portrait"><img className="portrait-image" src="/images/clenat-bw.png" alt="Clénat — Founder, CAAFRAL LLC" width="3344" height="1882" loading="lazy" /></span><div><h3>Clénat Desirelle BK (Daisy)</h3><p>Desarrollo de negocios internacionales, experiencia multicultural, cuatro idiomas y conocimiento de ecosistemas empresariales y de startups.</p></div></article></div>
       <p className="team-summary">Dos perspectivas complementarias para conectar mercados y desarrollar oportunidades.</p><a className="btn btn--dark-outline" href="/es/nosotros">Conoce al equipo</a>
     </div></section>
-    <GlobalNetwork />
     <section className="home-contact" id="contact"><div className="wrap">
       <p className="eyebrow">Contactos relevantes · Investigación enfocada · Coordinación directa</p><h2>¿Qué mercado quieres desarrollar?</h2>
       <p>Cuéntanos qué necesitas: una introducción comercial, búsqueda de socios, investigación de mercado, representación o un proyecto completo de entrada al mercado.</p>
