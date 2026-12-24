@@ -50,6 +50,7 @@ export default function Page() {
           <p className="eyebrow"><span>COMMERCIAL EXPERIENCE IN MEXICO</span></p>
           <h2>Honey Whale</h2>
           <p>Honey Whale specializes in electric scooters, bicycles and motorcycles in Mexico. Jorge’s professional experience in its environment provides practical exposure to retail, store management, commercialization, customer service, merchandising and electric mobility.</p>
+          <p>Jorge works at Honeywhale. Honeywhale is not a partner, subsidiary or affiliate of The Corridor Builder or CAAFRAL.</p>
           <div className="locations"><span>Honey Whale Insurgentes Sur 1618</span><span>Honey Whale Insurgentes 539 A</span></div>
           <p>The Insurgentes Sur 1618 location is associated with sales and after-sales services, including maintenance, repairs and spare parts.</p>
           <div className="about-actions"><a className="btn btn--gold" href="https://honeywhale.com.mx/" target="_blank" rel="noopener"><span>Discover Honey Whale</span></a></div>

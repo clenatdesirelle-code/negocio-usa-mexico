@@ -50,6 +50,7 @@ export default function Page() {
           <p className="eyebrow"><span>EXPERIENCIA COMERCIAL EN MÉXICO</span></p>
           <h2>Honey Whale</h2>
           <p>Honey Whale es una empresa especializada en scooters, bicicletas y motocicletas eléctricas en México. La experiencia profesional de Jorge en su entorno aporta conocimiento práctico de retail, gestión de tiendas, comercialización, atención al cliente, merchandising y movilidad eléctrica.</p>
+          <p>Jorge trabaja en Honeywhale. Honeywhale no es socio, subsidiaria ni empresa afiliada de The Corridor Builder o CAAFRAL.</p>
           <div className="locations"><span>Honey Whale Insurgentes Sur 1618</span><span>Honey Whale Insurgentes 539 A</span></div>
           <p>La ubicación de Insurgentes Sur 1618 está asociada a la venta y a servicios postventa, incluidos mantenimiento, reparaciones y refacciones.</p>
           <div className="about-actions"><a className="btn btn--gold" href="https://honeywhale.com.mx/" target="_blank" rel="noopener"><span>Conocer Honey Whale</span></a></div>
