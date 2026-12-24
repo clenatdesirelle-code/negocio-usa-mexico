@@ -16,7 +16,7 @@ export default function Page() {
       <p className="home-geography">México · Estados Unidos · Reino Unido · Europa · Medio Oriente</p>
     </div><PromotionalVideo english={false} /></div></section>
     <CorridorMarquee english={false} />
-    <section className="home-services" id="servicios"><div className="wrap">
+    <section className="home-services mono-section" id="servicios"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Servicios profesionales · Precios en USD</p><h2>De una introducción comercial a un proyecto de entrada al mercado.</h2><p>Servicios para empresas que necesitan contactos relevantes, investigación, acceso a mercados y desarrollo comercial internacional.</p><p className="price-range">Servicios desde $250 hasta proyectos de $4,500 o más.</p></div>
       <a className="pricing-entry" href="/es/precios"><span className="pricing-entry__index">01 / 04</span><span className="pricing-entry__label">Explora precios por corredor</span><span className="pricing-entry__arrow">↗</span></a>
     </div></section>

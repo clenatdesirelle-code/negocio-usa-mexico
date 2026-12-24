@@ -16,7 +16,7 @@ export default function Page() {
       <p className="home-geography">Mexico · United States · United Kingdom · Europe · Middle East</p>
     </div><PromotionalVideo english /></div></section>
     <CorridorMarquee english />
-    <section className="home-services" id="servicios"><div className="wrap">
+    <section className="home-services mono-section" id="servicios"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Professional services · Priced in USD</p><h2>From a qualified business introduction to a complete market-entry project.</h2><p>Services for companies that need relevant contacts, research, market access and international business development.</p><p className="price-range">Services starting at $250, with larger projects from $4,500.</p></div>
       <a className="pricing-entry" href="/en/pricing"><span className="pricing-entry__index">01 / 04</span><span className="pricing-entry__label">Explore pricing by corridor</span><span className="pricing-entry__arrow">↗</span></a>
     </div></section>

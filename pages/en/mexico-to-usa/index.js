@@ -18,7 +18,7 @@ export default function Page() {
       </div>
     </section>
 
-    <section id="servicios">
+    <section id="servicios" className="mono-section">
       <div className="wrap">
         <div className="section-head">
           <p className="eyebrow">Services</p>

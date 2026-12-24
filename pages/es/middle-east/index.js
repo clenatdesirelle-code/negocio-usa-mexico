@@ -18,9 +18,9 @@ export default function Page() {
       </div>
     </section>
 
-    <section id="partner" className="pathway--dark">
+    <section id="partner" className="pathway--dark mono-section">
       <div className="wrap">
-        <p className="eyebrow" style={{"color": "var(--gold-light)"}}>SOCIO CONTRACTUAL</p>
+        <p className="eyebrow">SOCIO CONTRACTUAL</p>
         <div className="partner-card">
           <img className="partner-card__portrait" src="/images/farzana.jpg" alt="Farzana" width="1400" height="349" />
           <div>
@@ -43,7 +43,7 @@ export default function Page() {
               <span>Arabia Saudita</span>
               <span>Resto de Medio Oriente y norte de África</span>
             </div>
-            <p style={{"fontSize": "13px", "color": "#becbd0", "marginBottom": "20px"}}>Mouj Solutions entrega sus propios servicios especializados. CAAFRAL / The Corridor Builder apoya el desarrollo de negocios y la coordinación a través de la asociación. El alcance, la entrega y los términos comerciales se confirman con el proveedor relevante antes de iniciar el trabajo.</p>
+            <p style={{"fontSize": "13px", "marginBottom": "20px"}}>Mouj Solutions entrega sus propios servicios especializados. CAAFRAL / The Corridor Builder apoya el desarrollo de negocios y la coordinación a través de la asociación. El alcance, la entrega y los términos comerciales se confirman con el proveedor relevante antes de iniciar el trabajo.</p>
             </div></details>
             <div className="actions" style={{"marginTop": "0"}}>
               <a className="btn btn--gold" href="https://www.moujsolutions.com/" target="_blank" rel="noopener">Sitio oficial Mouj Solutions ↗</a>

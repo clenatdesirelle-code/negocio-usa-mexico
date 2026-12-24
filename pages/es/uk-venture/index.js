@@ -18,7 +18,7 @@ export default function Page() {
       </div>
     </section>
 
-    <section id="servicios">
+    <section id="servicios" className="mono-section">
       <div className="wrap">
         <div className="section-head">
           <p className="eyebrow">Servicios</p>
@@ -40,7 +40,7 @@ export default function Page() {
           <h3>Venture.Community</h3>
           <p className="ecosystems__intro">Un ecosistema de venture europeo y red profesional que conecta fundadores, especialistas e inversionistas. Ayudamos a los clientes a entender oportunidades relevantes y podemos facilitar conexiones apropiadas, sujetas a disponibilidad y consentimiento.</p>
           <a className="btn btn--gold" href="https://venture.community/" target="_blank" rel="noopener">Explorar Venture.Community ↗</a>
-          <p className="note" style={{"color": "#a9bac2", "marginTop": "20px"}}>Apoyamos investigación de ecosistema e introducciones apropiadas. No garantizamos inversión, acceso a inversionistas ni resultados de financiamiento.</p>
+          <p className="note" style={{"marginTop": "20px"}}>Apoyamos investigación de ecosistema e introducciones apropiadas. No garantizamos inversión, acceso a inversionistas ni resultados de financiamiento.</p>
         </div>
       </div>
     </section>

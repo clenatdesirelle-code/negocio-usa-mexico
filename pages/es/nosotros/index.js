@@ -32,7 +32,7 @@ export default function Page() {
             </div>
           </details>
         </article>
-        <div className="capabilities">
+        <div className="capabilities mono-section">
           <p className="eyebrow"><span>EXPERIENCIA QUE SE CONVIERTE EN ACCIÓN</span></p>
           <h2><span>Áreas de experiencia</span></h2>
           <div className="cap-grid">
