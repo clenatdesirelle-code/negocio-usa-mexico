@@ -1,3 +1,117 @@
+/* Hubble's monochrome surfaces and fine-line controls. */
+:root {
+  --hubble-black: #000;
+  --hubble-panel: #0b0b0b;
+  --hubble-raised: #151515;
+  --hubble-white: #f5f5f5;
+  --hubble-muted: #bdbdbd;
+  --hubble-line: #3a3a3a;
+}
+
+.site-header,
+.site-header .header-primary,
+.site-header .header-secondary,
+.site-header .header-secondary > .wrap {
+  background: var(--hubble-black) !important;
+}
+.site-header,
+.site-header .header-primary,
+.site-header .header-secondary {
+  border-color: var(--hubble-line);
+  box-shadow: none;
+}
+.site-header .brand,
+.site-header .brand:hover,
+.site-header .brand__name,
+.site-header .brand__sub,
+.site-header .navlinks a,
+.site-header .header-contact,
+.site-header .menu-toggle {
+  color: var(--hubble-white);
+}
+.site-header .navlinks a:hover,
+.site-header .navlinks a:focus-visible,
+.site-header .navlinks a[aria-current="page"] {
+  color: var(--hubble-white);
+}
+.site-header .navlinks a[aria-current="page"] {
+  box-shadow: inset 0 -2px var(--hubble-white);
+}
+.site-header .site-search,
+.site-header .site-search select,
+.site-header .site-search input,
+.site-header .site-search__results,
+.site-header .navlinks {
+  border-color: var(--hubble-line);
+  background: var(--hubble-panel);
+  color: var(--hubble-white);
+}
+.site-header .site-search__submit {
+  border: 1px solid var(--hubble-line);
+  background: var(--hubble-raised);
+  color: var(--hubble-white);
+}
+.site-header .site-search__submit:hover,
+.site-header .site-search__submit:focus-visible {
+  background: #292929;
+}
+
+.corridor-marquee {
+  border-color: var(--hubble-line);
+  background: var(--hubble-black);
+  color: var(--hubble-white);
+}
+.corridor-marquee a,
+.corridor-marquee a span {
+  color: var(--hubble-white);
+}
+.corridor-marquee a:hover,
+.corridor-marquee a:focus-visible {
+  background: var(--hubble-raised);
+  color: var(--hubble-white);
+}
+
+.home-team,
+.about-page .feature--light,
+.about-page .complement,
+.about-page .final-about {
+  background: var(--hubble-black) !important;
+  color: var(--hubble-white);
+}
+.about-page .feature--light {
+  border: 1px solid var(--hubble-line);
+}
+.home-team .section-head .eyebrow {
+  color: var(--hubble-white);
+}
+.home-team :is(h2, h3, p, a),
+.about-page .feature--light :is(h2, h3, p, a),
+.about-page .complement :is(h2, h3, h4, p, li, summary),
+.about-page .final-about :is(h2, h3, p) {
+  color: var(--hubble-white);
+}
+.home-team .team-preview article,
+.about-page .feature--light,
+.about-page .compare details,
+.about-page .final-about .about-actions {
+  border-color: var(--hubble-line);
+}
+.home-team .team-preview article,
+.about-page .compare details {
+  background: var(--hubble-panel);
+  box-shadow: none;
+}
+.home-team .team-portrait img,
+.about-page .feature--light img {
+  filter: grayscale(1);
+}
+.home-team .team-preview article:hover,
+.about-page .compare details:hover,
+.about-page .compare details[open] {
+  border-color: #888;
+  background: var(--hubble-raised);
+}
+
 .header-whatsapp,
 .btn--whatsapp,
 .about-page .btn--whatsapp,
@@ -59,16 +173,8 @@ main > #global-network::before { display: none; }
 #global-network .global-network__intro p, #global-network .global-network__map-intro { color: #d0d0d0; line-height: 1.7; }
 .global-network__body { padding-top: 90px; padding-bottom: 70px; }
 .global-network__body > h3 { margin: 0 0 28px; font-size: clamp(28px, 3vw, 42px); }
-.global-network__profiles, .global-network__sectors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #555; border: 1px solid #555; margin-bottom: 100px; }
-.global-network__profile { background: #111; padding: 30px; min-width: 0; }
-.global-network__profile h4 { margin: 25px 0 8px; font-size: 22px; }
-.global-network__profile p, .global-network__profile li { font-size: 14px; line-height: 1.6; }
-.global-network__profile ul { padding-left: 18px; margin-bottom: 22px; }
-#global-network .global-network__location, #global-network .global-network__status, #global-network .global-network__label { color: #bdbdbd; }
-.global-network__status { border-left: 2px solid #ddd; padding-left: 12px; }
 .global-network__flag { display: inline-block; font-size: 20px; }
-.global-network__profile a { color: #fff; text-underline-offset: 4px; }
-.global-network__sectors { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.global-network__sectors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: #555; border: 1px solid #555; margin-bottom: 100px; }
 .global-network__sectors > div { background: #111; min-height: 145px; padding: 23px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
 .global-network__sectors svg { width: 30px; height: 30px; }
 .global-network__sectors strong { font-size: 14px; line-height: 1.4; }
@@ -89,49 +195,51 @@ main > #global-network::before { display: none; }
 .global-network :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 #global-network .global-network__disclaimer { color: #bbb; font-size: 12px; line-height: 1.6; max-width: 850px; }
 @media (max-width: 900px) {
-  .global-network__profiles, .global-network__sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .global-network__sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .global-network__regions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .global-network__profiles, .global-network__regions { grid-template-columns: 1fr; }
+  .global-network__regions { grid-template-columns: 1fr; }
   .global-network__body { padding-top: 65px; }
-  .global-network__profiles, .global-network__sectors { margin-bottom: 65px; }
+  .global-network__sectors { margin-bottom: 65px; }
   .global-network__growth { margin-top: 65px; }
 }
 
 /* Luxury monochrome trajectories and handwritten editorial accents. */
-.about-page .complement {
-  background: #080808;
+.about-page main > .complement,
+.about-page main > .final-about {
+  background: var(--hubble-black) !important;
+  background-image: none !important;
   color: #f5f5f5;
-  border-top: 1px solid #4f4f4f;
-  border-bottom: 1px solid #4f4f4f;
+  border-top: 1px solid var(--hubble-line);
+  border-bottom: 1px solid var(--hubble-line);
 }
 .about-page .complement-head .eyebrow,
 .about-page .complement-head .eyebrow span {
-  color: #d2b66b;
+  color: var(--hubble-muted);
 }
 .about-page .complement-head h2 {
   color: #fff;
-  font-family: "Brush Script MT", "Segoe Script", "URW Chancery L", cursive;
+  font-family: "Caveat", "Brush Script MT", "Segoe Script", cursive;
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: 0;
 }
 .about-page .compare {
-  background: #555;
-  border-color: #555;
+  background: var(--hubble-line);
+  border-color: var(--hubble-line);
   gap: 1px;
 }
 .about-page .compare details {
-  border: 1px solid #555;
-  background: #111;
+  border: 1px solid var(--hubble-line);
+  background: var(--hubble-panel);
   color: #f5f5f5;
   box-shadow: none;
 }
 .about-page .compare details:hover,
 .about-page .compare details[open] {
-  border-color: #d2b66b;
-  background: #1a1a1a;
+  border-color: #888;
+  background: var(--hubble-raised);
 }
 .about-page .compare details summary,
 .about-page .compare details summary h3,
@@ -140,5 +248,41 @@ main > #global-network::before { display: none; }
   color: #f5f5f5;
 }
 .about-page .compare details summary::after {
-  color: #d2b66b;
+  color: var(--hubble-white);
+}
+.about-page .complement :is(a, button, summary):focus-visible,
+.about-page .final-about :is(a, button, summary):focus-visible,
+.home-team :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--hubble-white);
+  outline-offset: 4px;
+}
+
+.portal-contact,
+.market-experience {
+  background: var(--hubble-black) !important;
+  background-image: none !important;
+  color: var(--hubble-white);
+  border-top: 1px solid var(--hubble-line);
+  border-bottom: 1px solid var(--hubble-line);
+}
+.portal-contact :is(h2, h3, h4, p, li, a),
+.market-experience :is(h2, h3, h4, p, li, summary) {
+  color: var(--hubble-white);
+}
+.market-experience details {
+  border: 1px solid var(--hubble-line);
+  border-radius: 0;
+  background: var(--hubble-panel);
+  box-shadow: none;
+}
+.market-experience details[open],
+.market-experience details:hover,
+.market-experience details:focus-within {
+  border-color: #888;
+  background: var(--hubble-raised);
+}
+.portal-contact :is(a, button):focus-visible,
+.market-experience :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--hubble-white);
+  outline-offset: 4px;
 }
