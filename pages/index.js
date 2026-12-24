@@ -1,19 +1,20 @@
 import Head from "next/head";
 import CorridorMarquee from "../components/CorridorMarquee";
+import PromotionalVideo from "../components/PromotionalVideo";
 
 export default function Page() {
   return (
     <>
       <Head><title>THE CORRIDOR BUILDER | Desarrollo de Negocios Internacionales</title><meta name="description" content={"Conéctate con las personas adecuadas para impulsar tu negocio. Acceso a mercados internacionales: México, Estados Unidos, Reino Unido, Europa y Medio Oriente."} /></Head>
       <main>
-    <section className="hero" id="home"><div className="wrap home-hero">
+    <section className="hero" id="home"><div className="wrap home-hero"><div className="home-hero__content">
       <p className="eyebrow eyebrow-light">Desarrollo de negocios internacionales</p>
       <h1>Conecta con los mercados y las personas que pueden impulsar tu negocio.</h1>
       <p className="hero__copy">Accede a nuevos mercados, identifica socios comerciales y desarrolla oportunidades internacionales con apoyo sobre el terreno y una red profesional transfronteriza.</p>
       <p className="hero__statement">Menos tiempo buscando contactos. Más tiempo desarrollando oportunidades.</p>
       <div className="actions"><a className="btn btn--gold" href="/es/precios">Ver servicios y precios</a><a className="btn btn--outline" href="https://wa.me/525531384528" target="_blank" rel="noopener">Hablar con Jorge por WhatsApp</a></div>
       <p className="home-geography">México · Estados Unidos · Reino Unido · Europa · Medio Oriente</p>
-    </div></section>
+    </div><PromotionalVideo english={false} /></div></section>
     <CorridorMarquee english={false} />
     <section className="home-services" id="servicios"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Servicios profesionales · Precios en USD</p><h2>De una introducción comercial a un proyecto de entrada al mercado.</h2><p>Servicios para empresas que necesitan contactos relevantes, investigación, acceso a mercados y desarrollo comercial internacional.</p><p className="price-range">Servicios desde $250 hasta proyectos de $4,500 o más.</p></div>

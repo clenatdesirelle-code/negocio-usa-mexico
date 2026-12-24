@@ -22,6 +22,7 @@ export default function Page() {
       <div className="wrap">
         <p className="eyebrow" style={{"color": "var(--gold-light)"}}>CONTRACTUAL PARTNER</p>
         <div className="partner-card">
+          <img className="partner-card__portrait" src="/images/farzana.jpg" alt="Farzana" width="1400" height="349" />
           <div>
             <h3>Mouj Solutions</h3>
             <p className="partner-card__tagline">Your gateway to business growth in the Middle East.</p>
