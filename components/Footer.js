@@ -1,13 +1,18 @@
 export default function Footer({ english }) {
   return (
     <>
-      <footer><div className="wrap">
+      <footer className="site-footer"><div className="wrap">
+        <div className="footer__wordmark" aria-label="The Corridor Builder"><span>The Corridor</span><span>Builder.</span></div>
         <div className="footer__main">
-          <span>THE CORRIDOR BUILDER · {english ? 'A business initiative by' : 'Una iniciativa empresarial de'} <a href="https://www.caafral.com/" target="_blank" rel="noopener">CAAFRAL LLC</a></span>
-          <span><a href="https://www.moujsolutions.com/" target="_blank" rel="noopener">Mouj Solutions</a> · <a href="https://wa.me/525531384528" target="_blank" rel="noopener">WhatsApp · +52 55 3138 4528</a></span>
+          <div className="footer__intro">
+            <p>{english ? 'Connecting markets. Building partnerships. Moving business forward.' : 'Conectando mercados. Construyendo alianzas. Impulsando negocios.'}</p>
+            <span>{english ? 'A business initiative by' : 'Una iniciativa empresarial de'} <a href="https://www.caafral.com/" target="_blank" rel="noopener">CAAFRAL LLC</a></span>
+          </div>
+          <div className="footer__links">
+            <div><strong>{english ? 'Explore' : 'Explorar'}</strong><a href={english ? '/en/pricing' : '/es/precios'}>{english ? 'Services & pricing' : 'Servicios y precios'}</a><a href={english ? '/en/about-us' : '/es/nosotros'}>{english ? 'About us' : 'Nosotros'}</a><a href="https://www.moujsolutions.com/" target="_blank" rel="noopener">Mouj Solutions</a></div>
+            <div><strong>{english ? 'Connect' : 'Contacto'}</strong><a href="mailto:business@caafral.com">business@caafral.com</a><a href="https://wa.me/525531384528" target="_blank" rel="noopener">WhatsApp · +52 55 3138 4528</a><a href="https://www.linkedin.com/in/clenat-desirelle" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/clenatcaafral/" target="_blank" rel="noopener">Instagram</a></div>
+          </div>
         </div>
-        <p>{english ? 'Connecting markets. Building partnerships. Moving business forward.' : 'Conectando mercados. Construyendo alianzas. Impulsando negocios.'}</p>
-        <a href="mailto:business@caafral.com">business@caafral.com</a> · <a href="https://www.linkedin.com/in/clenat-desirelle" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/clenatcaafral/" target="_blank" rel="noopener">Instagram</a>
         <p className="footer__legal">{english ? 'We facilitate access and introductions through professional relationships and partners. Introductions are subject to confirmation, relevance, availability and mutual consent. We do not guarantee financing, contracts, sales or commercial outcomes.' : 'Facilitamos acceso e introducciones a través de relaciones profesionales y socios. Las introducciones están sujetas a confirmación, relevancia, disponibilidad y consentimiento mutuo. No garantizamos financiamiento, contratos, ventas ni resultados comerciales.'}</p>
       </div></footer>
       <div className="action-dock">

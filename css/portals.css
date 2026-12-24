@@ -37,7 +37,7 @@
 
 /* Replace these image paths to update each market hero. */
 .portal--mexico-usa .portal-hero__image {
-  background-image: url("/images/mexico.jpeg");
+  background-image: url("/images/strong-us-market.png");
 }
 .portal--uk .portal-hero__image {
   background-image: url("/images/uk-europe.jpeg");
@@ -46,7 +46,7 @@
   background-image: url("/images/middle-east.jpeg");
 }
 .portal--usa-mexico .portal-hero__image {
-  background-image: url("/images/usa-mexico.jpeg");
+  background-image: url("/images/mexico-market-industries.png");
 }
 /* Ecosystems */
 .ecosystems {

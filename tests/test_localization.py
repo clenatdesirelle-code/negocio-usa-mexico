@@ -229,6 +229,28 @@ class LocalizationTests(unittest.TestCase):
         image = ROOT / "public/images/jorge-corporate.jpg"
         self.assertEqual(image.read_bytes(), (ROOT / "Jorge corporate.jpeg").read_bytes())
 
+    def test_promotional_video_is_available_on_both_home_pages(self):
+        for route in ("index.html", "en.html"):
+            with self.subTest(page=route):
+                content = (BUILD / route).read_text()
+                self.assertIn('controls=""', content)
+                self.assertIn('src="/video/promotional.mp4"', content)
+        self.assertEqual(
+            (ROOT / "public/video/promotional.mp4").read_bytes(),
+            (ROOT / "Video promotional lading page.mp4").read_bytes(),
+        )
+
+    def test_farzana_image_is_available_on_both_middle_east_pages(self):
+        for language in ("es", "en"):
+            with self.subTest(language=language):
+                content = (BUILD / language / "middle-east.html").read_text()
+                self.assertIn('src="/images/farzana.jpg"', content)
+                self.assertIn('alt="Farzana"', content)
+        self.assertEqual(
+            (ROOT / "public/images/farzana.jpg").read_bytes(),
+            (ROOT / "Farzana.jpeg").read_bytes(),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

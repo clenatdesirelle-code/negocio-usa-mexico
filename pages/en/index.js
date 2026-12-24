@@ -1,19 +1,20 @@
 import Head from "next/head";
 import CorridorMarquee from "../../components/CorridorMarquee";
+import PromotionalVideo from "../../components/PromotionalVideo";
 
 export default function Page() {
   return (
     <>
       <Head><title>THE CORRIDOR BUILDER | International Business Development</title><meta name="description" content={"Connect with the right people to move your business forward. International market access across Mexico, the United States, the UK, Europe and the Middle East."} /></Head>
       <main>
-    <section className="hero" id="home"><div className="wrap home-hero">
+    <section className="hero" id="home"><div className="wrap home-hero"><div className="home-hero__content">
       <p className="eyebrow eyebrow-light">International business development</p>
       <h1>Connect with the markets and people that can move your business forward.</h1>
       <p className="hero__copy">Access new markets, identify business partners and develop international opportunities with on-the-ground support and a cross-border professional network.</p>
       <p className="hero__statement">Less time searching for contacts. More time developing opportunities.</p>
       <div className="actions"><a className="btn btn--gold" href="/en/pricing">View Services &amp; Pricing</a><a className="btn btn--outline" href="https://wa.me/525531384528" target="_blank" rel="noopener">Contact Jorge on WhatsApp</a></div>
       <p className="home-geography">Mexico · United States · United Kingdom · Europe · Middle East</p>
-    </div></section>
+    </div><PromotionalVideo english /></div></section>
     <CorridorMarquee english />
     <section className="home-services" id="servicios"><div className="wrap">
       <div className="section-head"><p className="eyebrow">Professional services · Priced in USD</p><h2>From a qualified business introduction to a complete market-entry project.</h2><p>Services for companies that need relevant contacts, research, market access and international business development.</p><p className="price-range">Services starting at $250, with larger projects from $4,500.</p></div>
