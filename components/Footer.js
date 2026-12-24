@@ -2,11 +2,13 @@ export default function Footer({ english }) {
   return (
     <>
       <footer className="site-footer"><div className="wrap">
-        <div className="footer__wordmark" aria-label="The Corridor Builder"><span>The Corridor</span><span>Builder.</span></div>
+        <div className="footer__wordmark" aria-label="The Corridor Builder by CAAFRAL LLC">
+          <span>The Corridor Builder</span>
+          <small><a href="https://www.caafral.com/" target="_blank" rel="noopener">by CAAFRAL LLC</a></small>
+        </div>
         <div className="footer__main">
           <div className="footer__intro">
             <p>{english ? 'Connecting markets. Building partnerships. Moving business forward.' : 'Conectando mercados. Construyendo alianzas. Impulsando negocios.'}</p>
-            <span>{english ? 'A business initiative by' : 'Una iniciativa empresarial de'} <a href="https://www.caafral.com/" target="_blank" rel="noopener">CAAFRAL LLC</a></span>
           </div>
           <div className="footer__links">
             <div><strong>{english ? 'Explore' : 'Explorar'}</strong><a href={english ? '/en/pricing' : '/es/precios'}>{english ? 'Services & pricing' : 'Servicios y precios'}</a><a href={english ? '/en/about-us' : '/es/nosotros'}>{english ? 'About us' : 'Nosotros'}</a><a href="https://www.moujsolutions.com/" target="_blank" rel="noopener">Mouj Solutions</a></div>

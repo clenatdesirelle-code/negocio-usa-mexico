@@ -1,9 +1,3 @@
-/* Monochrome treatment for the shared navigation and selected existing sections. */
-.home-team,
-.about-page .feature--light {
-  filter: grayscale(1);
-}
-
 .header-whatsapp,
 .btn--whatsapp,
 .about-page .btn--whatsapp,

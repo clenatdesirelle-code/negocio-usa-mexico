@@ -762,6 +762,26 @@ main > section.home-contact {
   background: linear-gradient(rgb(3 28 32 / 50%), rgb(3 28 32 / 50%)), url('/images/team-section-background.webp') center / cover no-repeat;
 }
 
+.hero,
+.pricing-hero,
+.about-page .about-hero,
+main > section.home-corridors,
+main > section.home-services,
+main > section.demo-teaser,
+main > section.home-contact,
+.portal--mexico-usa main > :is(.portal-contact, .market-experience),
+.portal--usa-mexico main > :is(.portal-contact, .market-experience),
+.portal--uk main > :is(.portal-contact, .market-experience),
+.about-page main > :is(.complement, .final-about) {
+  background-color: #000;
+  background-blend-mode: normal, luminosity;
+}
+
+.demo-page::after {
+  background-color: #000;
+  background-blend-mode: normal, normal, luminosity;
+}
+
 /* Text and controls share dark surfaces throughout the site. */
 html { overflow-x: clip; }
 body { overflow-x: clip; }
@@ -912,7 +932,7 @@ main > .portal-hero::before { z-index: 1; }
 .profile__photo { aspect-ratio: 1; border-radius: 50%; }
 .portrait .portrait-image--jorge,
 .team-portrait .portrait-image--jorge,
-.profile__photo .portrait-image--jorge { object-position: center 70%; filter: none; }
+.profile__photo .portrait-image--jorge { object-position: center 70%; filter: grayscale(1); }
 @media (max-width: 800px) {
   .jorge-card .portrait { margin: 24px auto 0; }
 }

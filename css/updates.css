@@ -49,12 +49,20 @@
 }
 .site-footer .footer__wordmark {
   margin-bottom: clamp(38px, 6vw, 80px);
-  font-size: clamp(42px, 9.5vw, 130px);
-  font-weight: 700;
-  letter-spacing: -.07em;
-  line-height: .96;
+  color: #fff;
+  font: 600 clamp(54px, 10vw, 140px)/.85 "Caveat", cursive;
+  letter-spacing: -.025em;
 }
-.footer__wordmark span { display: block; }
+.footer__wordmark span,
+.footer__wordmark small { display: block; }
+.site-footer .footer__wordmark small {
+  margin-top: 14px;
+  color: var(--gold-light);
+  font: 700 clamp(11px, 1.2vw, 16px)/1.4 var(--sans);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.site-footer .footer__wordmark a { color: var(--gold-light); }
 .site-footer .footer__main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -156,6 +164,8 @@ main .mono-section :is(a, button, summary):focus-visible {
 }
 main .mono-section .network-quote { border-color: #fff; }
 main .mono-section .partner-card__portrait { filter: grayscale(100%); }
+
+main img { filter: grayscale(1); }
 
 @media (max-width: 800px) {
   .home-hero { grid-template-columns: 1fr; }
