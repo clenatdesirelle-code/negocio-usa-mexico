@@ -1,7 +1,6 @@
 import Head from "next/head";
 import CorridorMarquee from "../../components/CorridorMarquee";
 import PromotionalVideo from "../../components/PromotionalVideo";
-import GlobalNetwork from "../../components/GlobalNetwork";
 
 export default function Page() {
   return (
@@ -39,7 +38,6 @@ export default function Page() {
       <div className="team-preview"><article><span className="team-portrait"><img className="portrait-image portrait-image--jorge" src="/images/jorge-corporate.jpg" alt="Jorge — Mexico Business Operations & Commercial Network" width="956" height="1276" loading="lazy" /></span><div><h3>Jorge</h3><p>Around 30 years of practical commercial experience in Mexico, import, export, retail and local business relationships.</p></div></article><article><span className="team-portrait"><img className="portrait-image" src="/images/clenat-bw.png" alt="Clénat — Founder, CAAFRAL LLC" width="3344" height="1882" loading="lazy" /></span><div><h3>Clénat Desirelle BK (Daisy)</h3><p>International business development, multicultural experience, fluency in four languages and knowledge of business and startup ecosystems.</p></div></article></div>
       <p className="team-summary">Two complementary perspectives connecting markets and developing opportunities.</p><a className="btn btn--dark-outline" href="/en/about-us">Meet the Team</a>
     </div></section>
-    <GlobalNetwork english />
     <section className="home-contact" id="contact"><div className="wrap">
       <p className="eyebrow">Relevant contacts · Focused research · Direct coordination</p><h2>Which market are you ready to develop?</h2>
       <p>Tell us what you need: a business introduction, partner discovery, market research, commercial representation or a complete market-entry project.</p>

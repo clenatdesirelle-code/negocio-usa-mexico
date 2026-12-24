@@ -1,12 +1,27 @@
 /* Monochrome treatment for the shared navigation and selected existing sections. */
-.site-header,
 .home-team,
-.portal--mexico-usa .portal-contact,
-.portal--usa-mexico .portal-contact,
 .about-page .feature--light {
   filter: grayscale(1);
 }
-.site-header, .site-header .header-primary, .site-header .header-secondary { background: #080808; }
+
+.header-whatsapp,
+.btn--whatsapp,
+.about-page .btn--whatsapp,
+.wa-float {
+  background: #25d366;
+  color: #fff;
+}
+.header-whatsapp:hover,
+.header-whatsapp:focus-visible,
+.btn--whatsapp:hover,
+.btn--whatsapp:focus-visible,
+.about-page .btn--whatsapp:hover,
+.about-page .btn--whatsapp:focus-visible,
+.wa-float:hover,
+.wa-float:focus-visible {
+  background: #1ebe57;
+  color: #fff;
+}
 
 main > #global-network {
   background: #090909;

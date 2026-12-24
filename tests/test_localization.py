@@ -72,25 +72,26 @@ class PageParser(HTMLParser):
 class LocalizationTests(unittest.TestCase):
     def test_global_network_is_localized_and_explains_relationships(self):
         cases = [
-            ("index.html", "NUESTRA RED GLOBAL", "Colaborador operativo independiente",
-             "Honeywhale no es socio", "/#contact", "CONTACTO DE LA RED / AFILIACIÓN"),
-            ("en.html", "OUR GLOBAL NETWORK", "Independent operational collaborator",
-             "Honeywhale is not a partner", "/en/#contact", "NETWORK CONTACT / AFFILIATION"),
+            ("es/global-network.html", "NUESTRA RED GLOBAL", "Colaborador operativo independiente",
+             "Honeywhale no es socio", "CONTACTO DE LA RED / AFILIACIÓN"),
+            ("en/global-network.html", "OUR GLOBAL NETWORK", "Independent operational collaborator",
+             "Honeywhale is not a partner", "NETWORK CONTACT / AFFILIATION"),
         ]
-        for route, title, status, honeywhale, contact, mouj_label in cases:
+        for route, title, status, honeywhale, mouj_label in cases:
             with self.subTest(page=route):
                 page = (BUILD / route).read_text()
                 self.assertIn('id="global-network"', page)
                 self.assertIn(title, page)
                 self.assertIn(status, page)
                 self.assertIn(honeywhale, page)
-                self.assertIn(f'href="{contact}"', page)
                 self.assertIn("MOUJ SOLUTIONS", page)
-                language = "en" if route.startswith("en") else "es"
+                language = "en" if route.startswith("en/") else "es"
                 middle_east = (BUILD / language / "middle-east.html").read_text()
                 self.assertIn(mouj_label, middle_east)
                 self.assertNotIn("contractual partner", middle_east.lower())
                 self.assertNotIn("socio contractual", middle_east.lower())
+        for landing in ("index.html", "en.html"):
+            self.assertNotIn('id="global-network"', (BUILD / landing).read_text())
         self.assertEqual(
             (ROOT / "public/images/our-global-network.jpeg").read_bytes(),
             (ROOT / "Our global network.jpeg").read_bytes(),
